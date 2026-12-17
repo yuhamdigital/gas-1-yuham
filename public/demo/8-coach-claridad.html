@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLARIDAD — Sesión de Claridad Estratégica de 90 minutos</title>
+<meta name="description" content="Para emprendedores atascados entre demasiadas opciones y ninguna decisión. En 90 minutos, salimos de la confusión y defines tu próximo paso claro.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="CLARIDAD — Sesión de Claridad Estratégica de 90 minutos">
+<meta property="og:description" content="En 90 minutos, salimos de la confusión y defines tu próximo paso claro. Sin teorías. Sin relleno.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
+<style>
+/* ============ VARIABLES ============ */
+:root{
+  --bg:#08080a;
+  --surface:#14141a;
+  --surface-2:#1a1a22;
+  --surface-3:#20202a;
+  --signal:#C4B5A0;
+  --signal-dim:#8a7e6c;
+  --warm:#E8E0D4;
+  --text:#F0F0F2;
+  --text-2:#9A9AA4;
+  --text-3:#5A5A64;
+  --border:rgba(196,181,160,0.12);
+  --border-strong:rgba(196,181,160,0.22);
+  --line:rgba(240,240,242,0.06);
+  --maxw:1180px;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:"Geist Mono", "SF Mono", monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--signal);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+#agendar{scroll-margin-top:96px}
+
+/* ============ GRAIN (textura sutil) ============ */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity:.05;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:10px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--signal-dim)}
+
+/* ============ SCROLL PROGRESS (con glow) ============ */
+.scroll-progress{
+  position:fixed;top:0;left:0;right:0;
+  height:2px;background:transparent;
+  z-index:200;pointer-events:none;
+}
+.scroll-progress__bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--signal-dim),var(--signal));
+  box-shadow:0 0 12px rgba(196,181,160,0.5);
+  transition:width 0.1s linear;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  padding:22px 0;
+  transition:padding 0.4s var(--ease),background 0.4s var(--ease),backdrop-filter 0.4s var(--ease),border-color 0.4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:14px 0;
+  background:rgba(8,8,10,0.72);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav__inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.nav__brand{
+  font-family:var(--serif);
+  font-size:26px;
+  letter-spacing:0.02em;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+}
+.nav__brand-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--signal);
+  box-shadow:0 0 10px var(--signal);
+  animation:pulse 2.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.85)}}
+.nav__right{display:flex;align-items:center;gap:18px;min-width:0}
+.nav__tag{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--text-2);
+  display:flex;align-items:center;gap:10px;
+  white-space:nowrap;
+}
+.nav__tag .dot-live{
+  width:6px;height:6px;border-radius:50%;
+  background:#7ee787;
+  box-shadow:0 0 8px rgba(126,231,135,0.6);
+  animation:pulse 2s ease-in-out infinite;
+}
+.nav__cta{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--warm);
+  padding:10px 18px;
+  border:1px solid var(--border-strong);
+  border-radius:100px;
+  background:rgba(196,181,160,0.06);
+  transition:background 0.35s var(--ease),color 0.35s var(--ease),border-color 0.35s var(--ease),transform 0.35s var(--ease);
+  white-space:nowrap;
+}
+.nav__cta:hover{
+  background:var(--signal);
+  color:var(--bg);
+  border-color:var(--signal);
+  transform:translateY(-1px);
+}
+
+/* ============ LAYOUT ============ */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.section{padding:120px 0;position:relative}
+.section--tight{padding:90px 0}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--signal);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:22px;
+}
+.eyebrow::before,
+.eyebrow.center::after{
+  content:"";width:24px;height:1px;background:var(--signal);
+  display:inline-block;flex-shrink:0;
+}
+.eyebrow.center{justify-content:center}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-0.01em}
+.h-display{font-size:clamp(42px,7vw,84px)}
+.h-section{font-size:clamp(32px,4.6vw,56px);line-height:1.08}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--text-2);line-height:1.65;max-width:60ch}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+html:not(.js) .reveal{opacity:1;transform:none}
+.no-io .reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important}
+  html{scroll-behavior:auto}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  padding:160px 0 100px;
+  overflow:hidden;
+}
+.hero__bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 20%,rgba(196,181,160,0.07),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 80%,rgba(196,181,160,0.04),transparent 60%);
+  pointer-events:none;
+}
+/* rejilla sutil estilo Linear, con fundido radial */
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(196,181,160,0.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,181,160,0.05) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 60% 25%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(ellipse 75% 65% at 60% 25%,#000 0%,transparent 78%);
+}
+.hero__grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:64px;
+  align-items:center;
+}
+.hero__text{position:relative;z-index:2}
+.hero__title{
+  font-size:clamp(40px,6vw,76px);
+  line-height:1.02;
+  letter-spacing:-0.015em;
+  margin-bottom:30px;
+  color:var(--text);
+}
+.hero__title em{
+  font-style:italic;
+  color:var(--signal);
+}
+.hero__sub{
+  font-size:clamp(16px,1.6vw,19px);
+  color:var(--text-2);
+  line-height:1.7;
+  max-width:54ch;
+  margin-bottom:38px;
+}
+.hero__hook{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 22px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  margin-bottom:44px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.4s var(--ease),transform 0.4s var(--ease);
+}
+.hero__hook:hover{border-color:var(--signal);transform:translateY(-2px)}
+.hero__hook::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--signal),transparent);
+}
+.hero__hook-text{
+  font-family:var(--mono);
+  font-size:12.5px;
+  letter-spacing:0.04em;
+  color:var(--warm);
+  text-transform:uppercase;
+}
+.hero__meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.meta-item{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.meta-num{
+  font-family:var(--serif);
+  font-size:34px;
+  color:var(--signal);
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.meta-num .plus{font-size:22px;vertical-align:super;margin-left:1px}
+.meta-label{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--text-2);
+}
+.meta-sep{
+  width:1px;height:28px;background:var(--border-strong);
+}
+
+/* ============ HERO VISUAL ============ */
+.hero__visual-col{position:relative}
+.hero__visual{
+  position:relative;
+  aspect-ratio:4/5;
+  border-radius:20px;
+  overflow:hidden;
+}
+.hero__img-wrap{
+  position:absolute;inset:0;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--border-strong);
+  background:var(--surface-3);
+}
+.hero__img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,8,10,0.1) 0%,rgba(8,8,10,0.4) 60%,rgba(8,8,10,0.85) 100%);
+}
+.hero__img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(0.3) contrast(1.05) brightness(0.85);
+  transition:transform 0.9s var(--ease);
+}
+@media(hover:hover){
+  .hero__visual:hover .hero__img-wrap img{transform:scale(1.04)}
+}
+.hero__visual-label{
+  position:absolute;
+  bottom:22px;left:22px;
+  z-index:3;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--warm);
+  display:flex;align-items:center;gap:8px;
+}
+.hero__visual-label .dot{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal)}
+
+/* ============ FLOATING CARDS (desktop: flotan sobre la imagen · mobile: grid debajo) ============ */
+.hero__cards{
+  position:absolute;inset:0;
+  z-index:4;pointer-events:none;
+}
+.float-card{
+  position:absolute;
+  pointer-events:auto;
+  background:rgba(20,20,26,0.88);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  padding:16px 18px;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,0.7);
+  min-width:180px;
+  max-width:240px;
+  animation:float 6s ease-in-out infinite;
+  transition:border-color 0.4s var(--ease);
+}
+.float-card:hover{border-color:var(--signal)}
+.float-card--antes{
+  top:11%;left:-7%;
+  animation-delay:0s;
+}
+.float-card--sesion{
+  top:47%;right:-6%;
+  animation-delay:1.2s;
+}
+.float-card--despues{
+  bottom:9%;left:-5%;
+  animation-delay:2.4s;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.float-card__head{
+  display:flex;align-items:center;gap:9px;
+  margin-bottom:8px;
+}
+.float-card__icon{
+  width:30px;height:30px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(196,181,160,0.1);
+  color:var(--signal);
+  flex-shrink:0;
+}
+.float-card--despues .float-card__icon{
+  background:rgba(126,231,135,0.1);color:#7ee787;
+}
+.float-card__icon svg{width:16px;height:16px}
+.float-card__step{
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--text-3);
+  white-space:nowrap;
+}
+.float-card__title{
+  font-family:var(--serif);
+  font-size:18px;
+  color:var(--text);
+  line-height:1.25;
+}
+.float-card__title em{font-style:italic;color:var(--signal)}
+.float-card--despues .float-card__title em{color:#7ee787}
+
+/* ============ PROBLEM ============ */
+.problem{background:var(--bg)}
+.problem__head{
+  max-width:680px;
+  margin-bottom:64px;
+}
+.problem__grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.problem-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:34px 30px;
+  position:relative;
+  transition:border-color 0.4s var(--ease),transform 0.4s var(--ease),background 0.4s var(--ease);
+  overflow:hidden;
+}
+.problem-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--signal-dim),transparent);
+  opacity:0;transition:opacity 0.4s var(--ease);
+}
+.problem-card:hover{
+  border-color:var(--border-strong);
+  transform:translateY(-4px);
+  background:var(--surface-2);
+}
+.problem-card:hover::before{opacity:1}
+.problem-card__num{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.2em;
+  color:var(--signal);
+  margin-bottom:22px;
+  display:flex;align-items:center;gap:10px;
+}
+.problem-card__num .bar{width:20px;height:1px;background:var(--signal)}
+.problem-card__title{
+  font-family:var(--serif);
+  font-size:25px;
+  line-height:1.15;
+  color:var(--text);
+  margin-bottom:16px;
+}
+.problem-card__body{
+  font-size:15px;
+  color:var(--text-2);
+  line-height:1.65;
+}
+
+/* ============ SOLUTION ============ */
+.solution{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.solution__grid{
+  display:grid;
+  grid-template-columns:0.85fr 1.15fr;
+  gap:64px;
+  align-items:center;
+}
+.solution__visual{
+  position:relative;
+  aspect-ratio:5/6;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid var(--border-strong);
+  background:var(--surface-3);
+}
+.solution__visual img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(0.25) contrast(1.05) brightness(0.88);
+  transition:transform 0.9s var(--ease);
+}
+@media(hover:hover){
+  .solution__visual:hover img{transform:scale(1.04)}
+}
+.solution__visual::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(20,20,26,0.6) 100%);
+}
+.solution__visual-badge{
+  position:absolute;top:18px;left:18px;
+  z-index:2;
+  font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--warm);
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:8px;
+  background:rgba(8,8,10,0.6);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--border-strong);
+}
+.solution__visual-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--signal)}
+
+.system-name{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:10px 16px;
+  border:1px solid var(--border-strong);
+  border-radius:100px;
+  margin-bottom:24px;
+  background:rgba(196,181,160,0.04);
+}
+.system-name__dot{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
+.system-name__text{font-family:var(--mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--warm)}
+
+.solution__title{
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.08;
+  margin-bottom:18px;
+}
+.solution__title em{font-style:italic;color:var(--signal)}
+.solution__intro{
+  color:var(--text-2);
+  font-size:17px;
+  line-height:1.65;
+  margin-bottom:38px;
+  max-width:50ch;
+}
+.pillars{display:flex;flex-direction:column;gap:18px}
+.pillar{
+  display:flex;gap:18px;
+  padding:24px 26px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  transition:border-color 0.4s var(--ease),transform 0.4s var(--ease);
+}
+.pillar:hover{border-color:var(--border-strong);transform:translateX(4px)}
+.pillar__num{
+  flex-shrink:0;
+  width:42px;height:42px;
+  border-radius:10px;
+  background:rgba(196,181,160,0.08);
+  border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--signal);
+}
+.pillar__num svg{width:20px;height:20px}
+.pillar__body{flex:1;min-width:0}
+.pillar__title{
+  font-family:var(--serif);
+  font-size:21px;
+  color:var(--text);
+  margin-bottom:6px;
+  line-height:1.2;
+}
+.pillar__title em{font-style:italic;color:var(--signal)}
+.pillar__desc{font-size:14.5px;color:var(--text-2);line-height:1.6}
+
+/* ============ VALUE STACK ============ */
+.value{position:relative}
+.value__head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 64px;
+}
+.value__title{
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.1;
+  margin-bottom:16px;
+}
+.value__sub{color:var(--text-2);font-size:17px}
+.value__stack{
+  max-width:680px;
+  margin:0 auto 40px;
+  display:flex;flex-direction:column;
+  gap:12px;
+}
+.value-item{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;
+  padding:22px 28px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  transition:border-color 0.4s var(--ease),background 0.4s var(--ease),transform 0.4s var(--ease);
+}
+.value-item:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateX(4px)}
+.value-item__left{display:flex;align-items:center;gap:16px;min-width:0}
+.value-item__check{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:rgba(196,181,160,0.1);color:var(--signal);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border-strong);
+}
+.value-item__check svg{width:14px;height:14px}
+.value-item__name{font-size:15.5px;color:var(--text);font-weight:500}
+.value-item__price{
+  font-family:var(--mono);font-size:14px;color:var(--text-2);
+  white-space:nowrap;
+}
+.value-total{
+  max-width:680px;margin:0 auto 36px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 28px;
+  background:linear-gradient(135deg,rgba(196,181,160,0.06),rgba(196,181,160,0.02));
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+}
+.value-total__label{
+  font-family:var(--mono);font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-2);
+}
+.value-total__label strong{color:var(--warm);font-weight:500;display:block;font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;margin-top:4px}
+.value-total__amount{
+  font-family:var(--serif);font-size:30px;color:var(--text-3);
+  text-decoration:line-through;
+  text-decoration-color:var(--text-3);
+}
+.value-price-note{
+  max-width:680px;margin:0 auto;
+  text-align:center;
+  padding:22px 28px;
+  border:1px dashed var(--border-strong);
+  border-radius:14px;
+  background:rgba(196,181,160,0.03);
+}
+.value-price-note__label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--signal);
+  margin-bottom:8px;
+}
+.value-price-note__text{
+  font-family:var(--serif);font-size:24px;color:var(--text);line-height:1.3;
+}
+.value-price-note__text em{font-style:italic;color:var(--signal)}
+
+/* ============ GUARANTEE ============ */
+.guarantee{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.guarantee__inner{
+  max-width:840px;margin:0 auto;
+  display:flex;gap:32px;align-items:flex-start;
+  padding:48px;
+  background:var(--surface-2);
+  border:1px solid var(--border-strong);
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+}
+.guarantee__inner::before{
+  content:"";position:absolute;top:0;left:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--signal),transparent);
+}
+.guarantee__icon{
+  flex-shrink:0;
+  width:60px;height:60px;
+  border-radius:14px;
+  background:rgba(196,181,160,0.1);
+  border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--signal);
+}
+.guarantee__icon svg{width:30px;height:30px}
+.guarantee__label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--signal);
+  margin-bottom:10px;
+}
+.guarantee__text{
+  font-family:var(--serif);
+  font-size:clamp(22px,2.6vw,30px);
+  line-height:1.3;
+  color:var(--text);
+}
+.guarantee__text em{font-style:italic;color:var(--signal)}
+
+/* ============ FAQ ============ */
+.faq__head{
+  text-align:center;max-width:600px;margin:0 auto 56px;
+}
+.faq__list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  transition:border-color 0.3s var(--ease),background 0.3s var(--ease);
+}
+.faq-item.open{border-color:var(--border-strong);background:var(--surface-2)}
+.faq-item__q{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:24px 28px;
+  text-align:left;
+  font-family:var(--serif);
+  font-size:21px;
+  color:var(--text);
+  transition:color 0.3s var(--ease);
+}
+.faq-item__q:hover{color:var(--warm)}
+.faq-item__icon{
+  flex-shrink:0;width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--signal);
+  transition:transform 0.4s var(--ease);
+}
+.faq-item.open .faq-item__icon{transform:rotate(45deg)}
+.faq-item__icon svg{width:18px;height:18px}
+.faq-item__a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.5s var(--ease);
+}
+.faq-item__a-inner{
+  padding:0 28px 26px;
+  color:var(--text-2);
+  font-size:15.5px;
+  line-height:1.7;
+}
+
+/* ============ FORM / CTA ============ */
+.cta{
+  position:relative;
+  overflow:hidden;
+}
+.cta__bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(196,181,160,0.08),transparent 70%);
+  pointer-events:none;
+}
+.cta__inner{
+  position:relative;
+  max-width:760px;margin:0 auto;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:24px;
+  padding:56px 52px;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,0.8);
+}
+.cta__head{text-align:center;margin-bottom:38px}
+.cta__title{font-size:clamp(30px,4vw,46px);line-height:1.1;margin-bottom:14px}
+.cta__title em{font-style:italic;color:var(--signal)}
+.cta__sub{color:var(--text-2);font-size:16px;max-width:46ch;margin:0 auto}
+
+/* countdown */
+.countdown{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:28px auto 38px;
+  max-width:fit-content;
+}
+.countdown__label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--signal);
+  margin-right:8px;
+}
+.countdown__box{
+  min-width:62px;
+  padding:10px 12px;
+  background:var(--surface-2);
+  border:1px solid var(--border-strong);
+  border-radius:10px;
+  text-align:center;
+}
+.countdown__num{
+  font-family:var(--serif);font-size:28px;color:var(--text);line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.countdown__unit{
+  font-family:var(--mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-3);
+  margin-top:4px;
+}
+.countdown__sep{font-family:var(--serif);font-size:24px;color:var(--text-3);align-self:flex-start;margin-top:4px}
+
+.form{display:flex;flex-direction:column;gap:16px}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field__label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-2);
+}
+.field__label .req{color:var(--signal)}
+.field input,.field select{
+  width:100%;
+  padding:14px 16px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  font-size:15px;
+  transition:border-color 0.3s var(--ease),background 0.3s var(--ease),box-shadow 0.3s var(--ease);
+  outline:none;
+}
+.field input::placeholder{color:var(--text-3)}
+.field input:focus,.field select:focus{
+  border-color:var(--signal);
+  background:var(--surface-3);
+  box-shadow:0 0 0 4px rgba(196,181,160,0.12);
+}
+.field.invalid input{
+  border-color:#e57373;
+  box-shadow:0 0 0 4px rgba(229,115,115,0.14);
+}
+.field select{
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239A9AA4' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+  padding-right:42px;
+  cursor:pointer;
+}
+.field select option{background:var(--surface-2);color:var(--text)}
+.btn-submit{
+  margin-top:8px;
+  width:100%;
+  padding:18px 28px;
+  background:var(--signal);
+  color:var(--bg);
+  border-radius:12px;
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:16px;
+  letter-spacing:0.01em;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:transform 0.3s var(--ease),box-shadow 0.3s var(--ease),background 0.3s var(--ease);
+  box-shadow:0 10px 30px -10px rgba(196,181,160,0.4);
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(196,181,160,0.55);background:var(--warm)}
+.btn-submit:active{transform:translateY(0)}
+.btn-submit svg{width:18px;height:18px;transition:transform 0.3s var(--ease)}
+.btn-submit:hover svg{transform:translateX(3px)}
+.form__microcopy{
+  text-align:center;
+  font-size:13px;
+  color:var(--text-2);
+  margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.form__microcopy svg{width:14px;height:14px;color:var(--signal);flex-shrink:0}
+
+/* ============ FOOTER ============ */
+.footer{
+  padding:60px 0 40px;
+  border-top:1px solid var(--border);
+  background:var(--bg);
+}
+.footer__inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.footer__brand{
+  font-family:var(--serif);font-size:22px;color:var(--text);
+  display:flex;align-items:center;gap:10px;
+}
+.footer__brand .dot{width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.footer__copy{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--text-3);text-transform:uppercase}
+.footer__tag{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--text-2);text-transform:uppercase}
+
+/* ============ MOBILE ============ */
+@media (max-width:880px){
+  .section{padding:84px 0}
+  .section--tight{padding:64px 0}
+  .hero{padding:130px 0 80px}
+  .hero__grid{grid-template-columns:1fr;gap:48px}
+  .hero__visual-col{max-width:460px;margin:0 auto;width:100%}
+  .solution__grid{grid-template-columns:1fr;gap:40px}
+  .solution__visual{max-width:420px;margin:0 auto;width:100%;order:-1;aspect-ratio:4/3}
+  .problem__grid{grid-template-columns:1fr;gap:14px}
+  .cta__inner{padding:36px 24px}
+  .guarantee__inner{flex-direction:column;padding:34px 26px;gap:20px}
+  .form__row{grid-template-columns:1fr}
+  .footer__inner{flex-direction:column;text-align:center}
+
+  /* las tarjetas flotantes pasan a ser un grid fijo bajo la imagen */
+  .hero__cards{
+    position:static;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:14px;
+    pointer-events:auto;
+  }
+  .float-card{
+    position:static;
+    animation:none;
+    min-width:0;
+    max-width:none;
+    padding:14px 14px;
+  }
+  .float-card__head{margin-bottom:6px;gap:7px}
+  .float-card__icon{width:26px;height:26px;border-radius:7px}
+  .float-card__icon svg{width:14px;height:14px}
+  .float-card__step{font-size:8.5px}
+  .float-card__title{font-size:14.5px}
+}
+@media (max-width:640px){
+  .nav__tag{display:none}
+}
+@media (max-width:520px){
+  .container{padding:0 20px}
+  .nav__inner{padding:0 20px}
+  .hero{padding:120px 0 70px}
+  .hero__meta{gap:10px}
+  .meta-num{font-size:28px}
+  .meta-sep{display:none}
+  .hero__hook{padding:14px 18px}
+  .hero__cards{grid-template-columns:1fr;gap:10px}
+  .float-card{display:flex;align-items:center;gap:12px;padding:13px 15px}
+  .float-card__head{margin-bottom:0;flex-shrink:0}
+  .float-card__title{font-size:15px}
+  .float-card--sesion,.float-card--despues,.float-card--antes{top:auto;left:auto;right:auto;bottom:auto}
+  .value-total{flex-direction:column;gap:8px;text-align:center;align-items:center}
+  .countdown{gap:6px}
+  .countdown__label{display:none}
+  .countdown__box{min-width:54px;padding:8px 8px}
+  .countdown__num{font-size:24px}
+  .faq-item__q{font-size:18px;padding:20px 20px}
+  .faq-item__a-inner{padding:0 20px 20px}
+  .nav__cta{padding:9px 14px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress"><div class="scroll-progress__bar" id="progressBar"></div></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="nav__inner">
+    <div class="nav__brand">
+      <span class="nav__brand-dot"></span>
+      CLARIDAD
+    </div>
+    <div class="nav__right">
+      <div class="nav__tag">
+        <span class="dot-live"></span>
+        Cupos limitados · 7 días
+      </div>
+      <a class="nav__cta" href="#agendar">Agendar sesión</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero__bg"></div>
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <div class="eyebrow reveal">Para emprendedores atascados</div>
+        <h1 class="hero__title reveal reveal-delay-1">
+          Sabes qué hacer.<br>Lo que no sabes es <em>por dónde empezar.</em>
+        </h1>
+        <p class="hero__sub reveal reveal-delay-2">
+          Tienes ideas. Tienes capacidad. Pero estás atascado entre demasiadas opciones y ninguna decisión. En 90 minutos, salimos de la confusión y defines tu próximo paso claro. Sin teorías. Sin relleno. Claridad que se convierte en acción.
+        </p>
+        <div class="hero__hook reveal reveal-delay-3">
+          <span class="hero__hook-text">Una sesión. Noventa minutos. Tu próximo paso claro.</span>
+        </div>
+        <div class="hero__meta reveal reveal-delay-4">
+          <div class="meta-item">
+            <span class="meta-num" data-count="90">0</span>
+            <span class="meta-label">min la sesión</span>
+          </div>
+          <span class="meta-sep"></span>
+          <div class="meta-item">
+            <span class="meta-num" data-count="1">0</span>
+            <span class="meta-label">próximo paso claro</span>
+          </div>
+          <span class="meta-sep"></span>
+          <div class="meta-item">
+            <span class="meta-num"><span data-count="200">0</span><span class="plus">+</span></span>
+            <span class="meta-label">emprendedores</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual-col reveal reveal-delay-2">
+        <div class="hero__visual">
+          <div class="hero__img-wrap">
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=900&h=1100&fit=crop&q=80"
+                 alt="Empresario enfocado en una sesión estratégica de trabajo, pensando su siguiente movimiento"
+                 loading="eager" fetchpriority="high" decoding="async"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?w=900&h=1100&fit=crop&q=80'">
+          </div>
+          <div class="hero__visual-label"><span class="dot"></span>Sesión de Claridad Estratégica</div>
+        </div>
+
+        <!-- FLOATING CARDS (Antes / La sesión / Después) -->
+        <div class="hero__cards">
+          <div class="float-card float-card--antes">
+            <div class="float-card__head">
+              <div class="float-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3v0a3 3 0 0 0-2 2.83V11a3 3 0 0 0 1 2.24V16a3 3 0 0 0 3 3h1V3z"/><path d="M15 3a3 3 0 0 1 3 3v0a3 3 0 0 1 2 2.83V11a3 3 0 0 1-1 2.24V16a3 3 0 0 1-3 3h-1V3z"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 16h4"/></svg>
+              </div>
+              <span class="float-card__step">01 — Antes</span>
+            </div>
+            <div class="float-card__title">Demasiadas ideas.<br><em>Ninguna decisión.</em></div>
+          </div>
+
+          <div class="float-card float-card--sesion">
+            <div class="float-card__head">
+              <div class="float-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </div>
+              <span class="float-card__step">02 — La sesión</span>
+            </div>
+            <div class="float-card__title">90 minutos.<br><em>Estrategia real.</em></div>
+          </div>
+
+          <div class="float-card float-card--despues">
+            <div class="float-card__head">
+              <div class="float-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="float-card__step">03 — Después</span>
+            </div>
+            <div class="float-card__title">Un próximo paso<br><em>claro.</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="section problem" id="diagnostico">
+  <div class="container">
+    <div class="problem__head reveal">
+      <div class="eyebrow">El diagnóstico</div>
+      <h2 class="h-section">Si te reconoces aquí,<br>esto es para ti.</h2>
+    </div>
+    <div class="problem__grid">
+      <div class="problem-card reveal">
+        <div class="problem-card__num"><span class="bar"></span>01 / Confusión</div>
+        <h3 class="problem-card__title">Tienes demasiadas ideas y ninguna avanza.</h3>
+        <p class="problem-card__body">Cada semana tienes una idea nueva. Ninguna llega a terminarse. Te sientes capaz pero estancado. La confusión te frena más que la falta de talento.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-card__num"><span class="bar"></span>02 / Prioridad</div>
+        <h3 class="problem-card__title">No sabes qué hacer primero.</h3>
+        <p class="problem-card__body">Tienes una lista de cosas por hacer. No sabes cuál importa de verdad. Trabajas mucho pero sientes que no avanzas en lo que importa.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-card__num"><span class="bar"></span>03 / Estancamiento</div>
+        <h3 class="problem-card__title">Estás atascado desde hace tiempo.</h3>
+        <p class="problem-card__body">Llevas semanas o meses en el mismo punto. Lo has intentado todo. Sientes que algo te frena pero no sabes qué es. Necesitas una mirada externa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section solution" id="solucion">
+  <div class="container">
+    <div class="solution__grid">
+      <div class="solution__visual reveal">
+        <div class="solution__visual-badge"><span class="dot"></span>Named System</div>
+        <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e2945a86973d.jpeg"
+             alt="Sesión de estrategia: dos personas ordenando el plan sobre la pared, paso a paso"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1489844097929-c8d5b91c456e?w=800&h=960&fit=crop&q=80'">
+      </div>
+      <div class="solution__body">
+        <div class="system-name reveal">
+          <span class="system-name__dot"></span>
+          <span class="system-name__text">Sesión de Claridad Estratégica</span>
+        </div>
+        <h2 class="solution__title reveal reveal-delay-1">No es coaching genérico.<br><em>Es una sesión estratégica.</em></h2>
+        <p class="solution__intro reveal reveal-delay-2">Un proceso de 90 minutos, 1 a 1, diseñado para cortar el ruido y encontrar el único paso que de verdad mueve la aguja en tu situación.</p>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <div class="pillar__num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M5 16h14"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Mapeamos tu <em>situación real.</em></h3>
+              <p class="pillar__desc">No lo que crees. Lo que realmente está pasando. Sin filtros, sin excusas, sin la versión que te cuentas a ti mismo.</p>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar__num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="3" x2="12" y2="21"/><path d="M3 12h18"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Identificamos el <em>bloqueo real.</em></h3>
+              <p class="pillar__desc">No el síntoma. La causa. Ese punto invisible que frena todo lo demás y que desde dentro no puedes ver.</p>
+            </div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar__num" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h3 class="pillar__title">Definimos tu <em>próximo paso.</em></h3>
+              <p class="pillar__desc">Uno. Claro. Accionable. Que puedes ejecutar mañana. No un plan de 30 páginas. Una decisión.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="section value" id="valor">
+  <div class="container">
+    <div class="value__head reveal">
+      <div class="eyebrow center">Lo que incluye</div>
+      <h2 class="value__title">Una sesión. Cuatro entregables.</h2>
+      <p class="value__sub">Esto es exactamente lo que recibes cuando agendamos.</p>
+    </div>
+
+    <div class="value__stack">
+      <div class="value-item reveal">
+        <div class="value-item__left">
+          <span class="value-item__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="value-item__name">Sesión de 90 minutos 1-a-1</span>
+        </div>
+        <span class="value-item__price">Valor: $300</span>
+      </div>
+      <div class="value-item reveal reveal-delay-1">
+        <div class="value-item__left">
+          <span class="value-item__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="value-item__name">Mapeo de situación actual</span>
+        </div>
+        <span class="value-item__price">Valor: $100</span>
+      </div>
+      <div class="value-item reveal reveal-delay-2">
+        <div class="value-item__left">
+          <span class="value-item__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="value-item__name">Identificación del bloqueo real</span>
+        </div>
+        <span class="value-item__price">Valor: $150</span>
+      </div>
+      <div class="value-item reveal reveal-delay-3">
+        <div class="value-item__left">
+          <span class="value-item__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span class="value-item__name">Plan de próximo paso definido</span>
+        </div>
+        <span class="value-item__price">Valor: $100</span>
+      </div>
+    </div>
+
+    <div class="value-total reveal">
+      <div class="value-total__label">Valor total<strong>$650</strong></div>
+      <div class="value-total__amount">$650</div>
+    </div>
+
+    <div class="value-price-note reveal">
+      <div class="value-price-note__label">Tu inversión</div>
+      <div class="value-price-note__text">El precio se revela <em>en la sesión.</em><br>No hay lista de precios. Hay una conversación.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section section--tight guarantee" id="garantia">
+  <div class="container">
+    <div class="guarantee__inner reveal">
+      <div class="guarantee__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <div>
+        <div class="guarantee__label">Garantía total</div>
+        <p class="guarantee__text">Si después de la sesión sientes que <em>no te sirvió,</em> te devuelvo el dinero. Sin preguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="faq__head reveal">
+      <div class="eyebrow center">Antes de hablar</div>
+      <h2 class="h-section">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq__list">
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿Esto es coaching genérico?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">No. El coaching genérico te hace preguntas abiertas durante semanas. Esto es una sesión estratégica de 90 minutos con un objetivo concreto: que salgas con tu próximo paso claro. No es un proceso largo. Es una intervención precisa.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿90 minutos es suficiente?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Sí, si la sesión está bien diseñada. No necesitas meses para encontrar tu bloqueo real. Necesitas una mirada externa entrenada y 90 minutos de foco total. La mayoría de mis clientes salen con más claridad de la que tenían en meses.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿Y si no sé exactamente qué me pasa?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Es exactamente para eso. No necesitas venir con el diagnóstico. Para eso estoy yo. Tú vienes con la sensación de estancamiento. Yo me encargo de encontrar el punto exacto donde está el bloqueo.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿La sesión es presencial o virtual?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Virtual, por videollamada. Así puedo trabajar con emprendedores de cualquier lugar y tú no pierdes tiempo en desplazamientos. Solo necesitas un lugar tranquilo y 90 minutos sin interrupciones.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿Qué pasa después de la sesión?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">Sales con tu próximo paso claro y accionable, definido por escrito. Lo ejecutas. Si después quieres acompañamiento para implementarlo o para los siguientes pasos, hablamos de un proceso más largo. Pero la sesión es independiente y completa por sí sola.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-item__q" aria-expanded="false">
+          <span>¿Cuánto cuesta la sesión?</span>
+          <span class="faq-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </button>
+        <div class="faq-item__a"><div class="faq-item__a-inner">El precio se revela en la sesión, después de entender tu situación. No es una táctica de venta. Es porque el valor que entregas depende de lo que ese próximo paso signifique para ti. Si después de la sesión sientes que no te sirvió, te devuelvo el dinero.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section class="section cta" id="agendar">
+  <div class="cta__bg"></div>
+  <div class="container">
+    <div class="cta__inner reveal">
+      <div class="cta__head">
+        <div class="eyebrow center">Cupos limitados</div>
+        <h2 class="cta__title">Hablemos.<br>Define tu <em>próximo paso.</em></h2>
+        <p class="cta__sub">Déjame tus datos y te escribo por WhatsApp para agendar tu sesión de 90 minutos.</p>
+      </div>
+
+      <div class="countdown" id="countdown" role="timer" aria-live="polite" aria-label="Cuenta regresiva de la oferta">
+        <span class="countdown__label">Cierra en</span>
+        <div class="countdown__box"><div class="countdown__num" id="cd-days">00</div><div class="countdown__unit">días</div></div>
+        <span class="countdown__sep">:</span>
+        <div class="countdown__box"><div class="countdown__num" id="cd-hours">00</div><div class="countdown__unit">horas</div></div>
+        <span class="countdown__sep">:</span>
+        <div class="countdown__box"><div class="countdown__num" id="cd-mins">00</div><div class="countdown__unit">min</div></div>
+        <span class="countdown__sep">:</span>
+        <div class="countdown__box"><div class="countdown__num" id="cd-secs">00</div><div class="countdown__unit">seg</div></div>
+      </div>
+
+      <form class="form" id="leadForm" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="f-name">Nombre <span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" placeholder="Tu nombre" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-wa">WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="f-wa" name="whatsapp" placeholder="+34 600 000 000" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="f-what">¿Qué haces?</label>
+            <select id="f-what" name="queHaces">
+              <option value="" disabled selected>Selecciona</option>
+              <option>Emprendedor con negocio</option>
+              <option>Freelancer</option>
+              <option>Quiero emprender</option>
+              <option>Tengo empleo pero quiero salir</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="f-stuck">¿Desde cuándo estás atascado?</label>
+            <select id="f-stuck" name="desdeCuando">
+              <option value="" disabled selected>Selecciona</option>
+              <option>Pocas semanas</option>
+              <option>Unos meses</option>
+              <option>Más de 6 meses</option>
+              <option>Años</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">
+          Quiero hablar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <div class="form__microcopy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Si después de la sesión sientes que no te sirvió, te devuelvo el dinero.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand"><span class="dot"></span>CLARIDAD</div>
+    <div class="footer__tag">Sesión de Claridad Estratégica · 90 minutos</div>
+    <div class="footer__copy">© <span id="year">2025</span> CLARIDAD. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- localStorage seguro (modo privado / storage deshabilitado) ---------- */
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  var bar = document.getElementById('progressBar');
+  function updateProgress(){
+    var h = document.documentElement;
+    var scrolled = window.scrollY || h.scrollTop || 0;
+    var height = h.scrollHeight - h.clientHeight;
+    var pct = height > 0 ? Math.min(100, (scrolled / height) * 100) : 0;
+    if(bar){ bar.style.width = pct + '%'; }
+  }
+
+  /* ---------- NAV ---------- */
+  var nav = document.getElementById('nav');
+  function updateNav(){
+    if(!nav) return;
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else{ nav.classList.remove('scrolled'); }
+  }
+
+  var ticking = false;
+  function onScrollFrame(){
+    updateProgress();
+    updateNav();
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScrollFrame); }
+  }, {passive:true});
+  updateProgress();
+  updateNav();
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    document.documentElement.classList.add('no-io');
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- ANIMATED COUNTERS (naturales, respetan reduced-motion) ---------- */
+  function animateCount(el, target, duration){
+    var startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if(progress < 1){ requestAnimationFrame(step); }
+      else { el.textContent = target; }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  function finishCounter(el){
+    el.textContent = el.getAttribute('data-count');
+  }
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    counters.forEach(finishCounter);
+  } else {
+    var cObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var target = parseInt(e.target.getAttribute('data-count'),10) || 0;
+          var duration = Math.min(1600, 350 + target * 9);
+          animateCount(e.target, target, duration);
+          cObserver.unobserve(e.target);
+        }
+      });
+    },{threshold:0.5});
+    counters.forEach(function(el){ cObserver.observe(el); });
+  }
+
+  /* ---------- FAQ ACCORDION (elegante, un solo abierto, aria) ---------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-item__q');
+    var ans = item.querySelector('.faq-item__a');
+    if(!btn || !ans) return;
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          var otherBtn = other.querySelector('.faq-item__q');
+          var otherAns = other.querySelector('.faq-item__a');
+          if(otherAns){ otherAns.style.maxHeight = null; }
+          if(otherBtn){ otherBtn.setAttribute('aria-expanded','false'); }
+        }
+      });
+      if(isOpen){
+        item.classList.remove('open');
+        ans.style.maxHeight = null;
+        btn.setAttribute('aria-expanded','false');
+      } else {
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+  /* recalcular altura del item abierto al redimensionar */
+  window.addEventListener('resize', function(){
+    faqItems.forEach(function(item){
+      if(item.classList.contains('open')){
+        var ans = item.querySelector('.faq-item__a');
+        if(ans){ ans.style.maxHeight = ans.scrollHeight + 'px'; }
+      }
+    });
+  }, {passive:true});
+
+  /* ---------- COUNTDOWN 7 días localStorage ---------- */
+  var STORAGE_KEY = 'claridad_deadline_v1';
+  var now = Date.now();
+  var deadline = parseInt(lsGet(STORAGE_KEY),10);
+  var SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+  if(!deadline || isNaN(deadline) || deadline < now){
+    deadline = now + SEVEN_DAYS;
+    lsSet(STORAGE_KEY, String(deadline));
+  }
+  var dEl = document.getElementById('cd-days');
+  var hEl = document.getElementById('cd-hours');
+  var mEl = document.getElementById('cd-mins');
+  var sEl = document.getElementById('cd-secs');
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff = deadline - Date.now();
+    if(diff < 0) diff = 0;
+    var d = Math.floor(diff / (1000*60*60*24));
+    var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    var m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    var s = Math.floor((diff % (1000*60)) / 1000);
+    if(dEl) dEl.textContent = pad(d);
+    if(hEl) hEl.textContent = pad(h);
+    if(mEl) mEl.textContent = pad(m);
+    if(sEl) sEl.textContent = pad(s);
+    if(diff <= 0){
+      deadline = Date.now() + SEVEN_DAYS;
+      lsSet(STORAGE_KEY, String(deadline));
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- FORM → WHATSAPP ---------- */
+  var form = document.getElementById('leadForm');
+  var WHATSAPP_NUMBER = '34600000000'; // número de WhatsApp de la marca CLARIDAD
+
+  function fieldOf(el){ return el ? el.closest('.field') : null; }
+
+  if(form){
+    var nameInput = document.getElementById('f-name');
+    var waInput = document.getElementById('f-wa');
+
+    [nameInput, waInput].forEach(function(el){
+      if(!el) return;
+      el.addEventListener('input', function(){
+        var f = fieldOf(el);
+        if(f){ f.classList.remove('invalid'); }
+      });
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = nameInput ? (nameInput.value || '').trim() : '';
+      var wa = waInput ? (waInput.value || '').trim() : '';
+      var what = (document.getElementById('f-what').value || '').trim();
+      var stuck = (document.getElementById('f-stuck').value || '').trim();
+
+      var firstInvalid = null;
+      [nameInput, waInput].forEach(function(el){
+        if(!el) return;
+        var f = fieldOf(el);
+        var empty = !(el.value || '').trim();
+        if(f){
+          if(empty){ f.classList.add('invalid'); } else { f.classList.remove('invalid'); }
+        }
+        if(empty && !firstInvalid){ firstInvalid = el; }
+      });
+
+      if(firstInvalid){
+        firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+        firstInvalid.focus({preventScroll:true});
+        return;
+      }
+
+      var msg = 'Hola CLARIDAD. Quiero agendar una Sesión de Claridad Estratégica.\n\n';
+      msg += '• Nombre: ' + name + '\n';
+      msg += '• WhatsApp: ' + wa + '\n';
+      if(what) msg += '• Qué hago: ' + what + '\n';
+      if(stuck) msg += '• Atascado desde: ' + stuck + '\n';
+      msg += '\nVimos la landing y me identifiqué con lo que describen. ¿Cómo seguimos?';
+
+      var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* ---------- Año footer ---------- */
+  var y = document.getElementById('year');
+  if(y){ y.textContent = new Date().getFullYear(); }
+
+})();
+</script>
+</body>
+</html>

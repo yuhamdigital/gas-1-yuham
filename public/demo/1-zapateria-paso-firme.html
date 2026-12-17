@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PASO FIRME — Botas Atelier 03 · Cuero curtido vegetal</title>
+<meta name="description" content="Botas Atelier 03 de cuero curtido vegetal. Cosida Goodyear a mano. Diseñada para durar tres años. Paga al recibir. Edición limitada · 60 pares." />
+<meta name="theme-color" content="#0A0A0A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0A'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23FF6B35' stroke-width='3'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='19' font-style='italic' fill='%23FBBF24' text-anchor='middle'%3EPF%3C/text%3E%3C/svg%3E" />
+
+<!-- Activar JS temprano para fallback de reveal -->
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+<!-- Fuentes: Fraunces + Inter + Geist Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   PASO FIRME — Design System
+   ============================================================ */
+:root{
+  --black:#0A0A0A;
+  --white:#FFFFFF;
+  --orange:#FF6B35;
+  --amber:#FBBF24;
+  --gray:#6B7280;
+  --gray-light:#E5E7EB;
+  --gray-soft:#F4F4F2;
+  --gray-dark:#161616;
+  --line:rgba(10,10,10,.12);
+  --line-dark:rgba(255,255,255,.14);
+  --shadow-lift:0 18px 44px -18px rgba(10,10,10,.28);
+  --glow-orange:0 0 14px rgba(255,107,53,.55);
+
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Inter',system-ui,-apple-system,sans-serif;
+  --font-mono:'Geist Mono','SFMono-Regular',Menlo,monospace;
+
+  --maxw:1240px;
+  --gutter:clamp(20px,5vw,64px);
+  --radius:18px;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--white);
+  color:var(--black);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+
+::selection{background:var(--orange);color:var(--white)}
+
+/* Film grain sutil (SVG noise, data URI) */
+body::after{
+  content:"";position:fixed;inset:-40px;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.045;
+}
+
+/* Scrollbar premium */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+
+/* Anclas: no quedan bajo el nav fijo */
+section[id],header[id]{scroll-margin-top:88px}
+
+/* ============================================================
+   Utilidades tipográficas
+   ============================================================ */
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:var(--orange);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:24px;height:1px;background:var(--orange);
+  display:inline-block;
+}
+.eyebrow.amber{color:var(--amber)}
+.eyebrow.amber::before{background:var(--amber)}
+.eyebrow.light{color:var(--white)}
+.eyebrow.light::before{background:var(--white);opacity:.5}
+
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em}
+
+.display{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-optical-sizing:auto;
+  font-variation-settings:"opsz" 144,"SOFT" 30;
+  line-height:.96;
+  letter-spacing:-.025em;
+}
+.display em{font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100;font-weight:400}
+
+.lead{
+  font-size:clamp(1.05rem,1.6vw,1.25rem);
+  line-height:1.65;
+  color:#2a2a2a;
+  font-weight:400;
+}
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+section{position:relative}
+
+.section-pad{padding:clamp(72px,11vw,140px) 0}
+.section-pad-sm{padding:clamp(56px,8vw,96px) 0}
+
+.dark{background:var(--black);color:var(--white)}
+.dark .lead{color:#cfcfcf}
+.soft{
+  background-color:var(--gray-soft);
+  background-image:radial-gradient(rgba(10,10,10,.05) 1px,transparent 1.2px);
+  background-size:22px 22px;
+}
+
+/* ============================================================
+   Reveal on scroll (+ fallback no-js)
+   ============================================================ */
+.reveal{opacity:1;transform:none}
+.js .reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease);
+  will-change:opacity,transform;
+}
+.js .reveal.is-visible{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}
+.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}
+.js .reveal.d4{transition-delay:.32s}
+.js .reveal.d5{transition-delay:.4s}
+.js .reveal.d6{transition-delay:.48s}
+
+/* ============================================================
+   Scroll progress bar (con glow sutil)
+   ============================================================ */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--orange),var(--amber));
+  box-shadow:0 0 12px rgba(255,107,53,.6),0 1px 4px rgba(251,191,36,.5);
+  z-index:200;transition:width .1s linear;
+}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:150;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--gutter);
+  transition:background .4s var(--ease),backdrop-filter .4s,padding .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(10,10,10,.82);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  padding:12px var(--gutter);
+  border-bottom:1px solid var(--line-dark);
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-size:18px;
+  letter-spacing:.14em;
+  color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo .mark{
+  width:26px;height:26px;border:1.5px solid var(--orange);
+  border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:11px;color:var(--orange);
+  font-weight:600;letter-spacing:0;
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+.nav-logo:hover .mark{transform:rotate(-12deg) scale(1.06);box-shadow:var(--glow-orange)}
+.nav-cta{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:500;
+  color:var(--black);background:var(--white);
+  padding:11px 18px;border-radius:100px;
+  opacity:0;transform:translateY(-8px) scale(.96);pointer-events:none;
+  transition:opacity .5s var(--ease),transform .5s var(--ease),background .25s,color .25s,box-shadow .3s,letter-spacing .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.nav.scrolled .nav-cta{opacity:1;transform:none;pointer-events:auto}
+.nav-cta:hover{background:var(--orange);color:var(--white);letter-spacing:.2em;box-shadow:0 10px 26px -10px rgba(255,107,53,.55)}
+.nav-cta .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);transition:background .25s}
+.nav-cta:hover .dot{background:var(--white)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100svh;
+  background:var(--black);
+  color:var(--white);
+  display:flex;align-items:flex-end;
+  padding-top:120px;
+  padding-bottom:clamp(40px,6vw,80px);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  /* trama diagonal muy sutil */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.016) 0 1px,transparent 1px 34px);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 80% at 80% 20%,rgba(255,107,53,.18),transparent 55%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);
+  align-items:end;width:100%;
+}
+.hero-meta-top{
+  position:absolute;top:120px;left:var(--gutter);right:var(--gutter);z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;
+}
+.hero-tag{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:#bdbdbd;display:flex;align-items:center;gap:10px;
+}
+.hero-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--orange);
+  box-shadow:0 0 0 0 rgba(255,107,53,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,53,.6)}70%{box-shadow:0 0 0 12px rgba(255,107,53,0)}100%{box-shadow:0 0 0 0 rgba(255,107,53,0)}}
+
+.hero-eyebrow{color:var(--amber);font-family:var(--font-mono);font-size:12px;
+  letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-bottom:24px;
+  display:inline-flex;align-items:center;gap:12px}
+.hero-eyebrow::before{content:"";width:30px;height:1px;background:var(--amber)}
+
+.hero h1{
+  font-family:var(--font-display);font-weight:380;
+  font-variation-settings:"opsz" 144,"SOFT" 20;
+  font-size:clamp(2.6rem,6.4vw,5.4rem);
+  line-height:.94;letter-spacing:-.028em;margin-bottom:28px;
+  text-wrap:balance;
+}
+.hero h1 em{font-style:italic;color:var(--amber);font-variation-settings:"opsz" 144,"SOFT" 100}
+
+.hero-sub{
+  font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.7;color:#d6d6d6;
+  max-width:46ch;margin-bottom:36px;font-weight:400;
+}
+.hero-sub b{color:var(--white);font-weight:600}
+
+.hero-meta-row{
+  display:flex;flex-wrap:wrap;gap:14px 28px;
+  padding-top:28px;border-top:1px solid var(--line-dark);
+}
+.hero-meta-item{display:flex;flex-direction:column;gap:4px}
+.hero-meta-item .v{font-family:var(--font-display);font-size:1.5rem;font-weight:400;letter-spacing:-.01em;color:var(--white)}
+.hero-meta-item .v em{color:var(--amber);font-style:italic}
+.hero-meta-item .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+
+.hero-visual{
+  position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;
+  background:#111;
+  box-shadow:0 50px 110px -50px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);
+}
+.hero-visual img{width:100%;height:100%;object-fit:cover;
+  filter:contrast(1.05) saturate(.96);
+  animation:kenburns 16s var(--ease) both;}
+@keyframes kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero-visual::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(10,10,10,.55));
+}
+.hero-visual .plate{
+  position:absolute;left:18px;bottom:18px;z-index:2;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:#fff;opacity:.9;
+  display:flex;flex-direction:column;gap:4px;
+}
+.hero-visual .plate .price{font-family:var(--font-display);font-size:1.6rem;letter-spacing:0;text-transform:none;color:var(--amber)}
+
+.hero-scroll{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:#8a8a8a;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll .line{width:1px;height:34px;background:linear-gradient(var(--orange),transparent);animation:scrolldown 2s var(--ease) infinite}
+@keyframes scrolldown{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============================================================
+   MARQUEE de confianza
+   ============================================================ */
+.marquee{
+  background:var(--black);color:#cfcfcf;border-top:1px solid var(--line-dark);
+  border-bottom:1px solid var(--line-dark);overflow:hidden;
+  padding:16px 0;
+}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:marq 28s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:#9a9a9a;display:inline-flex;align-items:center;gap:14px;
+}
+.marquee-track span b{color:var(--amber);font-weight:500}
+.marquee-track span::after{content:"";width:5px;height:5px;background:var(--orange);transform:rotate(45deg);flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============================================================
+   PROBLEMA
+   ============================================================ */
+.prob-head{max-width:760px;margin-bottom:clamp(48px,6vw,80px)}
+.prob-head h2{
+  font-family:var(--font-display);font-weight:380;
+  font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.02em;
+  margin-top:20px;text-wrap:balance;
+}
+.prob-head h2 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 144,"SOFT" 100}
+
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark)}
+.prob-card{
+  background:var(--black);padding:clamp(28px,3.4vw,48px);
+  display:flex;flex-direction:column;gap:20px;min-height:340px;
+  transition:background .4s,transform .5s var(--ease);
+}
+.prob-card:hover{background:#0f0f0f;transform:translateY(-4px)}
+.prob-num{
+  font-family:var(--font-display);font-style:italic;font-weight:300;
+  font-size:2.4rem;color:var(--orange);line-height:1;
+  font-variation-settings:"opsz" 144,"SOFT" 100;
+}
+.prob-card h3{
+  font-family:var(--font-display);font-weight:400;
+  font-variation-settings:"opsz" 96;
+  font-size:clamp(1.3rem,1.8vw,1.6rem);line-height:1.15;letter-spacing:-.01em;color:var(--white);
+}
+.prob-card p{color:#a8a8a8;font-size:.98rem;line-height:1.65}
+.prob-card .tag{
+  margin-top:auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#6a6a6a;padding-top:18px;border-top:1px solid var(--line-dark);
+}
+
+/* ============================================================
+   SOLUCIÓN — Atelier 03
+   ============================================================ */
+.sol-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(56px,7vw,96px)}
+.sol-system{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:22px;display:inline-flex;align-items:center;gap:12px;
+}
+.sol-system::before{content:"";width:30px;height:1px;background:var(--orange)}
+.sol-head h2{
+  font-family:var(--font-display);font-weight:380;
+  font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.028em;
+}
+.sol-head h2 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 144,"SOFT" 100}
+.sol-sub{font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.6;color:#3a3a3a}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.pillar{
+  background:var(--white);padding:clamp(26px,3vw,40px) clamp(22px,2.6vw,34px);
+  display:flex;flex-direction:column;gap:18px;min-height:320px;
+  transition:background .35s var(--ease),color .35s;position:relative;
+}
+.pillar:hover{background:var(--black);color:var(--white)}
+.pillar:hover .pillar-icon{border-color:var(--orange);transform:rotate(-6deg) scale(1.05)}
+.pillar:hover .pillar-icon svg{stroke:var(--orange)}
+.pillar:hover .pillar-k{color:#888}
+.pillar:hover .pillar-desc{color:#bdbdbd}
+.pillar-icon{
+  width:54px;height:54px;border:1.5px solid var(--black);border-radius:50%;
+  display:grid;place-items:center;transition:border-color .35s,transform .5s var(--ease);
+}
+.pillar-icon svg{width:24px;height:24px;stroke:var(--black);transition:stroke .35s;fill:none;stroke-width:1.4}
+.pillar-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);transition:color .35s}
+.pillar h3{font-family:var(--font-display);font-weight:420;font-variation-settings:"opsz" 72;
+  font-size:1.32rem;line-height:1.18;letter-spacing:-.01em}
+.pillar-desc{font-size:.94rem;line-height:1.6;color:#555;transition:color .35s}
+
+/* ============================================================
+   ARTESANÍA (sección oscura)
+   ============================================================ */
+.craft{
+  background:linear-gradient(180deg,#0D0B08 0%,var(--black) 70%);
+  color:var(--white);overflow:hidden;
+}
+.craft::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 15% 0%,rgba(251,191,36,.09),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(251,191,36,.02) 0 1px,transparent 1px 30px);
+}
+.craft-inner{position:relative;z-index:2}
+.craft-head{max-width:720px;margin-bottom:clamp(40px,5vw,64px)}
+.craft-head h2{
+  font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2.1rem,4.8vw,3.6rem);line-height:1;letter-spacing:-.02em;margin-top:18px;text-wrap:balance;
+}
+.craft-head h2 em{font-style:italic;color:var(--amber);font-variation-settings:"opsz" 144,"SOFT" 100}
+.craft-head p{color:#bdbdbd;font-size:1.05rem;line-height:1.7;max-width:56ch;margin-top:18px}
+
+.craft-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+
+.craft-fig{
+  border:1px solid var(--line-dark);border-radius:16px;
+  background:#0F0E0C;
+  padding:clamp(18px,2.4vw,30px);
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.9);
+  transition:border-color .4s,transform .5s var(--ease);
+}
+.craft-fig:hover{border-color:rgba(251,191,36,.35);transform:translateY(-4px)}
+.craft-fig svg{width:100%;height:auto;display:block}
+
+.craft-side{display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)}
+.craft-steps{display:flex;flex-direction:column}
+.craft-step{
+  display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:flex-start;
+  padding:20px 0;border-bottom:1px solid var(--line-dark);
+}
+.craft-step:first-child{border-top:1px solid var(--line-dark)}
+.craft-step .n{
+  font-family:var(--font-display);font-style:italic;font-weight:300;
+  font-size:1.9rem;color:var(--amber);line-height:1;
+  font-variation-settings:"opsz" 144,"SOFT" 100;
+}
+.craft-step h3{font-family:var(--font-display);font-weight:420;font-size:1.18rem;letter-spacing:-.01em;color:var(--white)}
+.craft-step p{color:#a8a8a8;font-size:.95rem;line-height:1.65;margin-top:4px}
+
+.craft-photo{position:relative}
+.craft-photo .frame{
+  aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#141210;
+  box-shadow:0 40px 90px -46px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);
+}
+.craft-photo .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.craft-photo:hover .frame img{transform:scale(1.05)}
+.craft-photo .frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(10,10,10,.6));
+}
+.craft-photo .badge{
+  position:absolute;right:16px;bottom:16px;z-index:2;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(10,10,10,.72);color:var(--amber);padding:8px 13px;border-radius:100px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(251,191,36,.28);
+  animation:floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ============================================================
+   GALERÍA
+   ============================================================ */
+.gallery-block{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(32px,5vw,72px);align-items:center}
+.gallery-main{
+  position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#eee;
+  box-shadow:var(--shadow-lift);
+}
+.gallery-main img{width:100%;height:100%;object-fit:cover;
+  transition:opacity .26s var(--ease),transform 1.2s var(--ease);}
+.gallery-main:hover img{transform:scale(1.04)}
+.gallery-main.swap img{opacity:0}
+.gallery-main .badge{
+  position:absolute;top:16px;left:16px;z-index:2;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  background:rgba(10,10,10,.78);color:#fff;padding:7px 12px;border-radius:100px;backdrop-filter:blur(8px);
+}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.thumb{
+  aspect-ratio:1/1;border-radius:6px;overflow:hidden;position:relative;
+  border:2px solid transparent;background:#eee;padding:0;
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.thumb:hover img{transform:scale(1.08)}
+.thumb:hover{transform:translateY(-3px)}
+.thumb.active{border-color:var(--orange);box-shadow:0 10px 24px -10px rgba(255,107,53,.5)}
+.thumb .idx{position:absolute;bottom:6px;left:6px;font-family:var(--font-mono);font-size:9px;
+  color:#fff;background:rgba(10,10,10,.7);padding:2px 6px;border-radius:100px;letter-spacing:.08em}
+
+.gallery-copy h2{font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.02em;margin:18px 0 22px;text-wrap:balance}
+.gallery-copy h2 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 144,"SOFT" 100}
+.gallery-copy p{color:#444;font-size:1.02rem;line-height:1.7;margin-bottom:16px}
+.spec-list{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.spec{background:var(--white);padding:16px 18px;transition:background .3s}
+.spec:hover{background:var(--gray-soft)}
+.spec .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:6px}
+.spec .v{font-family:var(--font-display);font-size:1.05rem;font-weight:420}
+
+/* ============================================================
+   COUNTDOWN / URGENCIA
+   ============================================================ */
+.countdown{
+  background:var(--black);color:var(--white);
+  position:relative;overflow:hidden;
+}
+.countdown::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(80% 120% at 50% 0%,rgba(255,107,53,.22),transparent 60%);
+}
+.countdown-inner{position:relative;z-index:2;text-align:center}
+.countdown .eyebrow{justify-content:center;color:var(--amber)}
+.countdown h2{
+  font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2rem,5vw,3.8rem);line-height:1;letter-spacing:-.02em;margin:18px 0 12px;text-wrap:balance;
+}
+.countdown h2 em{font-style:italic;color:var(--amber);font-variation-settings:"opsz" 144,"SOFT" 100}
+.countdown p.sub{color:#bdbdbd;max-width:48ch;margin:0 auto 40px;font-size:1.02rem}
+.timer{display:flex;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
+.timer-unit{
+  background:linear-gradient(180deg,#161616,#0d0d0d);border:1px solid var(--line-dark);
+  border-radius:14px;padding:clamp(18px,2.4vw,28px) clamp(20px,2.8vw,38px);min-width:clamp(86px,12vw,130px);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.timer-unit:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.4);box-shadow:0 18px 40px -18px rgba(251,191,36,.25)}
+.timer-unit .n{font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144;
+  font-size:clamp(2.4rem,6vw,4rem);line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}
+.timer-unit .l{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-top:8px}
+.timer-sep{display:grid;place-items:center;font-family:var(--font-display);font-size:2.4rem;color:#333}
+
+/* ============================================================
+   VALUE STACK
+   ============================================================ */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.vs-list{display:flex;flex-direction:column;gap:0}
+.vs-item{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--line);
+  transition:padding-left .35s var(--ease);
+}
+.vs-item:first-child{border-top:1px solid var(--line)}
+.vs-item:hover{padding-left:8px}
+.vs-item .info{display:flex;gap:16px;align-items:flex-start}
+.vs-item .num{font-family:var(--font-mono);font-size:11px;color:var(--orange);font-weight:600;
+  width:24px;flex-shrink:0;padding-top:3px;letter-spacing:.06em}
+.vs-item .name{font-family:var(--font-display);font-weight:430;font-size:1.06rem;line-height:1.35}
+.vs-item .name span{display:block;font-family:var(--font-body);font-size:.82rem;color:var(--gray);font-weight:400;margin-top:3px}
+.vs-item .price{font-family:var(--font-mono);font-size:.95rem;color:var(--gray);text-decoration:line-through;white-space:nowrap;padding-top:3px}
+.vs-item.bonus .name{color:var(--black)}
+.vs-item.bonus .badge{display:inline-block;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;
+  background:var(--amber);color:var(--black);padding:2px 7px;border-radius:100px;margin-left:8px;vertical-align:middle;font-weight:600}
+
+.vs-total{margin-top:28px;background:var(--black);color:var(--white);border-radius:16px;padding:clamp(24px,3vw,36px);
+  box-shadow:0 40px 90px -50px rgba(10,10,10,.7)}
+.vs-total .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.vs-total .row .k{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a9a9a}
+.vs-total .row .v{font-family:var(--font-mono);font-size:1.05rem;color:#cfcfcf;text-decoration:line-through}
+.vs-total .final{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;border-top:1px solid var(--line-dark)}
+.vs-total .final .k{font-family:var(--font-display);font-size:1.3rem;font-weight:420}
+.vs-total .final .k span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;font-weight:500}
+.vs-total .final .v{font-family:var(--font-display);font-size:clamp(2.6rem,5vw,3.6rem);font-weight:380;line-height:1;color:var(--amber);letter-spacing:-.02em}
+.vs-total .final .v small{font-size:1rem;color:#888;font-family:var(--font-mono);letter-spacing:.04em;margin-left:6px;vertical-align:middle}
+.vs-pay{margin-top:18px;display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.vs-pay svg{width:18px;height:18px;stroke:var(--amber);fill:none;stroke-width:1.6}
+
+.vs-visual{position:relative}
+.vs-visual .frame{aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#eee;box-shadow:var(--shadow-lift)}
+.vs-visual .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.vs-visual:hover .frame img{transform:scale(1.04)}
+.vs-visual .floating{
+  position:absolute;bottom:-22px;left:-22px;z-index:2;
+  background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.3);
+  display:flex;align-items:center;gap:14px;
+  animation:floaty 6s ease-in-out infinite;
+}
+.vs-visual .floating .ic{width:42px;height:42px;border-radius:50%;background:var(--black);display:grid;place-items:center;flex:none}
+.vs-visual .floating .ic svg{width:20px;height:20px;stroke:var(--amber);fill:none;stroke-width:1.6}
+.vs-visual .floating .t{font-family:var(--font-display);font-size:1.1rem;font-weight:430;line-height:1.1;color:var(--black)}
+.vs-visual .floating .t span{display:block;font-family:var(--font-mono);font-size:10px;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-top:2px}
+
+/* ============================================================
+   GARANTÍA
+   ============================================================ */
+.guarantee{background:var(--amber);color:var(--black);position:relative;overflow:hidden}
+.guarantee::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 100% at 90% 10%,rgba(255,255,255,.5),transparent 60%),
+    repeating-linear-gradient(115deg,rgba(10,10,10,.03) 0 1px,transparent 1px 26px);
+}
+.guarantee-inner{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,4vw,56px);align-items:center}
+.guarantee .shield{width:clamp(90px,12vw,140px);height:auto;flex-shrink:0;transition:transform .6s var(--ease)}
+.guarantee .shield:hover{transform:scale(1.05) rotate(-2deg)}
+.guarantee .shield svg{width:100%;height:auto}
+.guarantee h2{font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 40;
+  font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.05;letter-spacing:-.015em;margin-bottom:16px;text-wrap:balance}
+.guarantee h2 em{font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100}
+.guarantee p{font-size:1.05rem;line-height:1.65;max-width:62ch}
+.guarantee .stamp{margin-top:22px;display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  background:var(--black);color:var(--amber);padding:10px 16px;border-radius:100px;
+  transition:letter-spacing .3s,box-shadow .3s}
+.guarantee .stamp:hover{letter-spacing:.2em;box-shadow:0 12px 30px -12px rgba(10,10,10,.5)}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-wrap{max-width:860px;margin:0 auto}
+.faq-head{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.faq-head h2{font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.02em;margin-top:16px;text-wrap:balance}
+.faq-head h2 em{font-style:italic;color:var(--orange);font-variation-settings:"opsz" 144,"SOFT" 100}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:24px 0;text-align:left;font-family:var(--font-display);font-weight:430;
+  font-variation-settings:"opsz" 72;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.3;letter-spacing:-.01em;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--orange)}
+.faq-q .ico{width:28px;height:28px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  transition:background .3s,transform .4s var(--ease),border-color .3s}
+.faq-q .ico::before,.faq-q .ico::after{content:"";position:absolute;background:var(--black);transition:transform .4s var(--ease),background .3s}
+.faq-q .ico::before{width:12px;height:1.5px}
+.faq-q .ico::after{width:1.5px;height:12px}
+.faq-item.open .faq-q .ico{background:var(--orange);border-color:var(--orange);transform:rotate(180deg)}
+.faq-item.open .faq-q .ico::before{background:var(--white)}
+.faq-item.open .faq-q .ico::after{transform:scaleY(0);background:var(--white)}
+.js .faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.faq-a-inner{padding:0 0 26px;color:#4a4a4a;font-size:1rem;line-height:1.7;max-width:70ch}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.form-section{background:var(--black);color:var(--white)}
+.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,5vw,80px);align-items:start}
+.form-aside h2{font-family:var(--font-display);font-weight:380;font-variation-settings:"opsz" 144,"SOFT" 30;
+  font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:.98;letter-spacing:-.02em;margin:20px 0 22px;text-wrap:balance}
+.form-aside h2 em{font-style:italic;color:var(--amber);font-variation-settings:"opsz" 144,"SOFT" 100}
+.form-aside p{color:#bdbdbd;font-size:1.02rem;line-height:1.7;margin-bottom:28px}
+.form-bullets{display:flex;flex-direction:column;gap:14px}
+.form-bullets li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-size:.96rem;color:#dcdcdc}
+.form-bullets li svg{width:20px;height:20px;flex-shrink:0;stroke:var(--amber);fill:none;stroke-width:1.6;margin-top:2px}
+
+.form-card{background:#111;border:1px solid var(--line-dark);border-radius:18px;padding:clamp(24px,3vw,40px);
+  box-shadow:0 50px 120px -60px rgba(0,0,0,.9)}
+.form-card .fh{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line-dark);margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.form-card .fh .t{font-family:var(--font-display);font-size:1.4rem;font-weight:430}
+.form-card .fh .t span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;font-weight:500}
+.form-card .fh .p{font-family:var(--font-display);font-size:1.9rem;color:var(--amber);font-weight:380}
+.form-card .fh .p small{font-family:var(--font-mono);font-size:10px;color:#888;display:block;text-align:right;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+.field{margin-bottom:22px}
+.field label{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;margin-bottom:10px;font-weight:500}
+.field label .req{color:var(--orange)}
+.field input,.field textarea{
+  width:100%;background:#0c0c0c;border:1px solid var(--line-dark);border-radius:10px;
+  padding:14px 16px;color:var(--white);font-size:.98rem;transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.field input::placeholder,.field textarea::placeholder{color:#555}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--orange);background:#0a0a0a;box-shadow:0 0 0 3px rgba(255,107,53,.14)}
+.field input.invalid,.field textarea.invalid{border-color:#ff4d2e;box-shadow:0 0 0 3px rgba(255,77,46,.12)}
+.field textarea{resize:vertical;min-height:80px}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Size selector */
+.size-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.size-opt{
+  aspect-ratio:1/1;border:1px solid var(--line-dark);border-radius:10px;background:#0c0c0c;
+  display:grid;place-items:center;font-family:var(--font-mono);font-size:.92rem;color:#cfcfcf;
+  transition:all .25s var(--ease);position:relative;
+}
+.size-opt:hover{border-color:#666;color:#fff;transform:translateY(-2px)}
+.size-opt.active{background:var(--orange);border-color:var(--orange);color:var(--black);font-weight:600;
+  box-shadow:0 0 0 3px rgba(255,107,53,.22),0 10px 24px -10px rgba(255,107,53,.55)}
+.size-opt.active::after{
+  content:"";position:absolute;top:-7px;right:-7px;width:18px;height:18px;background:var(--amber);
+  color:var(--black);border-radius:50%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;background-size:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+
+/* Color swatches */
+.color-grid{display:flex;gap:14px;flex-wrap:wrap}
+.color-opt{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;padding:4px}
+.color-opt .sw{
+  width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  position:relative;transition:transform .3s var(--ease),box-shadow .3s;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.25),0 4px 10px -4px rgba(0,0,0,.6);
+}
+.color-opt .sw::before{ /* brillo elegante */
+  content:"";position:absolute;top:6px;left:9px;width:16px;height:9px;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));transform:rotate(-18deg);
+}
+.color-opt .sw::after{content:"";position:absolute;inset:-6px;border:2px solid transparent;border-radius:50%;transition:border-color .25s,box-shadow .25s}
+.color-opt:hover .sw{transform:scale(1.08)}
+.color-opt.active .sw::after{border-color:var(--orange);box-shadow:0 0 14px -2px rgba(255,107,53,.5)}
+.color-opt .lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;color:#9a9a9a;text-transform:uppercase;transition:color .25s}
+.color-opt.active .lbl{color:var(--amber)}
+.sw-cognac{background:linear-gradient(135deg,#9B4D2A,#6B2E14)}
+.sw-tan{background:linear-gradient(135deg,#C8956A,#8B5A2B)}
+.sw-noir{background:linear-gradient(135deg,#2a2a2a,#0a0a0a)}
+
+.form-cta{
+  width:100%;background:var(--orange);color:var(--black);
+  padding:18px;border-radius:12px;font-family:var(--font-mono);font-size:13px;
+  letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:background .25s,transform .3s var(--ease),box-shadow .3s,letter-spacing .3s;margin-top:8px;
+}
+.form-cta:hover{background:var(--amber);transform:translateY(-2px);letter-spacing:.2em;box-shadow:0 16px 40px -12px rgba(251,191,36,.5)}
+.form-cta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.form-microcopy{
+  margin-top:16px;text-align:center;font-family:var(--font-mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.form-microcopy svg{width:15px;height:15px;stroke:var(--amber);fill:none;stroke-width:1.8}
+.form-err{color:var(--orange);font-family:var(--font-mono);font-size:11px;margin-top:8px;letter-spacing:.06em;display:none}
+.form-err.show{display:block}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--black);color:#9a9a9a;border-top:1px solid var(--line-dark);padding:48px 0 32px}
+.foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand .mark{width:32px;height:32px;border:1.5px solid var(--orange);border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;color:var(--orange);font-weight:600}
+.foot-brand .name{font-family:var(--font-display);font-size:1.3rem;color:#fff;letter-spacing:.1em}
+.foot-brand .name span{display:block;font-family:var(--font-mono);font-size:10px;color:#6a6a6a;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap}
+.foot-links a{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;transition:color .25s,letter-spacing .3s}
+.foot-links a:hover{color:var(--orange);letter-spacing:.2em}
+.foot-bottom{margin-top:36px;padding-top:24px;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:#6a6a6a;text-transform:uppercase}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero-visual{aspect-ratio:4/3;order:-1}
+  .hero-meta-top{position:static;margin-bottom:8px}
+  .hero{align-items:flex-start;padding-top:100px}
+  .sol-head{grid-template-columns:1fr;gap:24px}
+  .pillars{grid-template-columns:1fr 1fr}
+  .gallery-block{grid-template-columns:1fr}
+  .vs-grid{grid-template-columns:1fr;gap:48px}
+  .vs-visual{order:-1;max-width:520px}
+  .form-grid{grid-template-columns:1fr}
+  .guarantee-inner{grid-template-columns:1fr;text-align:center}
+  .guarantee .shield{margin:0 auto;max-width:100px}
+  .guarantee p{margin-inline:auto}
+  .prob-grid{grid-template-columns:1fr}
+  .craft-grid{grid-template-columns:1fr}
+  .craft-side{order:-1}
+  .craft-photo{max-width:480px}
+}
+@media (max-width:640px){
+  .pillars{grid-template-columns:1fr}
+  .field-2{grid-template-columns:1fr}
+  .size-grid{grid-template-columns:repeat(4,1fr)}
+  .spec-list{grid-template-columns:1fr}
+  .timer-sep{display:none}
+  .hero-meta-row{gap:18px 24px}
+  .hero-scroll{display:none}
+  .nav{padding:14px var(--gutter)}
+  .nav-cta{font-size:10px;padding:8px 13px;letter-spacing:.1em}
+  .vs-visual .floating{left:50%;transform:translateX(-50%);bottom:-18px;animation:none}
+  .craft-photo .badge{right:10px;bottom:10px}
+  .foot-grid{flex-direction:column;align-items:flex-start}
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .hero-visual img{animation:none!important}
+  .marquee-track{animation:none!important}
+  .hero-tag .pulse,.hero-scroll .line{animation:none!important}
+  .vs-visual .floating,.craft-photo .badge{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="progress" id="progress" role="presentation"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="PASO FIRME, volver arriba">
+    <span class="mark">PF</span>
+    <span>PASO FIRME</span>
+  </a>
+  <a href="#reservar" class="nav-cta">
+    <span class="dot"></span>
+    Reservar par
+  </a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-meta-top">
+    <span class="hero-tag"><span class="pulse"></span> Producción artesanal · Bogotá</span>
+    <span class="hero-tag">Atelier 03 / 2025</span>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow reveal">Edición limitada · 60 pares</span>
+      <h1 class="reveal d1">Botas hechas para durar <em>tres años.</em></h1>
+      <p class="hero-sub reveal d2">
+        Cuero curtido vegetal. Cosida a mano con el método <b>Goodyear de 1872</b>.
+        Diseñada para caminar mil kilómetros sin perder la forma.
+        Cuando se gaste la suela, la reemplazamos. La bota sigue.
+        <b>Paga al recibir.</b>
+      </p>
+      <div class="hero-meta-row reveal d3">
+        <div class="hero-meta-item"><span class="v">28<em>d</em></span><span class="k">Curtido vegetal</span></div>
+        <div class="hero-meta-item"><span class="v">3 <em>años</em></span><span class="k">Garantía</span></div>
+        <div class="hero-meta-item"><span class="v">60</span><span class="k">Pares por edición</span></div>
+        <div class="hero-meta-item"><span class="v">$189</span><span class="k">Pago al recibir</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal d2">
+      <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=900&h=1100&fit=crop&q=80"
+           alt="Botas Atelier 03 de cuero marrón curtido vegetal, cosidas a mano"
+           loading="eager" fetchpriority="high" decoding="async"
+           onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=900&h=1100&fit=crop&q=80'">
+      <div class="plate">
+        <span>Atelier 03 · Chelsea</span>
+        <span class="price">$189</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<!-- MARQUEE confianza -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Cosida <b>Goodyear</b> 1872</span>
+    <span>Cuero <b>curtido vegetal</b> 28 días</span>
+    <span><b>Paga</b> al recibir</span>
+    <span>Garantía <b>3 años</b></span>
+    <span>Envío sin costo <b>LATAM</b></span>
+    <span>Edición <b>60 pares</b></span>
+    <span>Cosida <b>Goodyear</b> 1872</span>
+    <span>Cuero <b>curtido vegetal</b> 28 días</span>
+    <span><b>Paga</b> al recibir</span>
+    <span>Garantía <b>3 años</b></span>
+    <span>Envío sin costo <b>LATAM</b></span>
+    <span>Edición <b>60 pares</b></span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section-pad dark" id="problema">
+  <div class="wrap">
+    <div class="prob-head reveal">
+      <span class="eyebrow light">El problema</span>
+      <h2>La fast fashion te vendió zapatos que <em>no duran.</em></h2>
+    </div>
+    <div class="prob-grid">
+      <article class="prob-card reveal d1">
+        <span class="prob-num">01</span>
+        <h3>Compraste zapatos que duraron 8 meses.</h3>
+        <p>Gastaste $80 en zapatos que se rompieron antes del primer año. Los tiraste. Compraste otros. Otro $80. Otra vez lo mismo.</p>
+        <span class="tag">Ciclo de desperdicio</span>
+      </article>
+      <article class="prob-card reveal d2">
+        <span class="prob-num">02</span>
+        <h3>Tus zapatos se ven bien pero duelen.</h3>
+        <p>Te lucen bien pero después de 4 horas te duelen los pies. La plantilla es plana, el material no respira, el soporte no existe.</p>
+        <span class="tag">Confort ausente</span>
+      </article>
+      <article class="prob-card reveal d3">
+        <span class="prob-num">03</span>
+        <h3>No sabes qué talla pedir online.</h3>
+        <p>Pides una talla, no te queda. Tienes que devolver, esperar, volver a pedir. Cada intento es una semana perdida.</p>
+        <span class="tag">Fricción de compra</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN — Atelier 03 -->
+<section class="section-pad soft" id="solucion">
+  <div class="wrap">
+    <div class="sol-head">
+      <div class="reveal">
+        <span class="sol-system">El sistema · Método Atelier</span>
+        <h2>Atelier <em>03</em></h2>
+      </div>
+      <div class="reveal d1">
+        <p class="sol-sub">La bota Chelsea de cuero curtido vegetal. Cuatro decisiones de construcción que la hacen reparable, cómoda y durable por décadas, no por meses.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar reveal d1">
+        <div class="pillar-icon">
+          <!-- aguja / cosido -->
+          <svg viewBox="0 0 24 24"><path d="M3 21 21 3"/><path d="M14 6l4 4"/><path d="M8 12c2 2 6 2 8 0"/><circle cx="5" cy="19" r="1.2"/></svg>
+        </div>
+        <span class="pillar-k">Pilar 01 · Construcción</span>
+        <h3>Cosida Goodyear</h3>
+        <p class="pillar-desc">La suela se cose, no se pega. Cuando se gaste, la desmontamos y volvemos a coser una nueva. La bota sigue.</p>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="pillar-icon">
+          <!-- plantilla anatómica -->
+          <svg viewBox="0 0 24 24"><path d="M4 14c2-1 4-1 6 0s4 1 6 0 4-1 4 1"/><path d="M4 14c0-3 3-6 8-6s8 3 8 6"/><path d="M7 17h10"/></svg>
+        </div>
+        <span class="pillar-k">Pilar 02 · Confort</span>
+        <h3>Plantilla viscoelástica</h3>
+        <p class="pillar-desc">Anatómica, de espuma viscoelástica de 8mm. Se adapta a tu pie en 48 horas y mantiene el soporte durante años.</p>
+      </div>
+      <div class="pillar reveal d3">
+        <div class="pillar-icon">
+          <!-- cuero -->
+          <svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M5 9h14"/><path d="M9 5v14"/><path d="M5 14h14"/></svg>
+        </div>
+        <span class="pillar-k">Pilar 03 · Material</span>
+        <h3>Curtido vegetal 28d</h3>
+        <p class="pillar-desc">Cuero curtido con taninos de árbol durante 28 días. Sin cromo, sin químicos agresivos. Envejece con carácter.</p>
+      </div>
+      <div class="pillar reveal d4">
+        <div class="pillar-icon">
+          <!-- forro / capas -->
+          <svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg>
+        </div>
+        <span class="pillar-k">Pilar 04 · Interior</span>
+        <h3>Forro en piel de becerro</h3>
+        <p class="pillar-desc">Forro interior completo en piel de becerro afinada. Respira, absorbe humedad y no genera ampollas desde el primer uso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTESANÍA (dark) -->
+<section class="section-pad craft" id="artesania">
+  <div class="wrap craft-inner">
+    <div class="craft-head reveal">
+      <span class="eyebrow amber">La artesanía</span>
+      <h2>Construida a mano, <em>capa por capa.</em></h2>
+      <p>No hay línea de ensamblaje. Hay un banco de trabajo, dos manos y un método de 1872 que casi nadie usa porque toma doce veces más tiempo.</p>
+    </div>
+
+    <div class="craft-grid">
+      <div class="craft-fig reveal d1" aria-label="Diagrama de construcción Goodyear de la bota Atelier 03">
+        <svg viewBox="0 0 580 400" role="img" aria-label="Diagrama de las cuatro capas de construcción de la bota Atelier 03">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A241B"/><stop offset="1" stop-color="#1B1710"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3A2E1D"/><stop offset="1" stop-color="#241B10"/>
+            </linearGradient>
+            <linearGradient id="gW" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D69A3E"/><stop offset="1" stop-color="#8A5A1E"/>
+            </linearGradient>
+            <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1D1712"/><stop offset="1" stop-color="#0F0C09"/>
+            </linearGradient>
+            <filter id="ds" x="-20%" y="-40%" width="140%" height="200%">
+              <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#000" flood-opacity=".55"/>
+            </filter>
+          </defs>
+
+          <text x="24" y="34" font-family="Geist Mono, monospace" font-size="10" letter-spacing="2.2" fill="#8a8a8a">FIG. 01 — CONSTRUCCIÓN GOODYEAR</text>
+
+          <!-- guías verticales -->
+          <g stroke="rgba(255,255,255,.28)" stroke-width="1" stroke-dasharray="2 6">
+            <line x1="170" y1="106" x2="170" y2="136"/>
+            <line x1="170" y1="194" x2="170" y2="222"/>
+            <line x1="170" y1="248" x2="170" y2="280"/>
+          </g>
+
+          <!-- Capa 01 · plantilla -->
+          <g filter="url(#ds)">
+            <rect x="70" y="64" width="200" height="42" rx="21" fill="url(#g1)" stroke="rgba(255,255,255,.2)"/>
+          </g>
+          <line x1="278" y1="85" x2="360" y2="85" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+          <text x="368" y="81" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.5" fill="#FBBF24">01 · PLANTILLA</text>
+          <text x="368" y="97" font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1" fill="#9a9a9a">viscoelástica · 8 mm</text>
+
+          <!-- Capa 02 · corte de cuero -->
+          <g filter="url(#ds)">
+            <rect x="54" y="136" width="252" height="58" rx="29" fill="url(#g2)" stroke="rgba(251,191,36,.35)"/>
+          </g>
+          <line x1="314" y1="165" x2="360" y2="165" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+          <text x="368" y="161" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.5" fill="#FBBF24">02 · CORTE DE CUERO</text>
+          <text x="368" y="177" font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1" fill="#9a9a9a">curtido vegetal · 2.2 mm</text>
+
+          <!-- Capa 03 · welt cosida -->
+          <g filter="url(#ds)">
+            <rect x="46" y="222" width="268" height="26" rx="13" fill="url(#gW)" stroke="#FBBF24" stroke-opacity=".8"/>
+          </g>
+          <g stroke="#241505" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.5 8">
+            <line x1="62" y1="230" x2="298" y2="230"/>
+            <line x1="62" y1="240" x2="298" y2="240"/>
+          </g>
+          <line x1="322" y1="235" x2="360" y2="235" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+          <text x="368" y="231" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.5" fill="#FBBF24">03 · WELT COSIDA</text>
+          <text x="368" y="247" font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1" fill="#9a9a9a">Goodyear · cosido, no pegado</text>
+
+          <!-- Capa 04 · suela -->
+          <g filter="url(#ds)">
+            <rect x="58" y="280" width="248" height="54" rx="27" fill="url(#g4)" stroke="rgba(255,255,255,.16)"/>
+          </g>
+          <line x1="318" y1="307" x2="360" y2="307" stroke="rgba(251,191,36,.4)" stroke-width="1"/>
+          <text x="368" y="303" font-family="Geist Mono, monospace" font-size="11" letter-spacing="1.5" fill="#FBBF24">04 · SUELA</text>
+          <text x="368" y="319" font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1" fill="#9a9a9a">caucho resina · reemplazable</text>
+
+          <!-- nota de escala -->
+          <g stroke="rgba(255,255,255,.25)" stroke-width="1">
+            <line x1="46" y1="368" x2="96" y2="368"/>
+            <line x1="46" y1="363" x2="46" y2="373"/>
+            <line x1="96" y1="363" x2="96" y2="373"/>
+          </g>
+          <text x="106" y="372" font-family="Geist Mono, monospace" font-size="9.5" letter-spacing="1" fill="#6a6a6a">escala aproximada · corte transversal</text>
+        </svg>
+      </div>
+
+      <div class="craft-side">
+        <div class="craft-steps reveal d2">
+          <div class="craft-step">
+            <span class="n">01</span>
+            <div>
+              <h3>Corte</h3>
+              <p>Cada par se corta a mano del mismo lote de cuero curtido 28 días con taninos de árbol. El grano decide; no la máquina.</p>
+            </div>
+          </div>
+          <div class="craft-step">
+            <span class="n">02</span>
+            <div>
+              <h3>Montaje</h3>
+              <p>La welt se cose al corte con hilo encerado, curva a curva. Cosido, nunca pegado: por eso se puede reparar toda la vida.</p>
+            </div>
+          </div>
+          <div class="craft-step">
+            <span class="n">03</span>
+            <div>
+              <h3>Acabado</h3>
+              <p>Bordes pulidos a fuego lento, pátina de cera de abeja y control de calidad par por par antes de salir del taller.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-photo reveal d3">
+          <div class="frame">
+            <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=800&h=1000&fit=crop&q=80"
+                 alt="Manos ajustando los cordones de las botas de cuero Atelier 03"
+                 loading="lazy" decoding="async"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&h=1000&fit=crop&q=80'">
+          </div>
+          <span class="badge">Curtido 28 días · taninos de árbol</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section-pad" id="galeria">
+  <div class="wrap gallery-block">
+    <div class="reveal">
+      <div class="gallery-main" id="gallery-main">
+        <span class="badge" id="gallery-badge">Vista 01 / Frontal</span>
+        <img id="gallery-main-img"
+             src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=900&h=1100&fit=crop&q=80"
+             alt="Botas Atelier 03 vista frontal"
+             loading="lazy" decoding="async">
+      </div>
+      <div class="gallery-thumbs" role="tablist" aria-label="Vistas del producto">
+        <button class="thumb active" data-img="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=900&h=1100&fit=crop&q=80" data-label="Vista 01 / Frontal" aria-label="Vista frontal" role="tab" aria-selected="true">
+          <img src="https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=300&h=300&fit=crop&q=80" alt="Thumbnail frontal" loading="lazy" decoding="async">
+          <span class="idx">01</span>
+        </button>
+        <button class="thumb" data-img="https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=900&h=1100&fit=crop&q=80" data-label="Vista 02 / Perfil" aria-label="Vista perfil" role="tab" aria-selected="false">
+          <img src="https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=300&h=300&fit=crop&q=80" alt="Thumbnail perfil" loading="lazy" decoding="async">
+          <span class="idx">02</span>
+        </button>
+        <button class="thumb" data-img="https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=900&h=1100&fit=crop&q=80" data-label="Vista 03 / Detalle acabado" aria-label="Detalle del acabado" role="tab" aria-selected="false">
+          <img src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=300&h=300&fit=crop&q=80" alt="Thumbnail detalle" loading="lazy" decoding="async">
+          <span class="idx">03</span>
+        </button>
+        <button class="thumb" data-img="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=900&h=1100&fit=crop&q=80" data-label="Vista 04 / En uso" aria-label="Vista en uso" role="tab" aria-selected="false">
+          <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=300&h=300&fit=crop&q=80" alt="Thumbnail en uso" loading="lazy" decoding="async">
+          <span class="idx">04</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery-copy reveal d1">
+      <span class="eyebrow">Cuatro ángulos</span>
+      <h2>Cuero que <em>envejece</em>, no que se gasta.</h2>
+      <p>Cada par es cortado a mano del mismo lote de cuero curtido vegetal. El grano natural varía levemente entre pares: eso es la firma de un material real, no de una impresión industrial.</p>
+      <p>La welt cosida a mano es visible en el perfil. Es la línea que separa una bota desechable de una que podrás heredar.</p>
+      <div class="spec-list">
+        <div class="spec"><div class="k">Material</div><div class="v">Curtido vegetal 2.2mm</div></div>
+        <div class="spec"><div class="k">Construcción</div><div class="v">Goodyear welt</div></div>
+        <div class="spec"><div class="k">Suela</div><div class="v">Caucho resina</div></div>
+        <div class="spec"><div class="k">Forro</div><div class="v">Piel de becerro</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN / URGENCIA -->
+<section class="section-pad countdown" id="countdown-sec">
+  <div class="wrap countdown-inner">
+    <span class="eyebrow amber reveal">Urgencia real · No falsa</span>
+    <h2 class="reveal d1">Cuando el reloj llegue a cero, <em>la edición cierra.</em></h2>
+    <p class="sub reveal d2">Quedan pares de la tirada Atelier 03. Al agotarse los 60, la próxima producción entra en 4 meses. Reserva hoy tu par y paga al recibir.</p>
+    <div class="timer reveal d2" id="timer" role="timer" aria-live="off">
+      <div class="timer-unit"><div class="n" id="t-d">00</div><div class="l">Días</div></div>
+      <div class="timer-sep" aria-hidden="true">:</div>
+      <div class="timer-unit"><div class="n" id="t-h">00</div><div class="l">Horas</div></div>
+      <div class="timer-sep" aria-hidden="true">:</div>
+      <div class="timer-unit"><div class="n" id="t-m">00</div><div class="l">Min</div></div>
+      <div class="timer-sep" aria-hidden="true">:</div>
+      <div class="timer-unit"><div class="n" id="t-s">00</div><div class="l">Seg</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="section-pad" id="valor">
+  <div class="wrap vs-grid">
+    <div class="vs-list reveal">
+      <div class="vs-item">
+        <div class="info"><span class="num">01</span><div class="name">Botas Atelier 03<span>Cuero curtido vegetal · cosida Goodyear</span></div></div>
+        <span class="price">$240</span>
+      </div>
+      <div class="vs-item bonus">
+        <div class="info"><span class="num">02</span><div class="name">Plantilla anatómica viscoelástica<span>Incluida · 8mm memoria de forma</span></div></div>
+        <span class="price">$40</span>
+      </div>
+      <div class="vs-item bonus">
+        <div class="info"><span class="num">03</span><div class="name">Cambio gratis 30 días<span>Si no te queda, te enviamos la talla correcta</span></div></div>
+        <span class="price">$20</span>
+      </div>
+      <div class="vs-item bonus">
+        <div class="info"><span class="num">04</span><div class="name">Garantía 3 años<span>Reparamos o reemplazamos, sin costo</span></div></div>
+        <span class="price">$50</span>
+      </div>
+      <div class="vs-item bonus">
+        <div class="info"><span class="num">05</span><div class="name">Envío sin costo<span>A toda LATAM · 3 a 7 días hábiles</span></div></div>
+        <span class="price">$25</span>
+      </div>
+
+      <div class="vs-total">
+        <div class="row"><span class="k">Valor total</span><span class="v">$375</span></div>
+        <div class="final">
+          <div class="k"><span>Precio de hoy</span>Edición Atelier 03</div>
+          <div class="v">$189<small>USD</small></div>
+        </div>
+        <div class="vs-pay">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+          Paga al recibir · 100% sin riesgo
+        </div>
+      </div>
+    </div>
+
+    <div class="vs-visual reveal d1">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1449505278894-297fdb3edbc1?w=900&h=1100&fit=crop&q=80"
+             alt="Botas Atelier 03 de cuero sobre suelo de madera"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=900&h=1100&fit=crop&q=80'">
+      </div>
+      <div class="floating">
+        <div class="ic">
+          <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="t">3 años<span>Garantía real</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<section class="section-pad guarantee" id="garantia">
+  <div class="wrap guarantee-inner">
+    <div class="shield reveal">
+      <svg viewBox="0 0 100 110" fill="none">
+        <path d="M50 4 L92 18 V56 C92 82 72 96 50 106 C28 96 8 82 8 56 V18 Z" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="2"/>
+        <path d="M50 14 L84 25 V55 C84 76 68 88 50 96 C32 88 16 76 16 55 V25 Z" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity=".5"/>
+        <path d="M34 56 L46 68 L68 42" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="50" y="92" text-anchor="middle" font-family="Geist Mono, monospace" font-size="7" fill="#FBBF24" letter-spacing="1.5">3 AÑOS</text>
+      </svg>
+    </div>
+    <div class="reveal d1">
+      <h2>Si en 30 días no estás <em>100% satisfecho</em>, te devolvemos cada peso.</h2>
+      <p>Sin preguntas. Si se gasta la suela en 3 años, la reemplazamos sin costo. Si el cuero se marca, lo restauramos. Tu par de Atelier 03 no es desechable: es un objeto que cuidamos contigo.</p>
+      <span class="stamp">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M5 12l5 5 9-11"/></svg>
+        Garantía sellada · PASO FIRME
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad soft" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="faq-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Todo lo que necesitas <em>antes</em> de pedir.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal d1">
+        <button class="faq-q" aria-expanded="false">¿Cómo sé mi talla?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Mide tu pie de talón a punta en cm, parado, al final del día. Suma 1 cm y compara con nuestra tabla: EU 39 = 25cm, 40 = 25.6, 41 = 26.3, 42 = 27, 43 = 27.7, 44 = 28.4, 45 = 29.1. Si estás entre dos tallas, pide la mayor. Y si fallas, el cambio es gratis en 30 días.</div></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q" aria-expanded="false">¿El cuero necesita cuidado especial?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">No. El curtido vegetal se ve mejor con el uso. Cepíllalo en seco una vez al mes y, si quieres, aplica una capa fina de crema de cuero neutra cada 3 meses. Evita dejarlo al sol directo por semanas. El resto lo hace el tiempo.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" aria-expanded="false">¿Cuánto tarda el envío?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Entre 3 y 7 días hábiles a cualquier ciudad de LATAM. Te enviamos número de seguimiento el mismo día de la compra. El envío no tiene costo, y pagas solo cuando el par llega a tu puerta.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" aria-expanded="false">¿Qué colores hay disponibles?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Tres, todos en cuero curtido vegetal: <b>Cognac</b> (marrón profundo), <b>Tan</b> (tono miel) y <b>Noir</b> (negro con destello). Cada color envejece distinto: el Cognac adquiere pátina rojiza, el Tan se aclara, el Noir se vuelve más profundo.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q" aria-expanded="false">¿Puedo usarlas todos los días?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sí, están diseñadas para eso. La welt Goodyear y la suela de caucho resina aguantan uso diario urbano. Recomendamos un día de descanso cada 5 para que el cuero se airee y la plantilla viscoelástica recupere su forma.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q" aria-expanded="false">¿Qué pasa si no me quedan?<span class="ico"></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Te enviamos la talla correcta sin costo, o te devolvemos cada peso. Sin preguntas. Tienes 30 días desde la recepción. Como pagas al recibir, en la práctica no arriesgas nada: ves el par, te lo pruebas, y recién ahí confirmas.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section-pad form-section" id="reservar">
+  <div class="wrap form-grid">
+    <div class="form-aside reveal">
+      <span class="eyebrow amber">Reserva tu par</span>
+      <h2>Tu par de <em>Atelier 03</em>, reservado en 30 segundos.</h2>
+      <p>Completa el formulario. Te contactamos por WhatsApp para confirmar talla, color y dirección. <strong style="color:#fff">No pagas nada ahora.</strong> Pagas cuando el par llega a tu puerta.</p>
+      <ul class="form-bullets">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Sin pago por adelantado · pagas al recibir</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Confirmación humana por WhatsApp en menos de 2h</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Cambio gratis o devolución total en 30 días</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Envío sin costo a toda LATAM</li>
+      </ul>
+    </div>
+
+    <form class="form-card reveal d1" id="order-form" novalidate>
+      <div class="fh">
+        <div class="t"><span>Pedido</span>Botas Atelier 03</div>
+        <div class="p">$189<small>USD · al recibir</small></div>
+      </div>
+
+      <div class="field-2">
+        <div class="field">
+          <label for="f-nombre">Nombre <span class="req">*</span></label>
+          <input type="text" name="nombre" id="f-nombre" placeholder="Tu nombre" required autocomplete="name">
+          <div class="form-err" id="err-nombre">Escribe tu nombre</div>
+        </div>
+        <div class="field">
+          <label for="f-whatsapp">WhatsApp <span class="req">*</span></label>
+          <input type="tel" name="whatsapp" id="f-whatsapp" placeholder="+52 555 123 4567" required autocomplete="tel">
+          <div class="form-err" id="err-whatsapp">Escribe tu número de WhatsApp</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="label-size">Talla (EU) <span class="req">*</span></label>
+        <div class="size-grid" id="size-grid" role="radiogroup" aria-labelledby="label-size">
+          <button type="button" class="size-opt" data-size="39" role="radio" aria-checked="false">39</button>
+          <button type="button" class="size-opt" data-size="40" role="radio" aria-checked="false">40</button>
+          <button type="button" class="size-opt" data-size="41" role="radio" aria-checked="false">41</button>
+          <button type="button" class="size-opt" data-size="42" role="radio" aria-checked="false">42</button>
+          <button type="button" class="size-opt" data-size="43" role="radio" aria-checked="false">43</button>
+          <button type="button" class="size-opt" data-size="44" role="radio" aria-checked="false">44</button>
+          <button type="button" class="size-opt" data-size="45" role="radio" aria-checked="false">45</button>
+        </div>
+        <div class="form-err" id="err-size">Selecciona una talla</div>
+      </div>
+
+      <div class="field">
+        <label id="label-color">Color <span class="req">*</span></label>
+        <div class="color-grid" id="color-grid" role="radiogroup" aria-labelledby="label-color">
+          <button type="button" class="color-opt" data-color="Cognac" role="radio" aria-checked="false">
+            <span class="sw sw-cognac"></span><span class="lbl">Cognac</span>
+          </button>
+          <button type="button" class="color-opt" data-color="Tan" role="radio" aria-checked="false">
+            <span class="sw sw-tan"></span><span class="lbl">Tan</span>
+          </button>
+          <button type="button" class="color-opt" data-color="Noir" role="radio" aria-checked="false">
+            <span class="sw sw-noir"></span><span class="lbl">Noir</span>
+          </button>
+        </div>
+        <div class="form-err" id="err-color">Selecciona un color</div>
+      </div>
+
+      <div class="field">
+        <label for="f-direccion">Dirección de envío <span class="req">*</span></label>
+        <textarea name="direccion" id="f-direccion" placeholder="Calle, número, ciudad, país" required></textarea>
+        <div class="form-err" id="err-direccion">Escribe tu dirección de envío</div>
+      </div>
+
+      <button type="submit" class="form-cta">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Reservar mi par
+      </button>
+      <div class="form-microcopy">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+        Pagas cuando recibes · 100% sin riesgo
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="mark">PF</span>
+        <div class="name">PASO FIRME<span>Atelier · Bogotá</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="#solucion">El sistema</a>
+        <a href="#artesania">Artesanía</a>
+        <a href="#galeria">Galería</a>
+        <a href="#garantia">Garantía</a>
+        <a href="#faq">FAQ</a>
+        <a href="#reservar">Reservar</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 PASO FIRME · Botas curtidas a mano</span>
+      <span>Edición Atelier 03 · 60 pares</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   PASO FIRME — Interacciones
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var reduceMotion = false;
+  try{
+    reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }catch(e){}
+
+  /* ---- Scroll progress bar + nav (rAF throttled) ---- */
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var ticking = false;
+
+  function onScroll(){
+    var h = document.documentElement;
+    var st = h.scrollTop || document.body.scrollTop;
+    var sh = (h.scrollHeight - h.clientHeight);
+    var pct = sh > 0 ? (st / sh) * 100 : 0;
+    progress.style.width = pct + '%';
+    if(st > 80){ nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  /* ---- Reveal on scroll (IntersectionObserver + fallback) ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  function makeVisible(el){ el.classList.add('is-visible'); }
+
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          makeVisible(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    // Fallback: si tras 1.2s algo visible en el viewport sigue oculto, mostrarlo
+    setTimeout(function(){
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight + 200){ makeVisible(el); }
+      });
+    }, 1200);
+  } else {
+    reveals.forEach(makeVisible);
+  }
+
+  /* ---- Galería con thumbnails ---- */
+  var mainImg = document.getElementById('gallery-main-img');
+  var mainBox = document.getElementById('gallery-main');
+  var badge = document.getElementById('gallery-badge');
+  var thumbs = document.querySelectorAll('.thumb');
+
+  thumbs.forEach(function(t){
+    t.addEventListener('click', function(){
+      if(t.classList.contains('active')) return;
+      var src = t.getAttribute('data-img');
+      var label = t.getAttribute('data-label');
+      thumbs.forEach(function(x){
+        x.classList.remove('active');
+        x.setAttribute('aria-selected','false');
+      });
+      t.classList.add('active');
+      t.setAttribute('aria-selected','true');
+      mainBox.classList.add('swap');
+      setTimeout(function(){
+        mainImg.src = src;
+        mainImg.alt = label;
+        badge.textContent = label;
+        mainBox.classList.remove('swap');
+      }, 200);
+    });
+  });
+
+  /* ---- Size selector ---- */
+  var sizeOpts = document.querySelectorAll('.size-opt');
+  var selectedSize = null;
+  var errSize = document.getElementById('err-size');
+
+  sizeOpts.forEach(function(s){
+    s.addEventListener('click', function(){
+      sizeOpts.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-checked','false'); });
+      s.classList.add('active');
+      s.setAttribute('aria-checked','true');
+      selectedSize = s.getAttribute('data-size');
+      errSize.classList.remove('show');
+    });
+  });
+
+  /* ---- Color swatches ---- */
+  var colorOpts = document.querySelectorAll('.color-opt');
+  var selectedColor = null;
+  var errColor = document.getElementById('err-color');
+
+  colorOpts.forEach(function(c){
+    c.addEventListener('click', function(){
+      colorOpts.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-checked','false'); });
+      c.classList.add('active');
+      c.setAttribute('aria-checked','true');
+      selectedColor = c.getAttribute('data-color');
+      errColor.classList.remove('show');
+    });
+  });
+
+  /* ---- Countdown 7 días (localStorage) ---- */
+  var KEY = 'pf_countdown_deadline_v1';
+  var DAYS = 7;
+  var deadline;
+  try {
+    deadline = localStorage.getItem(KEY);
+    if(!deadline){
+      deadline = Date.now() + DAYS*24*60*60*1000;
+      localStorage.setItem(KEY, String(deadline));
+    } else {
+      deadline = parseInt(deadline, 10);
+      if(isNaN(deadline) || deadline < Date.now()){
+        deadline = Date.now() + DAYS*24*60*60*1000;
+        localStorage.setItem(KEY, String(deadline));
+      }
+    }
+  } catch(e){
+    deadline = Date.now() + DAYS*24*60*60*1000;
+  }
+
+  var tD = document.getElementById('t-d');
+  var tH = document.getElementById('t-h');
+  var tM = document.getElementById('t-m');
+  var tS = document.getElementById('t-s');
+
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff = deadline - Date.now();
+    if(diff < 0) diff = 0;
+    var d = Math.floor(diff / (1000*60*60*24));
+    var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    var m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    var s = Math.floor((diff % (1000*60)) / 1000);
+    tD.textContent = pad(d);
+    tH.textContent = pad(h);
+    tM.textContent = pad(m);
+    tS.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---- FAQ accordion (altura dinámica, sin cortes) ---- */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(x){
+        x.classList.remove('open');
+        x.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        x.querySelector('.faq-a').style.maxHeight = '0px';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+  window.addEventListener('resize', function(){
+    var openA = document.querySelector('.faq-item.open .faq-a');
+    if(openA){ openA.style.maxHeight = openA.scrollHeight + 'px'; }
+  });
+
+  /* ---- Form - WhatsApp ---- */
+  var form = document.getElementById('order-form');
+  // Reemplaza por el número real de la marca (formato internacional sin + ni espacios)
+  var WHATSAPP_NUMBER = '573001112233';
+
+  var fieldNombre = document.getElementById('f-nombre');
+  var fieldWa = document.getElementById('f-whatsapp');
+  var fieldDir = document.getElementById('f-direccion');
+  var errNombre = document.getElementById('err-nombre');
+  var errWa = document.getElementById('err-whatsapp');
+  var errDir = document.getElementById('err-direccion');
+
+  function setErr(input, err, hasErr){
+    if(hasErr){
+      input.classList.add('invalid');
+      err.classList.add('show');
+    } else {
+      input.classList.remove('invalid');
+      err.classList.remove('show');
+    }
+  }
+
+  [fieldNombre, fieldWa, fieldDir].forEach(function(inp){
+    inp.addEventListener('input', function(){
+      inp.classList.remove('invalid');
+      var err = document.getElementById('err-' + inp.id.replace('f-',''));
+      if(err){ err.classList.remove('show'); }
+    });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var nombre = fieldNombre.value.trim();
+    var whatsapp = fieldWa.value.trim();
+    var direccion = fieldDir.value.trim();
+    var ok = true;
+
+    if(!nombre){ setErr(fieldNombre, errNombre, true); ok = false; } else { setErr(fieldNombre, errNombre, false); }
+    if(!whatsapp){ setErr(fieldWa, errWa, true); ok = false; } else { setErr(fieldWa, errWa, false); }
+    if(!direccion){ setErr(fieldDir, errDir, true); ok = false; } else { setErr(fieldDir, errDir, false); }
+    if(!selectedSize){ errSize.classList.add('show'); ok = false; }
+    if(!selectedColor){ errColor.classList.add('show'); ok = false; }
+
+    if(!ok){
+      var firstInvalid = form.querySelector('.invalid');
+      if(firstInvalid){ firstInvalid.focus(); }
+      else if(!selectedSize){ errSize.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+
+    var msg =
+      '*PASO FIRME — Reserva Botas Atelier 03*\n\n' +
+      'Nombre: ' + nombre + '\n' +
+      'WhatsApp: ' + whatsapp + '\n' +
+      'Talla: EU ' + selectedSize + '\n' +
+      'Color: ' + selectedColor + '\n' +
+      'Dirección: ' + direccion + '\n\n' +
+      'Producto: Botas Atelier 03 (cuero curtido vegetal)\n' +
+      'Total: $189 USD\n' +
+      'Pago: al recibir · 100% sin riesgo\n\n' +
+      'Quiero reservar mi par.';
+
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank', 'noopener');
+  });
+
+})();
+</script>
+</body>
+</html>

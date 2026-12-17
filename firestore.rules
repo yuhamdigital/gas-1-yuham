@@ -1,0 +1,248 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened global primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdminEmail() {
+      return isSignedIn() && request.auth.token.email == 'yuham.digital@gmail.com';
+    }
+
+    function isAdmin() {
+      return isSuperAdminEmail() || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 3. Entity validation blueprints
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'createdAt'])
+        && data.keys().hasOnly(['email', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAccountGrant(data) {
+      return data.keys().hasAll(['email', 'status', 'grantedBy', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'status', 'clientName', 'note', 'grantedBy', 'createdAt', 'updatedAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.status in ['active', 'revoked']
+        && (!('clientName' in data) || (data.clientName is string && data.clientName.size() <= 120))
+        && (!('note' in data) || (data.note is string && data.note.size() <= 500))
+        && data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['eventType', 'source', 'target', 'route', 'createdAt'])
+        && data.keys().hasOnly(['eventType', 'source', 'medium', 'campaign', 'target', 'route', 'createdAt'])
+        && data.eventType in ['page_view', 'qr_visit', 'cta_click', 'route_nav']
+        && data.source is string && data.source.size() >= 1 && data.source.size() <= 60
+        && (!('medium' in data) || (data.medium is string && data.medium.size() <= 60))
+        && (!('campaign' in data) || (data.campaign is string && data.campaign.size() <= 60))
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 80
+        && data.route is string && data.route.size() >= 1 && data.route.size() <= 40
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'accessStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'accessStatus', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role in ['client', 'admin']
+        && data.accessStatus in ['pending', 'active', 'revoked']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDiagnosisRecord(data, userId) {
+      return data.keys().hasAll(['ownerId', 'businessName', 'industry', 'offer', 'bottleneck', 'plan30Days', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'businessName', 'industry', 'offer', 'audience', 'bottleneck', 'recommendedPalette', 'plan30Days', 'tools', 'visualRefs', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 120
+        && data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 80
+        && data.offer is string && data.offer.size() >= 1 && data.offer.size() <= 240
+        && (!('audience' in data) || (data.audience is string && data.audience.size() <= 240))
+        && data.bottleneck in ['alcance', 'conversion', 'contenido', 'orden']
+        && (!('recommendedPalette' in data) || (data.recommendedPalette is string && data.recommendedPalette.size() <= 60))
+        && data.plan30Days is list && data.plan30Days.size() <= 15
+        && (data.plan30Days.size() == 0 || data.plan30Days[0] is string)
+        && (!('tools' in data) || (data.tools is list && data.tools.size() <= 15 && (data.tools.size() == 0 || data.tools[0] is string)))
+        && (!('visualRefs' in data) || (data.visualRefs is list && data.visualRefs.size() <= 10 && (data.visualRefs.size() == 0 || data.visualRefs[0] is string)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAcademyProgress(data, userId, lessonId) {
+      return data.keys().hasAll(['ownerId', 'lessonId', 'difficulty', 'completed', 'quizScore', 'quizTotal', 'quizPassed', 'checkedTasks', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'lessonId', 'difficulty', 'completed', 'quizScore', 'quizTotal', 'quizPassed', 'checkedTasks', 'updatedAt'])
+        && data.ownerId == userId
+        && data.lessonId == lessonId
+        && data.difficulty in ['principiante', 'intermedio', 'avanzado']
+        && data.completed is bool
+        && data.quizScore is int && data.quizScore >= 0 && data.quizScore <= 50
+        && data.quizTotal is int && data.quizTotal >= 0 && data.quizTotal <= 50
+        && data.quizPassed is bool
+        && data.checkedTasks is list && data.checkedTasks.size() <= 20
+        && (data.checkedTasks.size() == 0 || data.checkedTasks[0] is int)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBuilderProject(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'industry', 'presetId', 'paletteId', 'headline', 'ctaText', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'industry', 'presetId', 'paletteId', 'bgAsset', 'headline', 'subheadline', 'ctaText', 'whatsappNumber', 'priceLabel', 'guaranteeText', 'benefits', 'createdAt', 'updatedAt'])
+        && data.ownerId == userId
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 80
+        && data.presetId is string && data.presetId.size() >= 1 && data.presetId.size() <= 60
+        && data.paletteId is string && data.paletteId.size() >= 1 && data.paletteId.size() <= 60
+        && (!('bgAsset' in data) || (data.bgAsset is string && data.bgAsset.size() <= 200))
+        && data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 180
+        && (!('subheadline' in data) || (data.subheadline is string && data.subheadline.size() <= 400))
+        && data.ctaText is string && data.ctaText.size() >= 1 && data.ctaText.size() <= 60
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 30))
+        && (!('priceLabel' in data) || (data.priceLabel is string && data.priceLabel.size() <= 80))
+        && (!('guaranteeText' in data) || (data.guaranteeText is string && data.guaranteeText.size() <= 240))
+        && (!('benefits' in data) || (data.benefits is list && data.benefits.size() <= 10 && (data.benefits.size() == 0 || data.benefits[0] is string)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Collection rules
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(adminId) && isSuperAdminEmail() && isValidAdminRecord(incoming());
+      allow delete: if isValidId(adminId) && isSuperAdminEmail();
+    }
+
+    match /accountGrants/{grantId} {
+      allow get: if isValidId(grantId) && (isAdmin() || (isSignedIn() && existing().email == request.auth.token.email));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.email == request.auth.token.email);
+      allow create: if isValidId(grantId) && isAdmin() && isValidAccountGrant(incoming())
+        && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(grantId) && isAdmin() && isValidAccountGrant(incoming())
+        && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(grantId) && isAdmin();
+    }
+
+    match /analyticsEvents/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(eventId)
+        && isValidAnalyticsEvent(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            isOwner(userId)
+            && incoming().email == request.auth.token.email
+            && incoming().role == 'client'
+            && incoming().accessStatus == 'pending'
+          )
+        );
+      allow update: if isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().accessStatus == existing().accessStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /diagnoses/{diagnosisId} {
+        allow get: if isValidId(userId) && isValidId(diagnosisId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isSignedIn() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(diagnosisId)
+          && (isOwner(userId) || isAdmin())
+          && isValidDiagnosisRecord(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(diagnosisId)
+          && (isOwner(userId) || isAdmin())
+          && isValidDiagnosisRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(diagnosisId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /academyProgress/{lessonId} {
+        allow get: if isValidId(userId) && isValidId(lessonId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isSignedIn() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(lessonId)
+          && (isOwner(userId) || isAdmin())
+          && isValidAcademyProgress(incoming(), userId, lessonId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(lessonId)
+          && (isOwner(userId) || isAdmin())
+          && isValidAcademyProgress(incoming(), userId, lessonId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().lessonId == existing().lessonId
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(lessonId) && (isOwner(userId) || isAdmin());
+      }
+
+      match /builderProjects/{projectId} {
+        allow get: if isValidId(userId) && isValidId(projectId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isSignedIn() && resource.data.ownerId == request.auth.uid) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(projectId)
+          && (isOwner(userId) || isAdmin())
+          && isValidBuilderProject(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(projectId)
+          && (isOwner(userId) || isAdmin())
+          && isValidBuilderProject(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(projectId) && (isOwner(userId) || isAdmin());
+      }
+    }
+  }
+}

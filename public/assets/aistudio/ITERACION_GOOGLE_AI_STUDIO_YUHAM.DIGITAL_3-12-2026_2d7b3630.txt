@@ -1,0 +1,15 @@
+Estoy esperando a que se cargue al Google Drive un video de 35 minutos en donde explico bastantes cosas. Tienes que analizarlo bien para que todo sea lo mejor posible.
+
+Esto que voy a decir que sirva tanto para Google AI Studio como para mi matriz en ZAI. Estoy esperando a que se termine de subir para darte el enlace, porque el enlace se los voy a dar a los dos, ese video feedback de 35 minutos, para que lo analicen bien. Hay que tener en cuenta que después la información no vaya a chocar, porque ahorita estoy creando con Google AI Studio, pero se supone que mi matriz está en ZAI. Cuando yo diga matriz, ya se sabe qué es, y cuando diga Google AI Studio, ya se sabe también qué es, qué es lo que está haciendo. Pasamos, yo pasé la información de uno de los recursos que me creó matriz. Puedo ver aquí, tengo aquí en ZAI, en un agente de ZAI, en el que adjunté el documento 27, 28, 29 y 30 y le di una explicación. Entonces, ya él ahí me hizo como un video que sí me gustó. Sin embargo, le voy a hacer como algunas acotaciones, ¿me entiendes? Esto creo que va más para matriz, de hecho, va más para matriz, pero quiero hacerle algunas correcciones porque faltan también algunas cosas. De hecho, te voy a dar el texto que le iba a decir también a esa gente como tal. 
+
+Esto le estaba diciendo a mi agente de video de yuham.digital:
+"Me gusta. Sin embargo, Nos hace falta lo que es de marca, que si banda sonora compuesta por varias canciones generadas con IA personalizadas para poner en distintos videos como musica de fondo, efectos de sonidos reutilizables para los videos (tambien si fuera necesario o que lo ameriten efectos de sonido por ejmplo unos que se usen para cualquier video como otros efectos de sonido que podria ser solo para un video, o un efecto para cada video. Como la ves o que? Que mas....elementos visuals de marca"
+
+
+Entonces, pues, matriz, tienes que decirme qué otros documentos tengo que adjuntarle al agente de videos y qué más tengo que adjuntarle a mi agente de Google AI Studio, que es donde estamos desarrollando todo el tema de esto del diagnóstico, las páginas, sistemas y lo de portfolio. Necesito saber exactamente.
+
+De igual manera, si hay que generar otros assets para secciones o partes específicas, también. Ya sabes que tienes que darme los JSON prompt preparados en el caso de eso. Por ejemplo, aquí en el tema de los assets para efectos de sonido, las músicas, elementos visuales, cosas así que se puedan usar para los videos, para lo que sea, ¿me entiendes?
+
+Ah, que por cierto, también voy a adjuntar ese video que me creó el agente de video. Te lo voy a adjuntar para que lo veas y tú también puedas indicarle. Yo obviamente ahorita lo voy a ver otra vez para darte un feedback rápido de qué en cada cosa. 
+
+Ese video me gusta, sin embargo, hay algunos detallitos. Ya lo voy a subir a Google Drive para pasar los enlaces correspondientes.

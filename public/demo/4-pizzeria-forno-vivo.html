@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F5E6D3">
+<title>FORNO VIVO — Pizza Margherita al Horno de Leña · Paga al Recibir</title>
+<meta name="description" content="Pizza Margherita al horno de leña. 90 segundos a 450°C. Masa de fermentación 48 horas. Auténtica estilo Nápoles. Pide y paga al recibir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & VARIABLES ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#8B0000;
+  --red-deep:#5c0000;
+  --red-bright:#b71d1d;
+  --cream:#F5E6D3;
+  --cream-soft:#fbf3e7;
+  --cream-deep:#e8d4b8;
+  --black:#1A1A1A;
+  --wood:#D4A574;
+  --wood-deep:#a87b4a;
+  --basil:#3B7A2A;
+  --basil-deep:#2a5c1e;
+  --ink:#2b221c;
+  --muted:#6d5d4b;
+  --line:rgba(26,26,26,.12);
+  --shadow:0 18px 50px -20px rgba(26,26,26,.35);
+  --radius:18px;
+  --max:1200px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:17px;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* Grano de película sutil */
+body::after{
+  content:'';position:fixed;inset:0;z-index:1050;pointer-events:none;
+  background-image:var(--grain);opacity:.04;mix-blend-mode:multiply;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.hand{font-family:'Caveat',cursive}
+
+/* ============ SCROLL PROGRESS ============ */
+#progress{
+  position:fixed;top:0;left:0;height:4px;width:0%;
+  background:linear-gradient(90deg,var(--red),var(--red-bright));
+  z-index:1100;transition:width .1s linear;
+  box-shadow:0 0 12px rgba(139,0,0,.55),0 0 26px rgba(212,165,116,.35);
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 22px;
+  background:rgba(245,230,211,0);
+  transition:background .4s var(--ease),padding .4s var(--ease),box-shadow .4s var(--ease);
+}
+.nav.scrolled{
+  background:rgba(245,230,211,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  padding:12px 22px;
+  box-shadow:0 6px 30px -16px rgba(26,26,26,.3);
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--black)}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-name{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;letter-spacing:.5px;line-height:1}
+.brand-name span{display:block;font-family:'Inter';font-weight:500;font-size:9px;letter-spacing:3px;color:var(--red);text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{
+  font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;
+  color:rgba(43,34,28,.68);position:relative;padding:4px 0;transition:color .25s;
+}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--red);transition:right .3s var(--ease)}
+.nav-links a:hover{color:var(--black)}
+.nav-links a:hover::after{right:0}
+@media(max-width:1024px){.nav-links{display:none}}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-pledge{
+  font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--basil-deep);
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.nav-pledge .dot{width:8px;height:8px;border-radius:50%;background:var(--basil);box-shadow:0 0 0 4px rgba(59,122,42,.2);animation:pulse 2s infinite;flex:none}
+.nav-pledge.closed{color:var(--red)}
+.nav-pledge.closed .dot{background:var(--red);box-shadow:0 0 0 4px rgba(139,0,0,.15);animation-name:pulse-red}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(59,122,42,.4)}50%{box-shadow:0 0 0 7px rgba(59,122,42,0)}}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(139,0,0,.35)}50%{box-shadow:0 0 0 7px rgba(139,0,0,0)}}
+.nav-cta{
+  font-size:13px;font-weight:600;padding:9px 16px;border-radius:30px;white-space:nowrap;
+  background:var(--red);color:var(--cream);transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+  box-shadow:0 10px 24px -12px rgba(139,0,0,.6);
+}
+.nav-cta:hover{background:var(--red-deep);transform:translateY(-2px);box-shadow:0 14px 28px -12px rgba(139,0,0,.7)}
+@media(max-width:560px){
+  .nav{padding-left:16px;padding-right:16px}
+  .nav.scrolled{padding-left:16px;padding-right:16px}
+  .nav-pledge{font-size:11px}
+  .nav-cta{padding:8px 13px;font-size:12px}
+}
+
+/* ============ LAYOUT HELPERS ============ */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+section{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--red);margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--red)}
+.eyebrow.center{justify-content:center}
+.eyebrow.center::after{content:"";width:30px;height:2px;background:var(--red)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  padding:120px 0 70px;
+  background:
+    radial-gradient(ellipse at 20% 30%,rgba(212,165,116,.25),transparent 55%),
+    radial-gradient(ellipse at 85% 75%,rgba(139,0,0,.12),transparent 50%),
+    var(--cream);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:40px;align-items:center;
+  max-width:var(--max);margin:0 auto;padding:0 22px;
+}
+.hero-copy{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:22px;
+}
+.hero-eyebrow .flame-ico{width:16px;height:16px}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-weight:900;
+  font-size:clamp(2.5rem,7.5vw,5.4rem);
+  line-height:.98;letter-spacing:-1.5px;
+  color:var(--black);
+  margin-bottom:26px;
+}
+.hero h1 em{font-style:italic;color:var(--red);font-weight:800}
+.hero h1 .accent{
+  font-family:'Caveat',cursive;font-weight:600;
+  font-size:.5em;color:var(--wood-deep);display:block;margin-top:6px;
+}
+.hero-sub{
+  font-size:clamp(1rem,2.5vw,1.18rem);
+  color:#4a3d31;max-width:560px;margin-bottom:30px;font-weight:400;
+}
+.hero-sub b{color:var(--black);font-weight:600}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:36px;
+}
+.hero-meta .m{
+  display:flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--ink);
+}
+.hero-meta .m svg{width:20px;height:20px;color:var(--red);flex:none}
+.hero-meta .sep{color:var(--wood-deep);font-weight:700}
+.hero-pledge{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:13.5px;font-weight:600;color:var(--basil-deep);
+  background:rgba(59,122,42,.1);padding:11px 18px;border-radius:40px;
+  border:1px solid rgba(59,122,42,.22);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+.hero-pledge:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(42,92,30,.5)}
+.hero-pledge svg{width:18px;height:18px;color:var(--basil)}
+
+/* HERO VISUAL */
+.hero-visual{display:flex;justify-content:center;align-items:center;min-height:360px;position:relative}
+.hero-frame{position:relative;width:min(100%,440px)}
+.hero-img-wrap{
+  position:relative;width:100%;aspect-ratio:3/4;
+  border-radius:200px 200px 24px 24px;overflow:hidden;
+  box-shadow:var(--shadow);
+  border:6px solid var(--cream-soft);
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,26,26,.45),transparent 45%);
+}
+.hero-img-caption{
+  position:absolute;bottom:20px;left:0;right:0;text-align:center;
+  font-family:'Caveat',cursive;font-size:1.6rem;color:#fff;font-weight:600;
+  text-shadow:0 2px 12px rgba(0,0,0,.6);z-index:2;
+}
+
+/* spinning badge */
+.spin-badge{
+  position:absolute;top:-24px;right:-14px;width:118px;height:118px;z-index:5;
+  animation:spin 24s linear infinite;
+}
+.spin-badge .ring-bg{fill:var(--red)}
+.spin-badge text{
+  font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:2px;
+  fill:var(--cream);text-transform:uppercase;
+}
+.spin-badge .center-ico{fill:var(--cream)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 90s timer */
+.bake-timer{
+  position:absolute;bottom:-28px;left:-14px;width:130px;height:130px;z-index:5;
+  background:var(--cream-soft);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 14px 40px -14px rgba(26,26,26,.45);
+  border:3px solid var(--red);
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bake-timer svg.ring{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg)}
+.bake-timer .ring-track{fill:none;stroke:rgba(139,0,0,.12);stroke-width:5}
+.bake-timer .ring-prog{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}
+.bake-timer .t-num{font-family:'Playfair Display',serif;font-weight:800;font-size:2.4rem;line-height:1;color:var(--red)}
+.bake-timer .t-lbl{font-size:8.5px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.bake-timer .t-sub{font-size:7.5px;font-weight:600;color:var(--wood-deep);margin-top:1px;letter-spacing:.5px}
+@media(max-width:480px){
+  .spin-badge{width:100px;height:100px;top:-20px;right:-8px}
+  .bake-timer{width:112px;height:112px;bottom:-24px;left:-8px}
+  .bake-timer .t-num{font-size:2rem}
+}
+
+/* ============ MARQUEE (bucle continuo, sin cortes) ============ */
+.marquee{
+  background:var(--black);color:var(--cream);
+  padding:14px 0;overflow:hidden;white-space:nowrap;
+  border-top:3px solid var(--red);border-bottom:3px solid var(--red);
+}
+.marquee-track{display:inline-flex;animation:scrollx 30s linear infinite;will-change:transform;transform:translateZ(0)}
+.marquee span{
+  font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;
+  display:inline-flex;align-items:center;gap:14px;opacity:.92;
+  padding-right:52px;
+}
+.marquee span::after{
+  content:"";width:8px;height:8px;background:var(--wood);
+  transform:rotate(45deg);flex:none;font-style:normal;
+}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ============ SECTION TITLES ============ */
+.sec-head{max-width:760px;margin:0 auto 56px;text-align:center}
+.sec-head h2{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(2rem,5vw,3.3rem);line-height:1.05;letter-spacing:-1px;color:var(--black);
+}
+.sec-head h2 em{font-style:italic;color:var(--red)}
+.sec-head p{color:var(--muted);font-size:1.05rem;margin-top:16px}
+.section-pad{padding:90px 0}
+@media(max-width:640px){.section-pad{padding:66px 0}}
+
+/* ============ PROBLEM ============ */
+.problem{
+  background:
+    radial-gradient(rgba(139,0,0,.05) 1px,transparent 1px) 0 0/26px 26px,
+    var(--cream-soft);
+}
+.prob-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.prob-card{
+  background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 28px;display:flex;flex-direction:column;gap:16px;
+  position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s;
+}
+.prob-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.prob-card::before{
+  content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:var(--red);
+}
+.prob-num{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:700;
+  font-size:1.1rem;color:var(--red);letter-spacing:1px;
+}
+.prob-ico{
+  width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:rgba(139,0,0,.08);color:var(--red);
+}
+.prob-ico svg{width:30px;height:30px}
+.prob-card h3{
+  font-family:'Playfair Display',serif;font-weight:700;font-size:1.45rem;line-height:1.2;color:var(--black);
+}
+.prob-card p{color:#5d4f42;font-size:.98rem}
+
+/* ============ SOLUTION ============ */
+.solution{
+  background:
+    radial-gradient(circle at 80% 10%,rgba(139,0,0,.06),transparent 40%),
+    var(--cream);
+}
+.sys-badge{
+  display:inline-flex;align-items:center;gap:8px;margin:0 auto 22px;
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--wood-deep);
+  background:rgba(212,165,116,.2);padding:8px 16px;border-radius:30px;
+}
+.sys-badge svg{width:14px;height:14px}
+.sys-title{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-1px;text-align:center;color:var(--black);margin-bottom:14px;
+}
+.sys-title em{font-style:italic;color:var(--red)}
+.sys-lede{text-align:center;font-size:1.12rem;color:#4a3d31;max-width:680px;margin:0 auto 50px;font-weight:500}
+.pillars{display:grid;grid-template-columns:1fr;gap:22px}
+.pillar{
+  background:var(--cream-soft);border-radius:var(--radius);padding:34px 28px;
+  border:1px solid var(--line);position:relative;transition:transform .4s var(--ease),box-shadow .4s;
+}
+.pillar:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.pillar-tag{
+  position:absolute;top:-13px;left:28px;background:var(--red);color:var(--cream);
+  font-size:11px;font-weight:700;letter-spacing:1.5px;padding:5px 12px;border-radius:20px;text-transform:uppercase;
+}
+.pillar-ico{
+  width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--black);color:var(--cream);margin-bottom:20px;
+}
+.pillar-ico svg{width:34px;height:34px}
+.pillar h3{font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;margin-bottom:10px;color:var(--black)}
+.pillar p{color:#5d4f42;font-size:.98rem;margin-bottom:14px}
+.pillar .stat{font-family:'Playfair Display',serif;font-weight:800;font-size:2.2rem;color:var(--red);line-height:1}
+.pillar .stat-lbl{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* ============ OVEN SHOWCASE ============ */
+.oven-sec{
+  background:var(--black);color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.oven-sec::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 50%,rgba(139,0,0,.25),transparent 55%);
+  pointer-events:none;
+}
+.oven-grid{
+  display:grid;grid-template-columns:1fr;gap:46px;align-items:center;
+  position:relative;z-index:2;
+}
+.oven-img-wrap{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.75);aspect-ratio:4/5;min-height:420px}
+.oven-img-wrap img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06)}
+.oven-img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,8,6,.72) 0%,rgba(10,8,6,.12) 40%,transparent 60%);
+}
+.oven-caption{
+  position:absolute;bottom:18px;left:20px;right:20px;z-index:3;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.oven-caption .cap-main{
+  font-family:'Caveat',cursive;font-size:1.55rem;font-weight:600;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);line-height:1.1;
+}
+.oven-caption .cap-chip{
+  font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--cream);background:rgba(26,26,26,.65);border:1px solid rgba(212,165,116,.5);
+  padding:6px 12px;border-radius:20px;backdrop-filter:blur(4px);white-space:nowrap;
+}
+.oven-glow{
+  position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);
+  width:70%;height:80px;
+  background:radial-gradient(ellipse,rgba(255,120,30,.6),transparent 70%);
+  filter:blur(20px);animation:glowpulse 3s ease-in-out infinite;pointer-events:none;
+}
+@keyframes glowpulse{0%,100%{opacity:.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.08)}}
+.oven-copy .eyebrow{color:var(--wood)}
+.oven-copy .eyebrow::before{background:var(--wood)}
+.oven-copy h2{
+  font-family:'Playfair Display',serif;font-weight:800;
+  font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;letter-spacing:-1px;margin-bottom:18px;
+}
+.oven-copy h2 em{font-style:italic;color:var(--wood)}
+.oven-copy p{color:rgba(245,230,211,.82);font-size:1.05rem;margin-bottom:30px;max-width:520px}
+.oven-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.oven-stat{
+  background:rgba(245,230,211,.06);border:1px solid rgba(245,230,211,.15);
+  border-radius:14px;padding:22px 14px;text-align:center;backdrop-filter:blur(6px);
+  transition:transform .35s var(--ease),border-color .35s;
+}
+.oven-stat:hover{transform:translateY(-4px);border-color:rgba(212,165,116,.45)}
+.oven-stat .num{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--wood);line-height:1}
+.oven-stat .num sup{font-size:.5em;font-weight:700}
+.oven-stat .lbl{font-size:10.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(245,230,211,.72);margin-top:8px}
+
+/* llama animada realista */
+.flame-wrap{position:absolute;top:22px;right:22px;width:64px;height:86px;z-index:3;pointer-events:none}
+.flame-glow{
+  position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);
+  width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,150,50,.5) 0%,rgba(255,110,30,.22) 45%,transparent 70%);
+  filter:blur(8px);animation:glowpulse 2.4s ease-in-out infinite;
+}
+.flame{position:relative;width:100%;height:100%;transform-origin:center bottom;filter:drop-shadow(0 0 14px rgba(255,140,40,.55))}
+.flame svg{width:100%;height:100%;display:block;overflow:visible}
+.flame .f-outer{animation:flick1 1.3s ease-in-out infinite alternate;transform-origin:30px 66px}
+.flame .f-mid{animation:flick2 1s ease-in-out infinite alternate;transform-origin:30px 62px}
+.flame .f-core{animation:flick3 .85s ease-in-out infinite alternate;transform-origin:30px 56px}
+@keyframes flick1{
+  0%{transform:scaleY(1) scaleX(1) skewX(0deg)}
+  45%{transform:scaleY(1.09) scaleX(.96) skewX(1.6deg)}
+  100%{transform:scaleY(1.14) scaleX(.93) skewX(-2deg)}
+}
+@keyframes flick2{
+  0%{transform:scaleY(.95) translateX(0) skewX(0deg)}
+  60%{transform:scaleY(1.06) translateX(1.6px) skewX(2deg)}
+  100%{transform:scaleY(1.1) translateX(-1px) skewX(-2.4deg)}
+}
+@keyframes flick3{
+  0%{transform:scaleY(.9) scaleX(1)}
+  55%{transform:scaleY(1.08) scaleX(.94)}
+  100%{transform:scaleY(1.16) scaleX(.9)}
+}
+
+/* embras flotantes */
+.ember{position:absolute;bottom:34%;width:4px;height:4px;border-radius:50%;background:#FFB25E;box-shadow:0 0 8px 2px rgba(255,150,50,.65);opacity:0;z-index:2;animation:ember-rise 4.2s ease-in-out infinite}
+.ember.e1{left:26%;animation-delay:0s}
+.ember.e2{left:44%;animation-delay:1.4s;animation-duration:5s;width:3px;height:3px}
+.ember.e3{left:63%;animation-delay:2.6s;animation-duration:3.8s}
+@keyframes ember-rise{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  12%{opacity:.95}
+  70%{opacity:.55}
+  100%{transform:translateY(-120px) translateX(14px) scale(.35);opacity:0}
+}
+
+/* ============ MENU ============ */
+.menu-sec{
+  background:
+    radial-gradient(rgba(139,0,0,.045) 1px,transparent 1px) 0 0/26px 26px,
+    var(--cream-soft);
+}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.menu-card{
+  background:var(--cream);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s;
+  display:flex;flex-direction:column;
+}
+.menu-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.menu-img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.menu-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.menu-card:hover .menu-img img{transform:scale(1.06)}
+.menu-img .tag{
+  position:absolute;top:12px;left:12px;
+  background:rgba(26,26,26,.85);color:var(--cream);
+  font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 11px;border-radius:20px;backdrop-filter:blur(4px);
+}
+.menu-body{padding:22px 22px 26px;flex:1;display:flex;flex-direction:column}
+.menu-body h3{font-family:'Playfair Display',serif;font-weight:700;font-size:1.4rem;color:var(--black);margin-bottom:6px}
+.menu-body .desc{color:var(--muted);font-size:.92rem;margin-bottom:14px;flex:1}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:14px}
+.menu-foot .price{font-family:'Playfair Display',serif;font-weight:800;font-size:1.5rem;color:var(--red)}
+.menu-foot .price small{font-size:.7em;color:var(--muted);font-weight:500;text-decoration:line-through;margin-left:6px}
+
+/* ============ VALUE STACK ============ */
+.stack-sec{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(139,0,0,.08),transparent 50%),
+    var(--cream);
+}
+.stack-card{
+  max-width:680px;margin:0 auto;background:var(--cream-soft);
+  border:2px solid var(--red);border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 70px -30px rgba(139,0,0,.4);
+}
+.stack-top{
+  background:var(--red);color:var(--cream);padding:24px 30px;text-align:center;
+}
+.stack-top .lbl{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;opacity:.85}
+.stack-top h3{font-family:'Playfair Display',serif;font-weight:800;font-size:1.7rem;margin-top:6px}
+.stack-list{padding:8px 0}
+.stack-item{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 30px;border-bottom:1px dashed var(--line);
+  transition:background .3s;
+}
+.stack-item:hover{background:rgba(212,165,116,.14)}
+.stack-item:last-of-type{border-bottom:none}
+.stack-item .left{display:flex;align-items:center;gap:14px}
+.stack-item .ico{width:40px;height:40px;border-radius:10px;background:rgba(139,0,0,.08);display:flex;align-items:center;justify-content:center;color:var(--red);flex:none}
+.stack-item .ico svg{width:22px;height:22px}
+.stack-item .name{font-weight:600;color:var(--ink);font-size:.98rem}
+.stack-item .name small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+.stack-item .val{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--ink)}
+.stack-total{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 30px;background:rgba(212,165,116,.18);
+}
+.stack-total .t-lbl{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--ink)}
+.stack-total .t-lbl small{display:block;font-family:'Inter';font-weight:500;font-size:.78rem;color:var(--muted);text-decoration:line-through}
+.stack-total .t-val{font-family:'Playfair Display',serif;font-weight:900;font-size:2.6rem;color:var(--red);line-height:1}
+.stack-foot{
+  padding:26px 30px 30px;text-align:center;border-top:1px solid var(--line);
+}
+.stack-foot .pay-note{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--basil-deep);
+  background:rgba(59,122,42,.12);padding:9px 18px;border-radius:30px;text-transform:uppercase;
+}
+.stack-foot .pay-note svg{width:16px;height:16px}
+
+/* countdown */
+.countdown{
+  max-width:560px;margin:50px auto 0;text-align:center;
+}
+.countdown .cd-lbl{
+  font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.countdown .cd-lbl svg{width:16px;height:16px}
+.cd-grid{display:flex;justify-content:center;gap:10px}
+.cd-box{
+  background:var(--black);color:var(--cream);border-radius:14px;
+  padding:16px 10px;min-width:70px;flex:1;max-width:96px;
+}
+.cd-box .n{font-family:'Playfair Display',serif;font-weight:800;font-size:2rem;line-height:1;color:var(--wood)}
+.cd-box .u{font-size:9.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;opacity:.72;margin-top:6px}
+
+/* ============ GUARANTEE ============ */
+.guarantee{
+  background:linear-gradient(160deg,var(--basil-deep),var(--basil));
+  color:var(--cream);position:relative;overflow:hidden;
+}
+.guarantee::before{
+  content:"";position:absolute;top:-60px;right:-60px;width:240px;height:240px;
+  border:2px dashed rgba(245,230,211,.15);border-radius:50%;
+}
+.guarantee::after{
+  content:"";position:absolute;bottom:-80px;left:-80px;width:280px;height:280px;
+  border:2px dashed rgba(245,230,211,.1);border-radius:50%;
+}
+.g-wrap{display:grid;grid-template-columns:1fr;gap:34px;align-items:center;position:relative;z-index:2}
+.g-seal{
+  width:140px;height:140px;margin:0 auto;display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.g-seal svg{width:100%;height:100%}
+.g-seal .seal-anim{animation:spin 30s linear infinite}
+.g-copy .eyebrow{color:var(--wood)}
+.g-copy .eyebrow::before{background:var(--wood)}
+.g-copy h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.1;margin-bottom:18px}
+.g-copy h2 em{font-style:italic;color:var(--wood)}
+.g-copy p{font-size:1.08rem;color:rgba(245,230,211,.92);max-width:560px}
+
+/* ============ FAQ ============ */
+.faq-sec{background:var(--cream-soft)}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{
+  background:var(--cream);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+}
+.faq-item.open{border-color:var(--red);box-shadow:0 10px 30px -16px rgba(139,0,0,.3)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 24px;text-align:left;font-family:'Playfair Display',serif;font-weight:600;
+  font-size:1.12rem;color:var(--black);transition:color .25s;
+}
+.faq-q:hover{color:var(--red)}
+.faq-q .ico{width:26px;height:26px;flex:none;color:var(--red);transition:transform .35s var(--ease)}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a-inner{padding:0 24px 22px;color:#5d4f42;font-size:.98rem;line-height:1.7}
+
+/* ============ FORM ============ */
+.form-sec{
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(139,0,0,.1),transparent 55%),
+    var(--cream);
+}
+.form-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:start;max-width:var(--max);margin:0 auto;padding:0 22px}
+.form-aside .eyebrow{margin-bottom:18px}
+.form-aside h2{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.08;letter-spacing:-1px;color:var(--black);margin-bottom:18px}
+.form-aside h2 em{font-style:italic;color:var(--red)}
+.form-aside p{color:#5d4f42;font-size:1rem;margin-bottom:24px}
+.form-perks{display:flex;flex-direction:column;gap:14px}
+.form-perk{display:flex;align-items:flex-start;gap:13px;font-size:.96rem;color:var(--ink)}
+.form-perk svg{width:22px;height:22px;color:var(--basil);flex:none;margin-top:1px}
+.form-perk b{font-weight:600}
+
+.form-card{
+  background:var(--cream-soft);border:1px solid var(--line);border-radius:22px;
+  padding:32px 28px;box-shadow:var(--shadow);
+}
+.form-row{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--ink);text-transform:uppercase}
+.field label .req{color:var(--red)}
+.field input,.field select,.field textarea{
+  font-family:inherit;font-size:15px;color:var(--ink);
+  background:var(--cream);border:1.5px solid var(--line);border-radius:11px;
+  padding:13px 14px;transition:border-color .25s,box-shadow .25s;width:100%;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(139,0,0,.1);
+}
+.field textarea{resize:vertical;min-height:74px}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238B0000' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+
+.form-summary{
+  background:rgba(212,165,116,.16);border:1px dashed var(--wood-deep);
+  border-radius:12px;padding:14px 16px;margin:6px 0 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.form-summary .s-lbl{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--ink)}
+.form-summary .s-val{font-family:'Playfair Display',serif;font-weight:800;font-size:1.5rem;color:var(--red);transition:transform .25s var(--ease)}
+.form-summary.pulse .s-val{transform:scale(1.08)}
+
+.submit-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:11px;
+  background:var(--red);color:var(--cream);font-weight:700;font-size:1.02rem;
+  padding:17px;border-radius:14px;letter-spacing:.3px;
+  transition:transform .25s var(--ease),background .25s,box-shadow .25s;
+  box-shadow:0 14px 34px -14px rgba(139,0,0,.6);
+}
+.submit-btn:hover{background:var(--red-deep);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(139,0,0,.7)}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn svg{width:22px;height:22px}
+.form-micro{
+  margin-top:14px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1.5px;
+  color:var(--basil-deep);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.form-micro .dot{width:4px;height:4px;border-radius:50%;background:var(--basil)}
+
+/* ============ FOOTER ============ */
+.footer{
+  background:var(--black);color:var(--cream);padding:60px 0 30px;
+}
+.f-grid{display:grid;grid-template-columns:1fr;gap:36px;max-width:var(--max);margin:0 auto;padding:0 22px}
+.f-brand{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.f-brand .brand-name{color:var(--cream)}
+.f-brand .brand-name span{color:var(--wood)}
+.f-tag{color:rgba(245,230,211,.72);font-family:'Caveat',cursive;font-size:1.3rem;max-width:340px;line-height:1.35}
+.f-col h4{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;margin-bottom:14px;color:var(--wood)}
+.f-col a{display:block;color:rgba(245,230,211,.75);font-size:.92rem;padding:5px 0;transition:color .2s,transform .25s var(--ease)}
+.f-col a:hover{color:var(--cream);transform:translateX(3px)}
+.f-col .f-static{display:block;color:rgba(245,230,211,.55);font-size:.92rem;padding:5px 0}
+.f-bottom{
+  max-width:var(--max);margin:36px auto 0;padding:22px 22px 0;border-top:1px solid rgba(245,230,211,.12);
+  display:flex;flex-direction:column;gap:8px;text-align:center;
+}
+.f-bottom p{font-size:.85rem;color:rgba(245,230,211,.55)}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+
+/* no-JS fallback */
+.no-js .reveal{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(min-width:640px){
+  .pillars{grid-template-columns:repeat(3,1fr)}
+  .prob-grid{grid-template-columns:repeat(3,1fr)}
+  .menu-grid{grid-template-columns:repeat(2,1fr)}
+  .stack-item{padding:18px 34px}
+}
+@media(min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:50px}
+  .hero{padding-top:110px}
+  .oven-grid{grid-template-columns:1fr 1fr}
+  .g-wrap{grid-template-columns:auto 1fr;gap:50px}
+  .g-seal{margin:0}
+  .form-grid{grid-template-columns:.85fr 1.15fr}
+  .form-row.two{grid-template-columns:1fr 1fr}
+  .menu-grid{grid-template-columns:repeat(3,1fr)}
+  .f-grid{grid-template-columns:2fr 1fr 1fr}
+  .f-bottom{flex-direction:row;justify-content:space-between;text-align:left}
+}
+@media(min-width:1024px){
+  .hero h1{font-size:5.2rem}
+  .nav-pledge{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none !important;transform:none}
+  .spin-badge,.g-seal .seal-anim{animation:none !important}
+  .ember{display:none}
+}
+</style>
+</head>
+<body class="no-js">
+
+<!-- SCROLL PROGRESS -->
+<div id="progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Forno Vivo — inicio">
+    <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 3 L34 13 L34 33 C34 35 32 37 30 37 L10 37 C8 37 6 35 6 33 L6 13 Z" fill="#8B0000"/>
+      <path d="M20 3 L34 13 L34 33 C34 35 32 37 30 37 L10 37 C8 37 6 35 6 33 L6 13 Z" stroke="#1A1A1A" stroke-width="1.5"/>
+      <rect x="14" y="19" width="12" height="12" rx="2" fill="#1A1A1A"/>
+      <rect x="16.5" y="21.5" width="7" height="7" rx="1" fill="#D4A574"/>
+      <circle cx="20" cy="14" r="1.6" fill="#F5E6D3"/>
+    </svg>
+    <div class="brand-name">FORNO VIVO<span>Pizzeria · da Napoli</span></div>
+  </a>
+  <div class="nav-links" aria-label="Secciones">
+    <a href="#carta">La carta</a>
+    <a href="#horno">El horno</a>
+    <a href="#garantia">Garantía</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="nav-right">
+    <span class="nav-pledge" id="navPledge"><span class="dot"></span><span id="navPledgeText">Abierto · Horno encendido</span></span>
+    <a href="#pedido" class="nav-cta">Pide y paga al recibir</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">
+        <svg class="flame-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5c.3 3-1.4 4.2-2.8 5.8C9.4 8.7 8 10.4 8 13a6 6 0 0 0 12 0c0-1.8-.7-3.4-1.6-4.6.2 1-.2 2-1 2.6.5-2.4-.4-5.4-3.9-9.5z"/></svg>
+        Auténtica estilo Nápoles
+      </span>
+      <h1>Noventa segundos.<br><em>450 grados.</em><span class="accent">— y una pizza que recuerdas.</span></h1>
+      <p class="hero-sub">La <b>Margherita al horno de leña</b>. Masa de fermentación 48 horas. Mozzarella fresca del día. Albahaca del huerto. El resultado de 70 años de tradición en cada mordida. <b>Pide y paga al recibir.</b></p>
+      <div class="hero-meta">
+        <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>90s en horno</span>
+        <span class="sep">·</span>
+        <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-4 1-7z"/></svg>450°C leña de roble</span>
+        <span class="sep">·</span>
+        <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>48h fermentación</span>
+      </div>
+      <span class="hero-pledge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        Paga al recibir · Entrega caliente en 30 min
+      </span>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&h=1100&fit=crop&q=80" alt="Pizza Margherita al horno de leña recién salida del horno" loading="eager" fetchpriority="high">
+          <span class="hero-img-caption">fatta a mano, ogni giorno</span>
+        </div>
+
+        <!-- Sello giratorio -->
+        <div class="spin-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="circlePath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="59"/>
+            <text>
+              <textPath href="#circlePath" startOffset="0">90s · HORNO DE LEÑA · 450°C · </textPath>
+            </text>
+            <g class="center-ico" transform="translate(60 60)">
+              <path d="M0 -16c2 4 6 6 6 11a6 6 0 0 1-12 0c0-2.5 1.5-4 2.5-5.2C-3 -12 -2 -14 0-16z" fill="#F5E6D3"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Timer 90s en bucle -->
+        <div class="bake-timer" id="bakeTimer" aria-label="Tiempo de cocción en horno: 90 segundos">
+          <svg class="ring" viewBox="0 0 130 130" aria-hidden="true">
+            <circle class="ring-track" cx="65" cy="65" r="62"/>
+            <circle class="ring-prog" id="ringProg" cx="65" cy="65" r="62" stroke-dasharray="389.6" stroke-dashoffset="0"/>
+          </svg>
+          <span class="t-num" id="tNum">90</span>
+          <span class="t-lbl">segundos</span>
+          <span class="t-sub">en el horno</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Massa a fermentazione 48 ore</span>
+    <span>Mozzarella fresca del giorno</span>
+    <span>Forno a legna di rovere</span>
+    <span>Pomodoro San Marzano</span>
+    <span>Basilico dell'orto</span>
+    <span>Massa a fermentazione 48 ore</span>
+    <span>Mozzarella fresca del giorno</span>
+    <span>Forno a legna di rovere</span>
+    <span>Pomodoro San Marzano</span>
+    <span>Basilico dell'orto</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem section-pad" id="problema">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">El problema</span>
+      <h2>Tres razones por las que la pizza <em>que conoces</em> no es pizza.</h2>
+      <p>Si alguna vez pediste pizza con ilusión y te llegó una decepción tibia, gomosa y sin alma — esto te va a sonar.</p>
+    </div>
+    <div class="prob-grid">
+      <article class="prob-card reveal d1">
+        <div class="prob-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18"/><path d="M5 6l-2 6 2 6" opacity=".4"/><path d="M19 6l2 6-2 6" opacity=".4"/></svg>
+        </div>
+        <span class="prob-num">01 — Fría y gomosa</span>
+        <h3>La pizza de delivery llega fría y gomosa.</h3>
+        <p>Pides pizza, tarda 45 minutos, llega tibia. La masa está gomosa. El queso ya cuajó. No es pizza, es supervivencia.</p>
+      </article>
+      <article class="prob-card reveal d2">
+        <div class="prob-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14"/></svg>
+        </div>
+        <span class="prob-num">02 — Industrial</span>
+        <h3>Las cadenas usan masa congelada y ingredientes de paquete.</h3>
+        <p>Masa que viene congelada de fábrica, salsa de lata, queso que no es mozzarella. No es pizza artesanal, es producto industrial.</p>
+      </article>
+      <article class="prob-card reveal d3">
+        <div class="prob-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        </div>
+        <span class="prob-num">03 — Inexistente</span>
+        <h3>No encuentras pizza de verdad en tu zona.</h3>
+        <p>Quieres pizza napolitana real, con masa fermentada lentamente, horno de leña, ingredientes frescos. Pero solo encuentras cadenas o lugares que no saben lo que hacen.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution section-pad" id="sistema">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sys-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg>
+        El sistema
+      </span>
+      <h2 class="sys-title">La <em>Margherita al horno de leña</em>.</h2>
+      <p class="sys-lede">90 segundos a 450°C en horno de leña de roble. Tres pilares que ninguna cadena puede copiar.</p>
+    </div>
+
+    <div class="pillars">
+      <article class="pillar reveal d1">
+        <span class="pillar-tag">Pilar 01</span>
+        <div class="pillar-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3 0-2-1-4 0-7z"/></svg>
+        </div>
+        <h3>Horno de leña a 450°C</h3>
+        <p>Leña de roble que arde limpia y constante. El calor radiante sella la masa en segundos y le da ese sabor ahumado que ningún horno eléctrico imita.</p>
+        <div class="stat">450°C</div>
+        <div class="stat-lbl">temperatura de cocción</div>
+      </article>
+      <article class="pillar reveal d2">
+        <span class="pillar-tag">Pilar 02</span>
+        <div class="pillar-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3>Masa de fermentación 48h</h3>
+        <p>Masa madre natural, harina tipo 00, reposo lento de 48 horas. El resultado: una masa ligera, aireada, digerible — que no pesa ni una hora después.</p>
+        <div class="stat">48h</div>
+        <div class="stat-lbl">fermentación natural</div>
+      </article>
+      <article class="pillar reveal d3">
+        <span class="pillar-tag">Pilar 03</span>
+        <div class="pillar-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22c0-5 3-8 3-12a3 3 0 0 0-6 0c0 2-1 3-1 5 0 3 4 4 4 7z"/><path d="M12 22c0-3 2-5 2-8"/></svg>
+        </div>
+        <h3>Ingredientes del día</h3>
+        <p>Mozzarella fresca hecha cada mañana, albahaca cortada del huerto, tomate San Marzano DOP. Nada de congelados, nada de latas, nada de paquetes.</p>
+        <div class="stat">100%</div>
+        <div class="stat-lbl">fresco del día</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OVEN SHOWCASE -->
+<section class="oven-sec section-pad" id="horno">
+  <div class="wrap">
+    <div class="oven-grid">
+      <div class="oven-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1592813998294-a3c6f3c7b8e8?w=1000&h=1250&fit=crop&q=80" alt="Horno de leña de roble encendido a 450 grados con la pizza cocinándose" loading="lazy">
+        <span class="ember e1" aria-hidden="true"></span>
+        <span class="ember e2" aria-hidden="true"></span>
+        <span class="ember e3" aria-hidden="true"></span>
+        <div class="flame-wrap" aria-hidden="true">
+          <div class="flame-glow"></div>
+          <div class="flame">
+            <svg viewBox="0 0 60 80">
+              <defs>
+                <radialGradient id="flameOuter" cx="50%" cy="72%" r="68%">
+                  <stop offset="0%" stop-color="#FFC86B"/>
+                  <stop offset="45%" stop-color="#FF8F3C"/>
+                  <stop offset="100%" stop-color="#B71D1D"/>
+                </radialGradient>
+                <radialGradient id="flameMid" cx="50%" cy="78%" r="62%">
+                  <stop offset="0%" stop-color="#FFF3D6"/>
+                  <stop offset="55%" stop-color="#FFC24D"/>
+                  <stop offset="100%" stop-color="#FF7A1A"/>
+                </radialGradient>
+              </defs>
+              <path class="f-outer" fill="url(#flameOuter)" d="M30 2c5 9 18 15 18 33a18 18 0 0 1-36 0c0-7 4.5-11 7-16 1.2 5.5 4.5 8 8 9-1-7-3.5-13 3-26z"/>
+              <path class="f-mid" fill="url(#flameMid)" d="M30 15c3.5 6 11 10 11 21a11 11 0 0 1-22 0c0-4.5 3.2-7.6 5.5-10 .3 3.4 2.2 5 4.5 5.8-.6-4.6-2.6-8.6 1-16.8z"/>
+              <path class="f-core" fill="#FFF6DF" d="M30 29c2 3.2 6 5.2 6 11a6 6 0 0 1-12 0c0-3.2 2-4.6 3.2-6.4.4 1.9 1.3 2.6 2.4 3.2-.4-2.4-1.2-4.4.4-7.8z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="oven-caption">
+          <span class="cap-main">Il cuore della cucina</span>
+          <span class="cap-chip">Forno a legna · dal 1955</span>
+        </div>
+        <div class="oven-glow" aria-hidden="true"></div>
+      </div>
+      <div class="oven-copy reveal d1">
+        <span class="eyebrow">El corazón</span>
+        <h2>El horno <em>que no se apaga</em> desde 1955.</h2>
+        <p>Setenta años con la brasa viva. Cada mañana encendemos la leña de roble a las cinco. Cuando llegas tú, el horno ya lleva horas esperándote a 450°C. Ese es el secreto que ninguna cadena puede comprar.</p>
+        <div class="oven-stats">
+          <div class="oven-stat">
+            <div class="num">450<sup>°C</sup></div>
+            <div class="lbl">horno de leña</div>
+          </div>
+          <div class="oven-stat">
+            <div class="num">90<sup>s</sup></div>
+            <div class="lbl">tiempo de cocción</div>
+          </div>
+          <div class="oven-stat">
+            <div class="num">70</div>
+            <div class="lbl">años de tradición</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec section-pad" id="carta">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">La carta</span>
+      <h2>Seis pizzas. <em>Una sola</em> masa.</h2>
+      <p>Todas salen del mismo horno de leña, con la misma masa de 48 horas. Elige la tuya.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card reveal d1">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=700&h=525&fit=crop&q=80" alt="Pizza Margherita con mozzarella fresca y albahaca" loading="lazy">
+          <span class="tag">La estrella</span>
+        </div>
+        <div class="menu-body">
+          <h3>Margherita</h3>
+          <p class="desc">Tomate San Marzano, mozzarella fresca, albahaca del huerto, hilo de aceite de oliva.</p>
+          <div class="menu-foot">
+            <span class="price">$9 <small>$17</small></span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d2">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a3052a?w=700&h=525&fit=crop&q=80" alt="Pizza Marinara con tomate San Marzano y orégano" loading="lazy">
+          <span class="tag">Vegana</span>
+        </div>
+        <div class="menu-body">
+          <h3>Marinara</h3>
+          <p class="desc">Tomate San Marzano, ajo, orégano, aceite de oliva. La pizza más antigua de Nápoles.</p>
+          <div class="menu-foot">
+            <span class="price">$7</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d3">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1571066811602-716837d681de?w=700&h=525&fit=crop&q=80" alt="Pizza Quattro Formaggi con cuatro quesos fundidos" loading="lazy">
+          <span class="tag">4 quesos</span>
+        </div>
+        <div class="menu-body">
+          <h3>Quattro Formaggi</h3>
+          <p class="desc">Mozzarella, gorgonzola, fontina y parmesano. Cremosa, intensa, para los valientes.</p>
+          <div class="menu-foot">
+            <span class="price">$11</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d1">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700&h=525&fit=crop&q=80" alt="Pizza Pepperoni con pepperoni curado y bordes crujientes" loading="lazy">
+          <span class="tag">Clásica</span>
+        </div>
+        <div class="menu-body">
+          <h3>Pepperoni</h3>
+          <p class="desc">Tomate, mozzarella, pepperoni picante curado al estilo italiano. Bordes crujientes.</p>
+          <div class="menu-foot">
+            <span class="price">$10</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d2">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=700&h=525&fit=crop&q=80" alt="Pizza Prosciutto con prosciutto crudo y rúcula" loading="lazy">
+          <span class="tag">Crudo</span>
+        </div>
+        <div class="menu-body">
+          <h3>Prosciutto</h3>
+          <p class="desc">Tomate, mozzarella, prosciutto crudo di Parma, rúcula fresca y lascas de parmesano.</p>
+          <div class="menu-foot">
+            <span class="price">$12</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d3">
+        <div class="menu-img">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&h=525&fit=crop&q=80" alt="Pizza Diavola con salame picante sobre tabla de madera" loading="lazy">
+          <span class="tag">Picante</span>
+        </div>
+        <div class="menu-body">
+          <h3>Diavola</h3>
+          <p class="desc">Tomate, mozzarella, salame picante, guindilla fresca. Para los que disfrutan el fuego.</p>
+          <div class="menu-foot">
+            <span class="price">$11</span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3B7A2A" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="stack-sec section-pad" id="valor">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Lo que recibes</span>
+      <h2>Todo esto, <em>$9</em>. Paga al recibir.</h2>
+      <p>No pagas por adelantado. Pagas cuando la pizza llega caliente a tu puerta.</p>
+    </div>
+
+    <div class="stack-card reveal d1">
+      <div class="stack-top">
+        <div class="lbl">Tu pedido</div>
+        <h3>Margherita al horno de leña — Personal 30cm</h3>
+      </div>
+      <div class="stack-list">
+        <div class="stack-item">
+          <div class="left">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a9 9 0 0 0-9 9c0 5 9 11 9 11s9-6 9-11a9 9 0 0 0-9-9z"/><path d="M9 11h6M9 8h6"/></svg></span>
+            <span class="name">Pizza Margherita<small>personal 30cm</small></span>
+          </div>
+          <span class="val">$9</span>
+        </div>
+        <div class="stack-item">
+          <div class="left">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span class="name">Masa de fermentación 48h<small>masa madre natural</small></span>
+          </div>
+          <span class="val">$3</span>
+        </div>
+        <div class="stack-item">
+          <div class="left">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="6"/><path d="M12 7V3M10 3h4"/></svg></span>
+            <span class="name">Mozzarella fresca del día<small>hecha cada mañana</small></span>
+          </div>
+          <span class="val">$2</span>
+        </div>
+        <div class="stack-item">
+          <div class="left">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22c0-5 3-8 3-12a3 3 0 0 0-6 0c0 2-1 3-1 5 0 3 4 4 4 7z"/><path d="M12 22c0-3 2-5 2-8"/></svg></span>
+            <span class="name">Albahaca del huerto<small>cortada al momento</small></span>
+          </div>
+          <span class="val">$1</span>
+        </div>
+        <div class="stack-item">
+          <div class="left">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="13" height="10" rx="2"/><path d="M16 11h2l3 3v2h-5"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span>
+            <span class="name">Entrega caliente en 30 min<small>directo del horno</small></span>
+          </div>
+          <span class="val">$2</span>
+        </div>
+      </div>
+      <div class="stack-total">
+        <div class="t-lbl">Valor total<small>$17</small></div>
+        <div class="t-val">$9</div>
+      </div>
+      <div class="stack-foot">
+        <span class="pay-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          PAGAS AL RECIBIR · SIN PAGO POR ADELANTADO
+        </span>
+      </div>
+    </div>
+
+    <!-- Countdown 7 días -->
+    <div class="countdown reveal d2">
+      <div class="cd-lbl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Oferta de lanzamiento · termina en
+      </div>
+      <div class="cd-grid">
+        <div class="cd-box"><div class="n" id="cd-d">00</div><div class="u">días</div></div>
+        <div class="cd-box"><div class="n" id="cd-h">00</div><div class="u">horas</div></div>
+        <div class="cd-box"><div class="n" id="cd-m">00</div><div class="u">min</div></div>
+        <div class="cd-box"><div class="n" id="cd-s">00</div><div class="u">seg</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee section-pad" id="garantia">
+  <div class="wrap">
+    <div class="g-wrap">
+      <div class="g-seal reveal">
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <path id="sealPath" d="M70,70 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/>
+          </defs>
+          <g class="seal-anim">
+            <circle cx="70" cy="70" r="68" fill="none" stroke="rgba(245,230,211,.25)" stroke-width="1.5" stroke-dasharray="3 4"/>
+            <circle cx="70" cy="70" r="44" fill="none" stroke="#D4A574" stroke-width="1.5"/>
+            <text fill="#D4A574" font-family="Inter" font-size="8.5" font-weight="700" letter-spacing="2">
+              <textPath href="#sealPath" startOffset="0">GARANTÍA FORNO VIVO · SIN PREGUNTAS · </textPath>
+            </text>
+          </g>
+          <g transform="translate(70 70)">
+            <path d="M0 -20c2.5 5 7 7.5 7 13.5a7 7 0 0 1-14 0c0-3 1.5-5 2.5-6.5C-4 -9 -3 -14 0-20z" fill="#D4A574"/>
+          </g>
+        </svg>
+      </div>
+      <div class="g-copy reveal d1">
+        <span class="eyebrow">La garantía</span>
+        <h2>Si llega fría, <em>te la reemplazamos</em>. Sin costo. Sin preguntas.</h2>
+        <p>Si la pizza llega fría, te la reemplazamos sin costo. Si la masa no te parece ligera, te hacemos otra. Sin preguntas. Llevamos 70 años sosteniendo esta promesa — no vamos a romperla contigo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec section-pad" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow center">Antes de pedir</span>
+      <h2>Preguntas <em>frecuentes</em>.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿La masa es sin gluten?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Nuestra masa tradicional lleva harina de trigo tipo 00 y no es sin gluten. Pero tenemos una base de masa sin gluten fermentada 24h, disponible bajo pedido. Márcala en el formulario y la preparamos aparte.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿Cuánto tarda la entrega?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Entre 25 y 35 minutos desde que confirmamos tu pedido por WhatsApp. La pizza sale del horno y viaja en caja térmica para llegar caliente. Si tarda más de 40 minutos, tu próxima pizza va por nuestra cuenta.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿Tienen opciones vegetarianas?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sí. La Marinara es vegana (sin queso) y la Margherita, Quattro Formaggi y Diavola son vegetarianas. Todas se preparan en el mismo horno de leña, con la misma masa de 48 horas.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿Hacen pizzas familiares?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Sí. Tenemos tres tamaños: Personal (30cm), Mediana (40cm) y Familiar (50cm). La Familiar alimenta cómodamente de 3 a 4 personas. Elige el tamaño en el formulario de pedido.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿Puedo personalizar mi pizza?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Puedes quitar ingredientes de cualquiera de nuestras pizzas (sin queso, sin ajo, extra albahaca). No hacemos combinaciones inventadas: respetamos las recetas tradicionales napolitanas. Cuéntanos qué ajustes quieres por WhatsApp.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">¿Cuál es el radio de entrega?<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-inner">Entregamos en un radio de 6 km desde el horno. Si estás fuera de esa zona, escríbenos por WhatsApp igualmente: coordinamos un punto de encuentro o te indicamos el horario de recogida en el local.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-sec section-pad" id="pedido">
+  <div class="form-grid">
+    <div class="form-aside reveal">
+      <span class="eyebrow">Haz tu pedido</span>
+      <h2>Pide tu Margherita. <em>Paga al recibir.</em></h2>
+      <p>Completa el formulario y te abrimos WhatsApp con tu pedido listo para confirmar. Sin pago por adelantado — pagas cuando la pizza llega caliente a tu puerta.</p>
+      <div class="form-perks">
+        <div class="form-perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span><b>Pago contra entrega.</b> No pagas hasta recibir.</span>
+        </div>
+        <div class="form-perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="13" height="10" rx="2"/><path d="M16 11h2l3 3v2h-5"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+          <span><b>Entrega caliente en 30 min.</b> Del horno a tu mesa.</span>
+        </div>
+        <div class="form-perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 .5 2 1.5 3 3 3 0-2-1-4 0-7z"/></svg>
+          <span><b>Horno de leña encendido.</b> Cada pizza, 90 segundos a 450°C.</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="form-card reveal d1" id="orderForm" novalidate>
+      <div class="form-row two">
+        <div class="field">
+          <label for="f-name">Nombre <span class="req">*</span></label>
+          <input type="text" id="f-name" name="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="field">
+          <label for="f-wa">WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="f-wa" name="whatsapp" placeholder="+34 600 000 000" required>
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="field">
+          <label for="f-pizza">Pizza <span class="req">*</span></label>
+          <select id="f-pizza" name="pizza" required>
+            <option value="Margherita — $9">Margherita — $9</option>
+            <option value="Marinara — $7">Marinara — $7</option>
+            <option value="Quattro Formaggi — $11">Quattro Formaggi — $11</option>
+            <option value="Pepperoni — $10">Pepperoni — $10</option>
+            <option value="Prosciutto — $12">Prosciutto — $12</option>
+            <option value="Diavola — $11">Diavola — $11</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-size">Tamaño <span class="req">*</span></label>
+          <select id="f-size" name="size" required>
+            <option value="Personal (30cm)">Personal (30cm)</option>
+            <option value="Mediana (40cm)">Mediana (40cm)</option>
+            <option value="Familiar (50cm)">Familiar (50cm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row two">
+        <div class="field">
+          <label for="f-qty">Cantidad <span class="req">*</span></label>
+          <input type="number" id="f-qty" name="qty" min="1" max="20" value="1" required>
+        </div>
+        <div class="field">
+          <label for="f-addr">Dirección <span class="req">*</span></label>
+          <input type="text" id="f-addr" name="address" placeholder="Calle, número, piso" required>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <label for="f-notes">Notas (opcional)</label>
+        <textarea id="f-notes" name="notes" placeholder="Sin queso, extra albahaca, punto de encuentro..."></textarea>
+      </div>
+
+      <div class="form-summary" id="formSummary">
+        <span class="s-lbl">Estimado · pagas al recibir</span>
+        <span class="s-val" id="estTotal">$9</span>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.5c-.2.2-.3.4-.1.6.2.3.8 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.3.1.1.1.6-.1 1.1z"/></svg>
+        Confirmar pedido por WhatsApp
+      </button>
+      <div class="form-micro">
+        <span>PAGAS AL RECIBIR</span><span class="dot"></span><span>ENTREGA CALIENTE EN 30 MIN</span><span class="dot"></span><span>SIN PAGO ADELANTADO</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="f-grid">
+    <div class="f-col">
+      <div class="f-brand">
+        <svg class="brand-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M20 3 L34 13 L34 33 C34 35 32 37 30 37 L10 37 C8 37 6 35 6 33 L6 13 Z" fill="#8B0000"/>
+          <rect x="14" y="19" width="12" height="12" rx="2" fill="#1A1A1A"/>
+          <rect x="16.5" y="21.5" width="7" height="7" rx="1" fill="#D4A574"/>
+        </svg>
+        <div class="brand-name">FORNO VIVO<span>Pizzeria · da Napoli</span></div>
+      </div>
+      <p class="f-tag">Setenta años con el horno encendido. La masa espera. La leña arde. Vosotros pedís.</p>
+    </div>
+    <div class="f-col">
+      <h4>La casa</h4>
+      <a href="#pedido">Hacer pedido</a>
+      <a href="#carta">La carta</a>
+      <a href="#horno">El horno</a>
+      <a href="#garantia">La garantía</a>
+    </div>
+    <div class="f-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp directo</a>
+      <a href="#faq">Zonas de entrega</a>
+      <span class="f-static">Horario: 12h–23h</span>
+      <a href="#pedido">Reservas y eventos</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© <span id="yr"></span> FORNO VIVO · Pizzeria artesanal al horno de leña</p>
+    <p>Paga al recibir · Entrega caliente en 30 min · Hecho a mano, cada día</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* ============ INIT ============ */
+  document.body.classList.remove('no-js');
+
+  var WHATSAPP_NUMBER = '34600000000'; // demo — cambiar por el número real de la pizzería
+
+  /* localStorage seguro (modo privado, etc.) */
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+
+  /* fallback si una imagen no carga */
+  var IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='525'%3E%3Crect width='700' height='525' fill='%23F5E6D3'/%3E%3Ccircle cx='350' cy='240' r='130' fill='%23e8d4b8' stroke='%238B0000' stroke-width='14'/%3E%3Ctext x='350' y='252' fill='%238B0000' font-family='Georgia' font-size='40' font-weight='bold' text-anchor='middle'%3EFORNO VIVO%3C/text%3E%3C/svg%3E";
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'IMG' && !t.getAttribute('data-fb')){
+      t.setAttribute('data-fb','1');
+      t.src = IMG_FALLBACK;
+    }
+  }, true);
+
+  /* year */
+  var yr = document.getElementById('yr');
+  if(yr) yr.textContent = new Date().getFullYear();
+
+  /* ============ SCROLL: progress + nav ============ */
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var scrollTicking = false;
+  function onScroll(){
+    if(scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var scrolled = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      if(progress) progress.style.width = scrolled + '%';
+      if(h.scrollTop > 40){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+      scrollTicking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ============ REVEAL ON SCROLL (con fallback) ============ */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -50px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    // Seguridad: revelar lo visible si algo se quedó oculto
+    setTimeout(function(){
+      reveals.forEach(function(el){
+        if(!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight){
+          el.classList.add('in');
+        }
+      });
+    }, 2000);
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ============ ESTADO DEL HORNO (12h–23h) ============ */
+  var navPledge = document.getElementById('navPledge');
+  var navPledgeText = document.getElementById('navPledgeText');
+  var hr = new Date().getHours();
+  var isOpen = hr >= 12 && hr < 23;
+  if(navPledge && navPledgeText){
+    if(isOpen){
+      navPledge.classList.remove('closed');
+      navPledgeText.textContent = 'Abierto · Horno encendido';
+    } else {
+      navPledge.classList.add('closed');
+      navPledgeText.textContent = 'Cerrado · Abrimos a las 12h';
+    }
+  }
+
+  /* ============ 90s BAKE TIMER (animación continua, sin saltos) ============ */
+  (function(){
+    var tNum = document.getElementById('tNum');
+    var ring = document.getElementById('ringProg');
+    if(!tNum || !ring) return;
+    var CIRC = 2 * Math.PI * 62; // ~389.6
+    ring.style.strokeDasharray = CIRC;
+    ring.style.strokeDashoffset = 0;
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ tNum.textContent = '90'; return; } // estático si el usuario prefiere menos movimiento
+
+    var DURATION = 90 * 1000;
+    var start = null;
+    var lastShown = 90;
+    function frame(now){
+      if(start === null) start = now;
+      var elapsed = (now - start) % DURATION;
+      var remaining = 90 - (elapsed / 1000);
+      // anillo continuo (sin transiciones CSS: movimiento fluido)
+      ring.style.strokeDashoffset = CIRC * (elapsed / DURATION);
+      // número por segundo (cambia solo cuando cambia el segundo)
+      var shown = Math.max(0, Math.ceil(remaining));
+      if(shown !== lastShown){
+        lastShown = shown;
+        tNum.textContent = shown;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ============ COUNTDOWN 7 días (localStorage) ============ */
+  (function(){
+    var KEY = 'fv_launch_deadline';
+    var deadline = parseInt(lsGet(KEY), 10);
+    var now = Date.now();
+    if(!deadline || isNaN(deadline) || deadline < now){
+      deadline = now + 7 * 24 * 60 * 60 * 1000;
+      lsSet(KEY, String(deadline));
+    }
+    var elD = document.getElementById('cd-d');
+    var elH = document.getElementById('cd-h');
+    var elM = document.getElementById('cd-m');
+    var elS = document.getElementById('cd-s');
+    var pad = function(n){ return String(n).padStart(2,'0'); };
+    function update(){
+      var diff = deadline - Date.now();
+      if(diff < 0){
+        deadline = Date.now() + 7 * 24 * 60 * 60 * 1000;
+        lsSet(KEY, String(deadline));
+        diff = deadline - Date.now();
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff % 86400000 / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var s = Math.floor(diff % 60000 / 1000);
+      if(elD) elD.textContent = pad(d);
+      if(elH) elH.textContent = pad(h);
+      if(elM) elM.textContent = pad(m);
+      if(elS) elS.textContent = pad(s);
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+
+  /* ============ FAQ ACCORDION ============ */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!open){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ============ FORM ESTIMATE + WHATSAPP ============ */
+  (function(){
+    var form = document.getElementById('orderForm');
+    if(!form) return;
+    var pizzaSel = document.getElementById('f-pizza');
+    var sizeSel = document.getElementById('f-size');
+    var qtyInp = document.getElementById('f-qty');
+    var estEl = document.getElementById('estTotal');
+    var summary = document.getElementById('formSummary');
+
+    var basePrices = {
+      'Margherita — $9': 9,
+      'Marinara — $7': 7,
+      'Quattro Formaggi — $11': 11,
+      'Pepperoni — $10': 10,
+      'Prosciutto — $12': 12,
+      'Diavola — $11': 11
+    };
+    var sizeMult = {
+      'Personal (30cm)': 1,
+      'Mediana (40cm)': 1.5,
+      'Familiar (50cm)': 2.1
+    };
+
+    function estimate(pulse){
+      var base = basePrices[pizzaSel.value] || 9;
+      var mult = sizeMult[sizeSel.value] || 1;
+      var q = parseInt(qtyInp.value, 10);
+      if(isNaN(q) || q < 1) q = 1;
+      if(q > 20) q = 20;
+      var total = Math.round(base * mult * q);
+      estEl.textContent = '$' + total;
+      if(pulse && summary){
+        summary.classList.remove('pulse');
+        void summary.offsetWidth;
+        summary.classList.add('pulse');
+      }
+    }
+    [pizzaSel, sizeSel].forEach(function(el){ el.addEventListener('change', function(){ estimate(true); }); });
+    qtyInp.addEventListener('change', function(){ estimate(true); });
+    qtyInp.addEventListener('input', function(){ estimate(false); });
+    estimate(false);
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var get = function(id){ var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
+      var name = get('f-name');
+      var wa = get('f-wa');
+      var pizza = get('f-pizza');
+      var size = get('f-size');
+      var qty = get('f-qty');
+      var addr = get('f-addr');
+      var notes = get('f-notes');
+
+      if(!name || !wa || !addr){
+        alert('Por favor completa nombre, WhatsApp y dirección.');
+        return;
+      }
+
+      var msg =
+        '*FORNO VIVO — Nuevo pedido*\n\n' +
+        '*Nombre:* ' + name + '\n' +
+        '*WhatsApp:* ' + wa + '\n' +
+        '*Pizza:* ' + pizza + '\n' +
+        '*Tamaño:* ' + size + '\n' +
+        '*Cantidad:* ' + qty + '\n' +
+        '*Dirección:* ' + addr + '\n' +
+        (notes ? '*Notas:* ' + notes + '\n' : '') +
+        '*Total estimado:* ' + estEl.textContent + ' (pago al recibir)\n\n' +
+        'Quiero confirmar este pedido. La pizza sale del horno de leña y pago al recibir.';
+
+      var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Niebla & Brasa — Refugio de montaña a 2.840 m.s.n.m. en los Andes venezolanos. Nueve cabañas de granito, vidrio y silencio. Donde el único ping es el del fuego." />
+<meta name="theme-color" content="#0a1410" />
+<meta property="og:title" content="Niebla & Brasa · Refugio de Montaña" />
+<meta property="og:description" content="Nueve cabañas de granito, vidrio y silencio en el Valle de Niebla, a 2.840 m.s.n.m." />
+<meta property="og:type" content="website" />
+<title>Niebla &amp; Brasa · Refugio de Montaña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NIEBLA & BRASA — Refugio de Montaña
+   Estilo: Editorial + Wabi-Sabi (catálogo v2, híbrido premium)
+   Paleta: bosque-noche + brasa + crema
+   Estrategia: Signal Stack (Confianza→Reconocimiento→Idoneidad→Urgencia)
+   ============================================================ */
+:root{
+  --night-900:#0a1410;
+  --night-800:#0d1f1a;
+  --night-700:#122a22;
+  --night-600:#1a3a2e;
+  --moss:#3f6b54;
+  --sage:#8aa893;
+  --cream:#f4ece0;
+  --cream-dim:#d9cdb9;
+  --cream-soft:#e9dec8;
+  --ember:#ff7a3d;
+  --amber:#e8a04a;
+  --gold:#f2c879;
+  --terracotta:#c8552f;
+  --wine:#7a2b2b;
+
+  --grad-fire:linear-gradient(120deg,#ff7a3d 0%,#e8a04a 45%,#c8552f 100%);
+  --grad-forest:linear-gradient(160deg,#0d1f1a 0%,#122a22 50%,#1a3a2e 100%);
+  --grad-night:linear-gradient(160deg,#0a1410 0%,#10202e 60%,#1a2540 100%);
+  --grad-ember-soft:linear-gradient(135deg,rgba(255,122,61,.18),rgba(232,160,74,.06));
+  --grad-gold-soft:linear-gradient(135deg,rgba(242,200,121,.22),rgba(232,160,74,.05));
+  --grad-moss-soft:linear-gradient(135deg,rgba(63,107,84,.32),rgba(138,168,147,.06));
+
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+
+  --maxw:1280px;
+  --r-xl:32px;
+  --r-lg:24px;
+  --r-md:16px;
+  --r-sm:10px;
+  --shadow-soft:0 30px 80px -30px rgba(0,0,0,.65);
+  --shadow-deep:0 50px 120px -40px rgba(0,0,0,.85);
+  --shadow-ember:0 18px 50px -12px rgba(255,122,61,.45);
+  --shadow-gold:0 18px 50px -12px rgba(242,200,121,.35);
+  --shadow-moss:0 18px 50px -12px rgba(63,107,84,.45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--night-900);
+  color:var(--cream);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:var(--ember);color:var(--night-900)}
+
+/* ---------- Scroll progress bar ---------- */
+#scrollbar{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:var(--grad-fire);
+  z-index:300;
+  box-shadow:0 0 14px rgba(255,122,61,.7);
+  transition:width .08s linear;
+}
+#scrollbar::after{
+  content:"";position:absolute;right:-6px;top:50%;
+  width:12px;height:12px;border-radius:50%;
+  transform:translateY(-50%);
+  background:var(--gold);
+  box-shadow:0 0 0 0 rgba(242,200,121,.7),0 0 18px rgba(242,200,121,.6);
+  animation:comet 1.8s ease-out infinite;
+}
+@keyframes comet{
+  0%{box-shadow:0 0 0 0 rgba(242,200,121,.6),0 0 18px rgba(242,200,121,.6)}
+  70%{box-shadow:0 0 0 14px rgba(242,200,121,0),0 0 18px rgba(242,200,121,.6)}
+  100%{box-shadow:0 0 0 0 rgba(242,200,121,0),0 0 18px rgba(242,200,121,.6)}
+}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px clamp(20px,5vw,56px);
+  transition:background .4s ease,padding .4s ease,backdrop-filter .4s ease,box-shadow .4s;
+}
+.nav.scrolled{
+  background:rgba(10,20,16,.92);
+  padding:14px clamp(20px,5vw,56px);
+  box-shadow:0 10px 40px -20px rgba(0,0,0,.8);
+  border-bottom:1px solid rgba(244,236,224,.06);
+}
+.brand{display:flex;align-items:center;gap:14px;font-family:var(--serif)}
+.brand .mark{
+  width:44px;height:44px;display:grid;place-items:center;
+  border-radius:11px;
+  background:var(--cream);
+  box-shadow:0 6px 18px -6px rgba(232,160,74,.5),inset 0 0 0 1px rgba(232,160,74,.3);
+  overflow:hidden;flex-shrink:0;
+}
+.brand .mark-img{
+  width:100%;height:100%;object-fit:cover;
+  background-image:var(--logo-bg);
+  background-size:cover;background-position:center;
+  animation:breathe 5s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+.brand .b-name{display:flex;flex-direction:column;line-height:1.1}
+.brand .b-name b{font-weight:600;font-size:1.18rem;letter-spacing:.2px;color:var(--cream)}
+.brand .b-name span{font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--sage);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{font-size:.86rem;letter-spacing:.04em;color:var(--cream-dim);position:relative;transition:color .3s}
+.nav-links a:not(.btn-nav)::after{content:"";position:absolute;left:0;bottom:-6px;height:1.5px;width:0;background:var(--grad-fire);transition:width .3s}
+.nav-links a:not(.btn-nav):hover{color:var(--cream)}
+.nav-links a:not(.btn-nav):hover::after{width:100%}
+.btn-nav{
+  padding:12px 24px;border-radius:999px;background:var(--grad-fire);
+  color:var(--night-900)!important;font-weight:600;font-size:.82rem;
+  box-shadow:var(--shadow-ember);transition:transform .25s,box-shadow .25s;
+  letter-spacing:.02em;
+}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 22px 50px -10px rgba(255,122,61,.6)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:transparent;border:none}
+.burger span{width:26px;height:2px;background:var(--cream);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:190;
+  background:rgba(10,20,16,.98);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-family:var(--serif);font-size:1.7rem;color:var(--cream);transition:color .3s}
+.mobile-menu a:hover{color:var(--amber)}
+.mobile-menu .btn-nav{font-family:var(--sans);font-size:1rem;margin-top:10px}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border:none;
+  font-family:var(--sans);font-weight:600;font-size:1rem;
+  padding:16px 30px;border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s;
+  position:relative;overflow:hidden;min-height:52px;
+}
+.btn-primary{background:var(--grad-fire);color:var(--night-900);box-shadow:var(--shadow-ember)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 26px 60px -12px rgba(255,122,61,.65)}
+.btn-primary::before{
+  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);transition:left .7s;
+}
+.btn-primary:hover::before{left:140%}
+.btn-ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(244,236,224,.32)}
+.btn-ghost:hover{border-color:var(--amber);background:rgba(232,160,74,.08);transform:translateY(-3px)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+
+.pulse-ring{animation:pulseRing 2.6s ease-out infinite}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(255,122,61,.55),var(--shadow-ember)}
+  70%{box-shadow:0 0 0 22px rgba(255,122,61,0),var(--shadow-ember)}
+  100%{box-shadow:0 0 0 0 rgba(255,122,61,0),var(--shadow-ember)}
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(24px,5vw,40px)}
+section{position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--amber);font-weight:600;margin-bottom:22px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);animation:blink 1.8s ease-in-out infinite;box-shadow:0 0 8px rgba(255,122,61,.6)}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+h1,h2,h3,h4,h5{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.012em}
+.section-title{font-size:clamp(2rem,4.6vw,3.6rem);max-width:18ch}
+.section-title em{font-style:italic;color:var(--amber);font-weight:400}
+.lead{color:var(--cream-dim);font-size:clamp(1.02rem,1.4vw,1.16rem);max-width:56ch;line-height:1.7}
+.lead b{color:var(--cream);font-weight:500}
+
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.d5{transition-delay:.5s}
+
+/* ============================================================
+   PERFORMANCE — content-visibility (no renderiza lo que no se ve)
+   ============================================================ */
+.manifesto,.experiences,.antifeatures,.cabins,.fit-nofit,.day,.stats,.voices,.guarantee{
+  content-visibility:auto;
+  contain-intrinsic-size:1px 800px;
+}
+
+/* ============================================================
+   HERO — Señal 1: Confianza (curiosidad + seguridad)
+   Sin CTA. Solo headline potente + scroll cue.
+   ============================================================ */
+.hero{min-height:100vh;display:flex;align-items:center;overflow:hidden;position:relative}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.ph-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.ph.loaded .ph-img,.cabin.loaded .ph-img,.exp-card.loaded .ph-img,.final.loaded .ph-img,.manifesto-img.loaded .ph-img{opacity:1}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 80% at 50% 30%,rgba(10,20,16,.25),rgba(10,20,16,.65) 60%,rgba(10,20,16,.95)),
+    linear-gradient(to top,var(--night-900) 2%,transparent 45%);
+}
+.hero-inner{position:relative;z-index:2;padding:140px 0 90px;width:100%}
+.hero h1{font-size:clamp(2.7rem,7vw,5.8rem);max-width:14ch;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero-sub{margin:28px 0 0;font-size:clamp(1.05rem,1.7vw,1.32rem);color:var(--cream-dim);max-width:52ch;line-height:1.7}
+.hero h1 .flame{
+  background:var(--grad-fire);-webkit-background-clip:text;background-clip:text;color:transparent;
+  font-style:italic;position:relative;
+}
+.hero-sub{margin:28px 0 0;font-size:clamp(1.05rem,1.7vw,1.32rem);color:var(--cream-dim);max-width:52ch;line-height:1.7}
+.hero-sub b{color:var(--cream);font-weight:500}
+.hero-meta{display:flex;flex-wrap:wrap;gap:32px;margin-top:44px}
+.hero-meta .m{display:flex;align-items:center;gap:11px;font-size:.88rem;color:var(--cream-dim)}
+.hero-meta .m svg{width:18px;height:18px;color:var(--amber);flex-shrink:0}
+.hero-meta .stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+.hero-meta .m b{color:var(--cream);font-weight:600}
+.scroll-cue{
+  position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--sage);
+  font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
+}
+.scroll-cue .mouse{width:24px;height:38px;border:2px solid rgba(138,168,147,.6);border-radius:14px;position:relative}
+.scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:3px;background:var(--amber);transform:translateX(-50%);animation:wheel 1.7s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+.hero-spot{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,40%),rgba(255,122,61,.10),transparent 60%);transition:background .2s ease}
+
+.embers{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--amber);opacity:0;filter:blur(.4px);animation:rise linear infinite}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:.9}
+  90%{opacity:.6}
+  100%{transform:translateY(-100vh) translateX(40px);opacity:0}
+}
+
+/* ============================================================
+   URGENCY (arriba) — refactor: ahora es prueba de confianza inicial
+   ============================================================ */
+.urgency{background:var(--night-800);border-top:1px solid rgba(244,236,224,.06);border-bottom:1px solid rgba(244,236,224,.06)}
+.urgency .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding:18px clamp(24px,5vw,40px)}
+.urgency .u-left{display:flex;align-items:center;gap:14px;flex:1;min-width:260px}
+.urgency .live{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);font-weight:600;flex-shrink:0}
+.urgency .live .ping{width:9px;height:9px;border-radius:50%;background:var(--ember);position:relative}
+.urgency .live .ping::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ember);animation:ping 1.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+.urgency .u-text{font-size:.94rem;color:var(--cream)}
+.urgency .u-text b{color:var(--gold);font-weight:600}
+.occ-track{flex:1.4;min-width:240px;height:10px;border-radius:999px;background:rgba(244,236,224,.08);overflow:hidden;position:relative}
+.occ-fill{height:100%;width:0;border-radius:999px;background:var(--grad-fire);position:relative;transition:width 1.8s cubic-bezier(.2,.8,.2,1)}
+.occ-fill::after{content:"";position:absolute;right:0;top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold);transform:translate(50%,-50%);box-shadow:0 0 0 0 rgba(242,200,121,.7);animation:comet 1.8s ease-out infinite}
+.urgency .u-pct{font-family:var(--serif);font-size:1.4rem;color:var(--ember);min-width:64px;text-align:right;font-weight:500}
+
+/* ============================================================
+   MANIFIESTO — Señal 2: Reconocimiento de Deseo (me entiendes?)
+   ============================================================ */
+.manifesto{padding:clamp(90px,12vw,160px) 0;background:var(--grad-forest);position:relative;overflow:hidden}
+.manifesto::before{content:"";position:absolute;top:-30%;right:-10%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(255,122,61,.10),transparent 60%);pointer-events:none}
+.manifesto .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(50px,7vw,100px);align-items:center}
+.manifesto .big{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.3;font-family:var(--serif);font-weight:400}
+.manifesto .big em{font-style:italic;color:var(--amber)}
+.manifesto .big .strike{color:var(--cream-dim);text-decoration:line-through;text-decoration-color:var(--amber);text-decoration-thickness:2px;opacity:.9}
+.senses{display:grid;gap:18px;margin-top:42px}
+.sense{
+  display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:var(--r-md);
+  background:rgba(244,236,224,.03);border:1px solid rgba(244,236,224,.07);
+  transition:transform .35s,border-color .35s,background .35s;
+}
+.sense:hover{transform:translateX(6px);border-color:rgba(232,160,74,.4);background:rgba(232,160,74,.06)}
+.sense .ic{flex:0 0 50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--grad-ember-soft);border:1px solid rgba(232,160,74,.25);flex-shrink:0}
+.sense .ic svg{width:26px;height:26px;color:var(--amber)}
+.sense h4{font-family:var(--serif);font-size:1.18rem;font-weight:500;margin-bottom:3px;color:var(--cream)}
+.sense p{font-size:.92rem;color:var(--cream-dim);line-height:1.6}
+
+.manifesto-img{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-deep);aspect-ratio:3/4;
+  background:var(--grad-forest);
+}
+.manifesto-img .ph{z-index:0}
+.manifesto-img .ph-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.manifesto-img.loaded .ph-img{opacity:1}
+.manifesto-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,16,.75),transparent 55%);z-index:1;pointer-events:none}
+.manifesto-img .mi-caption{position:absolute;left:24px;bottom:24px;z-index:2;color:var(--cream);font-family:var(--serif);font-style:italic;font-size:1.05rem;max-width:26ch;line-height:1.4}
+
+/* ============================================================
+   EXPERIENCIAS — Señal 3a: Idoneidad (Named moments)
+   ============================================================ */
+.experiences{padding:clamp(90px,11vw,150px) 0;background:var(--night-900)}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:58px}
+.exp-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:24px}
+.exp-card{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:380px;
+  display:flex;align-items:flex-end;isolation:isolate;
+  border:1px solid rgba(244,236,224,.08);
+  background:var(--night-700);
+}
+.exp-card.tall{grid-row:span 2;min-height:100%}
+.exp-card .ph{z-index:-2}
+.exp-card .ph-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s,transform 6s ease}
+.exp-card.loaded .ph-img{opacity:1}
+.exp-card:hover .ph-img{transform:scale(1.06)}
+.exp-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(10,20,16,.96) 5%,rgba(10,20,16,.35) 55%,rgba(10,20,16,.05))}
+.exp-card .body{padding:32px;position:relative;z-index:2;width:100%}
+.exp-card .tag{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.exp-card .tag::before{content:"";width:14px;height:1px;background:var(--gold);opacity:.6}
+.exp-card h3{font-size:clamp(1.4rem,2.4vw,2rem);margin:10px 0 10px}
+.exp-card p{color:var(--cream-dim);font-size:.94rem;max-width:40ch;line-height:1.6}
+.exp-card .exp-meta{margin-top:14px;font-size:.78rem;color:var(--cream-dim);display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(10,20,16,.7);border-radius:999px;width:fit-content;border:1px solid rgba(244,236,224,.1)}
+.exp-card .exp-meta svg{width:14px;height:14px;color:var(--amber)}
+
+/* ============================================================
+   ANTI-FEATURES — Idoneidad por negación (filtro)
+   ============================================================ */
+.antifeatures{padding:clamp(70px,8vw,110px) 0;background:var(--night-800);border-top:1px solid rgba(244,236,224,.05);border-bottom:1px solid rgba(244,236,224,.05)}
+.af-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.af-head .lead{margin:18px auto 0}
+.af-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.af-card{
+  padding:32px 24px;border-radius:var(--r-md);
+  background:rgba(244,236,224,.025);
+  border:1px solid rgba(244,236,224,.06);
+  text-align:center;transition:transform .35s,border-color .35s;
+  position:relative;overflow:hidden;
+}
+.af-card:hover{transform:translateY(-4px);border-color:rgba(244,236,224,.15)}
+.af-card .af-ic{
+  width:54px;height:54px;margin:0 auto 18px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(122,43,43,.18);border:1px solid rgba(122,43,43,.32);
+  position:relative;
+}
+.af-card .af-ic svg{width:24px;height:24px;color:#d58080}
+.af-card .af-ic::after{content:"";position:absolute;left:50%;top:50%;width:42px;height:1.5px;background:var(--wine);transform:translate(-50%,-50%) rotate(-22deg);opacity:.75}
+.af-card h4{font-family:var(--serif);font-size:1.06rem;font-weight:500;color:var(--cream-dim);text-decoration:line-through;text-decoration-color:rgba(122,43,43,.55);text-decoration-thickness:1.5px;margin-bottom:8px}
+.af-card p{font-size:.82rem;color:var(--sage);line-height:1.55}
+
+/* ============================================================
+   CABAÑAS — Idoneidad (Named System: 3 almas)
+   ============================================================ */
+.cabins{padding:clamp(90px,11vw,150px) 0;background:var(--grad-forest);position:relative;overflow:hidden}
+.cabins::before{
+  content:"";position:absolute;inset:0;
+  background-image:url("https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-texture-paper-leather.webp?updatedAt=1784689436186&tr=w-400,h-400,cm-extract,q-50,f-webp");
+  background-size:400px;background-repeat:repeat;opacity:.04;pointer-events:none;
+}
+.cabins-head{text-align:center;max-width:680px;margin:0 auto 72px;position:relative;z-index:1}
+.cabins-head .lead{margin:18px auto 0}
+.cabin{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r-lg);overflow:hidden;
+  margin-bottom:48px;background:rgba(10,20,16,.55);border:1px solid rgba(244,236,224,.08);
+  box-shadow:var(--shadow-soft);position:relative;z-index:1;
+}
+.cabin:nth-child(even) .cabin-media{order:2}
+.cabin-media{position:relative;min-height:520px;isolation:isolate;overflow:hidden;background:var(--night-700)}
+.cabin-media .ph{z-index:-2}
+.cabin-media .ph-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s,transform 7s ease}
+.cabin.loaded .ph-img{opacity:1}
+.cabin:hover .cabin-media .ph-img{transform:scale(1.05)}
+.cabin-media::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 50%,rgba(10,20,16,.55))}
+/* Cabin badges con contraste reforzado (sin backdrop-filter para perf) */
+.cabin-badge{
+  position:absolute;top:24px;left:24px;z-index:3;
+  padding:11px 20px;border-radius:999px;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+  border:1.5px solid rgba(255,255,255,.4);
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.7);
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.b-amber{background:rgba(232,160,74,.92);color:#1a1208}
+.b-gold{background:rgba(242,200,121,.92);color:#1a1208}
+.b-moss{background:rgba(63,107,84,.92);color:#fff}
+.cabin-body{padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.cabin-body .kicker{font-family:var(--serif);font-style:italic;color:var(--sage);font-size:1rem}
+.cabin-body h3{font-size:clamp(1.9rem,3.4vw,2.9rem);margin:8px 0 8px;font-weight:500}
+.cabin-body .vibe{color:var(--cream-dim);font-size:1.02rem;margin-bottom:26px;max-width:42ch;line-height:1.65}
+.rituals{list-style:none;display:grid;gap:14px;margin-bottom:28px}
+.rituals li{display:flex;align-items:center;gap:14px;font-size:.94rem;color:var(--cream);line-height:1.55}
+.rituals li .ri{flex:0 0 40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--grad-ember-soft);border:1px solid rgba(232,160,74,.22);transition:transform .3s,background .3s;flex-shrink:0}
+.rituals li:hover .ri{transform:scale(1.1);background:rgba(232,160,74,.18)}
+.rituals li .ri svg{width:20px;height:20px;color:var(--amber)}
+.cabin-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(244,236,224,.1)}
+.price{font-family:var(--serif)}
+.price small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+.price b{font-size:2.1rem;font-weight:500;color:var(--cream);letter-spacing:-.01em}
+.price b span{font-size:1rem;color:var(--cream-dim);font-weight:400}
+.cabin-foot .btn{padding:14px 26px;font-size:.9rem}
+/* Pulse-ring en todos los botones de reserva de cabañas */
+.cabin-foot .btn-primary{animation:pulseRing 2.8s ease-out infinite}
+.cabin-foot .btn-primary:hover{animation:none}
+/* Glow ambiental en hover de cabin */
+.cabin{transition:box-shadow .5s,transform .5s}
+.cabin:hover{box-shadow:var(--shadow-deep),0 0 80px -20px rgba(255,122,61,.25);transform:translateY(-2px)}
+.cabin[data-accent="amber"] h3{color:var(--gold)}
+.cabin[data-accent="gold"] h3{color:#fbe6bd}
+.cabin[data-accent="gold"] .rituals li .ri{background:var(--grad-gold-soft);border-color:rgba(242,200,121,.25)}
+.cabin[data-accent="gold"] .rituals li .ri svg{color:var(--gold)}
+.cabin[data-accent="moss"] h3{color:#bfe3c9}
+.cabin[data-accent="moss"] .rituals li .ri{background:var(--grad-moss-soft);border-color:rgba(63,107,84,.4)}
+.cabin[data-accent="moss"] .rituals li .ri svg{color:#9ec9aa}
+
+/* ============================================================
+   FIT/NO-FIT — Filtro explícito (Principio 7: Filtrar > Captar)
+   ============================================================ */
+.fit-nofit{padding:clamp(70px,8vw,110px) 0;background:var(--night-900)}
+.fit-nofit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.fnf-head{grid-column:1/-1;text-align:center;max-width:680px;margin:0 auto 50px}
+.fnf-head .lead{margin:18px auto 0}
+.fnf-card{
+  padding:38px 32px;border-radius:var(--r-lg);
+  background:rgba(244,236,224,.025);border:1px solid rgba(244,236,224,.08);
+  position:relative;
+}
+.fnf-card.for{border-top:3px solid var(--moss)}
+.fnf-card.not{border-top:3px solid var(--wine)}
+.fnf-card h3{font-family:var(--serif);font-size:1.5rem;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.fnf-card.for h3{color:#bfe3c9}
+.fnf-card.not h3{color:#e59090}
+.fnf-card h3 svg{width:24px;height:24px}
+.fnf-card > p{font-size:.9rem;color:var(--cream-dim);margin-bottom:24px;line-height:1.6}
+.fnf-list{list-style:none;display:grid;gap:14px}
+.fnf-list li{display:flex;align-items:flex-start;gap:12px;font-size:.94rem;color:var(--cream);line-height:1.55}
+.fnf-list li svg{width:18px;height:18px;flex-shrink:0;margin-top:3px}
+.fnf-card.for .fnf-list li svg{color:var(--moss)}
+.fnf-card.not .fnf-list li svg{color:var(--wine)}
+
+/* ============================================================
+   TIMELINE — Proof ritual (wow moments)
+   ============================================================ */
+.day{padding:clamp(90px,11vw,150px) 0;background:var(--night-900);overflow:hidden;position:relative}
+.day::before{
+  content:"";position:absolute;inset:0;
+  background-image:url("https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-milky-way-zenith.webp?updatedAt=1784689438503&tr=w-800,h-1000,cm-extract,q-50,f-webp");
+  background-size:cover;background-position:center;opacity:.1;pointer-events:none;
+}
+.day-head{text-align:center;max-width:640px;margin:0 auto 68px;position:relative;z-index:1}
+.timeline{position:relative;max-width:880px;margin:0 auto;padding-left:8px;z-index:1}
+.timeline::before{
+  content:"";position:absolute;left:23px;top:8px;bottom:8px;width:3px;
+  background:rgba(244,236,224,.1);border-radius:3px;
+}
+.tl-progress{position:absolute;left:23px;top:8px;width:3px;height:0;background:var(--grad-fire);border-radius:3px;transition:height .15s linear;box-shadow:0 0 14px rgba(255,122,61,.6)}
+.tl-progress::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;border-radius:50%;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 0 0 rgba(242,200,121,.6),0 0 14px rgba(242,200,121,.5);animation:comet 1.8s ease-out infinite}
+.tl-item{position:relative;padding:0 0 56px 70px;transition:opacity .4s}
+.tl-item:last-child{padding-bottom:0}
+.tl-item.dim{opacity:.5}
+.tl-node{
+  position:absolute;left:8px;top:0;width:33px;height:33px;border-radius:50%;
+  display:grid;place-items:center;background:var(--night-800);border:2px solid rgba(244,236,224,.18);
+  transition:border-color .4s,background .4s,transform .4s;
+}
+.tl-node svg{width:16px;height:16px;color:var(--sage);transition:color .4s}
+.tl-item.active .tl-node{border-color:var(--ember);background:var(--grad-fire);transform:scale(1.1)}
+.tl-item.active .tl-node svg{color:var(--night-900)}
+.tl-item.active .tl-node::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ember);animation:comet 1.8s ease-out infinite}
+.tl-time{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:1.1rem;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tl-time .tl-dur{font-family:var(--sans);font-style:normal;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;padding:3px 10px;border:1px solid rgba(138,168,147,.3);border-radius:999px}
+.tl-item h4{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin:8px 0 10px;color:var(--cream)}
+.tl-item p{color:var(--cream-dim);font-size:.96rem;max-width:54ch;line-height:1.65}
+
+/* ============================================================
+   STATS — Proof cuantificada
+   ============================================================ */
+.stats{background:var(--grad-forest);padding:clamp(70px,8vw,100px) 0;border-top:1px solid rgba(244,236,224,.06);border-bottom:1px solid rgba(244,236,224,.06)}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat .num{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:500;background:var(--grad-fire);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stat .lbl{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-top:8px}
+
+/* ============================================================
+   TESTIMONIOS — Proof social específica
+   ============================================================ */
+.voices{padding:clamp(90px,11vw,150px) 0;background:var(--night-900)}
+.voices-head{text-align:center;max-width:620px;margin:0 auto 60px}
+.v-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.v-card{
+  padding:36px;border-radius:var(--r-lg);background:rgba(244,236,224,.03);
+  border:1px solid rgba(244,236,224,.08);position:relative;transition:transform .4s,border-color .4s,box-shadow .4s;
+  display:flex;flex-direction:column;
+}
+.v-card:hover{transform:translateY(-8px);border-color:rgba(232,160,74,.35);box-shadow:var(--shadow-soft)}
+.v-card .quote{font-family:var(--serif);font-size:3rem;line-height:.6;color:var(--ember);opacity:.55;height:24px}
+.v-card p{font-size:1rem;color:var(--cream);margin:14px 0 24px;font-style:italic;line-height:1.65;font-family:var(--serif);font-weight:400;flex:1}
+.v-who{display:flex;align-items:center;gap:14px}
+.v-who .av-wrap{position:relative;flex-shrink:0}
+.v-who .av{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(232,160,74,.45)}
+.v-who .av-verify{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--ember);display:grid;place-items:center;border:2px solid var(--night-900)}
+.v-who .av-verify svg{width:11px;height:11px;color:var(--night-900)}
+.v-who b{display:block;font-size:.96rem;font-weight:600;color:var(--cream)}
+.v-who span{font-size:.78rem;color:var(--sage);display:flex;align-items:center;gap:5px}
+.v-card .v-foot{margin-top:18px;padding-top:18px;border-top:1px solid rgba(244,236,224,.07);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.v-card .vstars{color:var(--gold);letter-spacing:2px;font-size:.85rem}
+.v-card .v-seal{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);display:flex;align-items:center;gap:6px;text-align:right}
+.v-card .v-seal svg{width:11px;height:11px;color:var(--amber);flex-shrink:0}
+
+/* ============================================================
+   GARANTÍA — Específica (no vaga)
+   ============================================================ */
+.guarantee{padding:clamp(70px,8vw,110px) 0;background:var(--night-800);border-top:1px solid rgba(244,236,224,.05);border-bottom:1px solid rgba(244,236,224,.05)}
+.guarantee .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(40px,6vw,80px);align-items:center}
+.guarantee .g-mark{
+  width:120px;height:120px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--grad-ember-soft);border:1.5px solid rgba(232,160,74,.35);
+  margin:0 auto;
+}
+.guarantee .g-mark svg{width:54px;height:54px;color:var(--amber)}
+.guarantee h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:18px}
+.guarantee h2 em{font-style:italic;color:var(--amber)}
+.guarantee p.lead{margin-bottom:24px}
+.guarantee .g-conditions{list-style:none;display:grid;gap:12px;margin-top:20px}
+.guarantee .g-conditions li{display:flex;align-items:flex-start;gap:11px;font-size:.92rem;color:var(--cream-dim);line-height:1.55}
+.guarantee .g-conditions li svg{width:18px;height:18px;color:var(--ember);flex-shrink:0;margin-top:3px}
+.guarantee .g-conditions li b{color:var(--cream);font-weight:500}
+
+/* ============================================================
+   CTA FINAL — Señal 4: Urgencia estructurada
+   ============================================================ */
+.final{position:relative;padding:clamp(90px,13vw,170px) 0;overflow:hidden;text-align:center}
+.final .ph{z-index:0}
+.final .ph-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s}
+.final.loaded .ph-img{opacity:1}
+.final::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(10,20,16,.88),rgba(10,20,16,.72) 50%,rgba(10,20,16,.95))}
+.final .wrap{position:relative;z-index:2}
+.final h2{font-size:clamp(2.2rem,5.4vw,4.4rem);max-width:16ch;margin:0 auto}
+.final h2 em{font-style:italic;color:var(--amber)}
+.final p.lead{color:var(--cream-dim);max-width:52ch;margin:22px auto 36px;font-size:1.12rem;line-height:1.65}
+.final-ritual{display:flex;justify-content:center;gap:clamp(20px,4vw,60px);flex-wrap:wrap;margin:0 auto 44px;max-width:780px}
+.ritual-step{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:220px;position:relative}
+.ritual-step:not(:last-child)::after{content:"";position:absolute;top:24px;right:-30px;width:30px;height:1.5px;background:linear-gradient(to right,var(--amber),transparent);opacity:.5}
+.ritual-step .rs-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--grad-ember-soft);border:1px solid rgba(232,160,74,.35);font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--amber)}
+.ritual-step h5{font-family:var(--serif);font-size:1.02rem;font-weight:500;color:var(--cream)}
+.ritual-step p{font-size:.82rem;color:var(--cream-dim);margin:0;text-align:center;max-width:200px;line-height:1.55}
+.final .btn{font-size:1.12rem;padding:20px 40px}
+.final .micro{margin-top:26px;font-size:.8rem;color:var(--sage);display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.final .micro span{display:inline-flex;align-items:center;gap:7px}
+.final .micro svg{width:15px;height:15px;color:var(--amber)}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--night-800);padding:64px 0 36px;border-top:1px solid rgba(244,236,224,.06)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot-grid .brand b{font-size:1.4rem}
+.foot-about{max-width:34ch;color:var(--cream-dim);font-size:.9rem;margin-top:14px;line-height:1.65}
+.foot-cols{display:flex;gap:60px;flex-wrap:wrap}
+.foot-col h5{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;font-weight:600}
+.foot-col a{display:block;color:var(--cream-dim);font-size:.9rem;margin-bottom:10px;transition:color .3s,padding .3s}
+.foot-col a:hover{color:var(--cream);padding-left:4px}
+.foot-bottom{margin-top:46px;padding-top:24px;border-top:1px solid rgba(244,236,224,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--sage)}
+
+/* ---------- WHATSAPP FLOTANTE (naranja) ---------- */
+.wa-float{
+  position:fixed;right:22px;bottom:22px;z-index:180;
+  width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:var(--grad-fire);color:var(--night-900);box-shadow:0 12px 34px -8px rgba(255,122,61,.6),inset 0 0 0 1px rgba(255,255,255,.15);
+  animation:floaty 3.6s ease-in-out infinite;
+}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ember);animation:comet 2.2s ease-out infinite}
+.wa-float svg{width:30px;height:30px;position:relative;z-index:2}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.wa-tip{
+  position:fixed;right:92px;bottom:34px;z-index:179;
+  background:var(--cream);color:var(--night-900);padding:11px 16px;border-radius:12px;
+  font-size:.85rem;font-weight:600;box-shadow:var(--shadow-soft);max-width:220px;
+  opacity:0;transform:translateX(12px);transition:opacity .4s,transform .4s;pointer-events:none;
+}
+.wa-tip.show{opacity:1;transform:none}
+.wa-tip::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:var(--cream)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .manifesto .grid{grid-template-columns:1fr}
+  .manifesto-img{aspect-ratio:16/11;order:-1}
+  .exp-grid{grid-template-columns:1fr}
+  .exp-card.tall{grid-row:auto;min-height:340px}
+  .cabin{grid-template-columns:1fr}
+  .cabin:nth-child(even) .cabin-media{order:0}
+  .cabin-media{min-height:360px}
+  .cabin-media::after{background:linear-gradient(to top,rgba(10,20,16,.6),transparent)}
+  /* Sin transform en hover para perf móvil */
+  .cabin:hover .cabin-media .ph-img{transform:none}
+  .v-grid{grid-template-columns:1fr}
+  .stats .grid{grid-template-columns:repeat(2,1fr);gap:36px 20px}
+  .af-grid{grid-template-columns:repeat(2,1fr)}
+  .fit-nofit .wrap{grid-template-columns:1fr}
+  .guarantee .wrap{grid-template-columns:1fr;text-align:center}
+  .guarantee .g-mark{margin-bottom:24px}
+  .guarantee .g-conditions{max-width:480px;margin:20px auto 0;text-align:left}
+  /* Tooltip del WhatsApp solo en hover, no auto-show en mobile */
+  .wa-tip{display:none}
+  .wa-float:hover ~ .wa-tip,.wa-float:focus ~ .wa-tip{display:block}
+}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(2.2rem,9vw,3.6rem)}
+  .hero-sub{font-size:1.02rem}
+  .hero-meta{gap:16px}
+  .hero-inner{padding:120px 0 80px}
+  .wrap{padding:0 20px}
+  .hero .wrap{padding:0 22px}
+  .urgency .wrap{flex-direction:column;align-items:stretch;gap:14px;padding:16px 20px}
+  .urgency .u-pct{text-align:left}
+  .ritual-step:not(:last-child)::after{display:none}
+  .af-grid{grid-template-columns:1fr}
+  .final-ritual{gap:24px}
+  .v-who .av{width:46px;height:46px}
+  .cabin-body{padding:24px}
+  .exp-card .body{padding:24px}
+  .manifesto-img .mi-caption{font-size:.92rem;left:18px;bottom:18px}
+  /* Botón final más compacto en móvil */
+  .final .btn{font-size:1rem;padding:16px 28px;width:100%;max-width:340px}
+  #finalWa{font-size:1rem!important;padding:16px 28px!important}
+  /* Padding extra para que el botón flotante de WhatsApp no tape contenido */
+  section,footer{padding-bottom:90px!important}
+  .urgency{padding:16px 0!important}
+  .stats{padding:60px 0 90px!important}
+  .manifesto{padding-bottom:90px!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.2s!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="scrollbar" aria-hidden="true"></div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Niebla y Brasa, inicio">
+    <span class="mark" aria-hidden="true">
+      <span class="mark-img" role="img" aria-label="Logo Niebla y Brasa"></span>
+    </span>
+    <span class="b-name"><b>Niebla &amp; Brasa</b><span>Refugio de Montaña</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#experiencia">La experiencia</a>
+    <a href="#cabanas">Cabañas</a>
+    <a href="#dia">Un día aquí</a>
+    <a href="#voces">Huéspedes</a>
+    <a href="#reservar" class="btn-nav">Reservar</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#experiencia">La experiencia</a>
+  <a href="#cabanas">Cabañas</a>
+  <a href="#dia">Un día aquí</a>
+  <a href="#voces">Huéspedes</a>
+  <a href="#reservar" class="btn-nav">Reservar</a>
+</div>
+
+<!-- HERO — solo headline + scroll cue, sin CTA -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <div class="ph" data-asset="hero"><div class="ph-img"></div></div>
+    <div class="embers" id="embers" aria-hidden="true"></div>
+    <div class="hero-spot" id="heroSpot" aria-hidden="true"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal in"><span class="dot"></span> Andes venezolanos · 2.840 m.s.n.m.</span>
+    <h1 class="reveal in d1">Apaga el ruido.<br>Enciende la <span class="flame">brasa</span>.</h1>
+    <p class="hero-sub reveal in d2">Llevas meses con el hombro tenso y la mente a 200&nbsp;km/h. Aquí el único <b>“ping”</b> que vas a oír es el de la leña crujiendo, y la notificación más urgente del día es el atardecer.</p>
+    <div class="hero-meta reveal in d4">
+      <div class="m"><span class="stars">★★★★★</span> <b>4.9</b> · 312 huéspedes reales</div>
+      <div class="m">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5C5 6 8 6 12 9c4 3 7 3 10 .5"/><path d="M2 15.5C5 13 8 13 12 16c4 3 7 3 10 .5"/></svg>
+        Sin señal a propósito
+      </div>
+      <div class="m">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        A 40 min del asfalto
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><div class="mouse"></div>Desciende</div>
+</section>
+
+<!-- URGENCY (prueba de confianza) -->
+<div class="urgency">
+  <div class="wrap">
+    <div class="u-left">
+      <span class="live"><span class="ping"></span> En vivo</span>
+      <span class="u-text">Esta semana quedan <b id="freeCount">2 cabañas libres</b> (24–27 jul). Somos 9 en total, por diseño.</span>
+    </div>
+    <div class="occ-track" aria-hidden="true"><div class="occ-fill" id="occFill"></div></div>
+    <div class="u-pct" id="occPct">0%</div>
+  </div>
+</div>
+
+<!-- MANIFIESTO — Reconocimiento de Deseo -->
+<section class="manifesto" id="experiencia">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow reveal"><span class="dot"></span> No es un hotel</span>
+      <p class="big reveal d1">No venimos a ofrecerte una habitación con vista. Venimos a devolverte algo que la ciudad te cobró en silencio: <em>la capacidad de no hacer nada</em> sin sentir culpa. <span class="strike">Wifi de 300 megas.</span> Silencio de 2.840 metros.</p>
+
+      <div class="senses">
+        <div class="sense reveal d1">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3-2 4.2-2 7.2a2.2 2.2 0 0 0 4.4 0c0-1.2 0-1.4.6-2.2 1.6 1.6 2.7 3.6 2.7 6a5.7 5.7 0 0 1-11.4 0C6.3 9.6 12 8.4 12 3Z"/></svg></span>
+          <div><h4>Olor a leña y a pino mojado</h4><p>La chimenea se enciende antes de que llegues. El bosque hace el resto.</p></div>
+        </div>
+        <div class="sense reveal d2">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M5 12a7 7 0 0 1 14 0M7 16c0 2 2 3 5 3s5-1 5-3"/><path d="M9 8c0-1 1-1 1-2M14 8c0-1 1-1 1-2" opacity=".7"/></svg></span>
+          <div><h4>Cacao de olla a las 6 a.m.</h4><p>Te lo dejamos en la puerta, humeante, junto al pan amasado de madrugada.</p></div>
+        </div>
+        <div class="sense reveal d3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6Z"/><circle cx="8" cy="9" r=".6" fill="currentColor"/><circle cx="13" cy="15" r=".6" fill="currentColor"/><circle cx="17" cy="13" r=".6" fill="currentColor"/></svg></span>
+          <div><h4>Cielo sin contaminación lumínica</h4><p>La Vía Láctea no es un fondo de pantalla. Aquí la ves con los pies en el jacuzzi.</p></div>
+        </div>
+        <div class="sense reveal d4">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1 4-5 5-5 9a5 5 0 0 0 10 0c0-4-4-5-5-9Z"/><path d="M9 14a3 3 0 0 0 3 3" opacity=".7"/></svg></span>
+          <div><h4>Agua de vertiente, fría de verdad</h4><p>Baja del páramo. La ducha te despierta más que tres cafés de oficina.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="manifesto-img reveal d2" data-asset="cacao">
+      <div class="ph"><div class="ph-img"></div></div>
+      <span class="mi-caption">“El cacao de olla, a las seis, con el valle todavía tapado.”</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIAS — Idoneidad (momentos con nombre) -->
+<section class="experiences">
+  <div class="wrap">
+    <div class="exp-head">
+      <div>
+        <span class="eyebrow reveal"><span class="dot"></span> Lo que te llevas puesto</span>
+        <h2 class="section-title reveal d1">No reservas noches.<br>Reservas <em>momentos</em>.</h2>
+      </div>
+      <p class="lead reveal d2">Cada rincón está pensado para que tu cuerpo suelte el aire que lleva aguantando desde el lunes.</p>
+    </div>
+    <div class="exp-grid">
+      <article class="exp-card tall reveal">
+        <div class="ph" data-asset="bonfire"><div class="ph-img"></div></div>
+        <div class="body">
+          <span class="tag">Ritual de las 20:00</span>
+          <h3>La fogata comunal</h3>
+          <p>Pieles de oveja sobre troncos de roble, vino tinto de la casa y malvaviscos que se doran lento. Los desconocidos se vuelven cómplices del fuego en veinte minutos.</p>
+          <div class="exp-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            ≈ 2 horas · cada noche · sin reserva
+          </div>
+        </div>
+      </article>
+      <article class="exp-card reveal d1">
+        <div class="ph" data-asset="jacuzzi"><div class="ph-img"></div></div>
+        <div class="body">
+          <span class="tag">Solo con reserva</span>
+          <h3>Jacuzzi bajo la Vía Láctea</h3>
+          <p>Agua a 39°, una copa de tinto y cero pantallas. El cielo hace el espectáculo.</p>
+          <div class="exp-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            ≈ 90 min · 22:00 a 02:00
+          </div>
+        </div>
+      </article>
+      <article class="exp-card reveal d2">
+        <div class="ph" data-asset="hero"><div class="ph-img"></div></div>
+        <div class="body">
+          <span class="tag">Sendero del venado</span>
+          <h3>4 km de bosque privado</h3>
+          <p>Un camino marcado con faroles de bronce que termina en el mirador del valle. Llevas el cacao en el termo y, si tienes suerte, el venado te mira primero.</p>
+          <div class="exp-meta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            ≈ 2 horas · auto-guiado · incluido
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ANTI-FEATURES -->
+<section class="antifeatures">
+  <div class="wrap">
+    <div class="af-head">
+      <span class="eyebrow reveal" style="justify-content:center"><span class="dot"></span> Lo que NO encontrarás</span>
+      <h2 class="section-title reveal d1" style="margin:0 auto">La diferencia<br>está en <em>lo que falta</em>.</h2>
+      <p class="lead reveal d2">Si tuviera todo lo de siempre, sería un hotel de siempre. Estas son las cosas que decidimos no tener, a propósito.</p>
+    </div>
+    <div class="af-grid">
+      <div class="af-card reveal">
+        <div class="af-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.83a13 13 0 0 1 14 0M7 16.83a8 8 0 0 1 10 0M9 20.83a3 3 0 0 1 6 0"/><path d="M12 4v2" opacity=".7"/></svg></div>
+        <h4>Wifi de 300 megas</h4>
+        <p>Hay conexión solo en la recepción, para emergencias. Las cabañas viven sin ella.</p>
+      </div>
+      <div class="af-card reveal d1">
+        <div class="af-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h4>Televisor de 60 pulgadas</h4>
+        <p>El cielo tiene más resolución. Y no necesita Netflix para ser interesante.</p>
+      </div>
+      <div class="af-card reveal d2">
+        <div class="af-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/><path d="M12 12v4" opacity=".7"/></svg></div>
+        <h4>Minibar con snickers</h4>
+        <p>Lo que necesitas ya está en la olla: cacao, pan y vino de la casa. Sin cargo sorpresa.</p>
+      </div>
+      <div class="af-card reveal d3">
+        <div class="af-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></div>
+        <h4>Recepción con voz de robot</h4>
+        <p>Te recibe un humano, con nombre. Probablemente con un termo de cacao en la mano.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CABAÑAS — Idoneidad (3 almas) -->
+<section class="cabins" id="cabanas">
+  <div class="wrap">
+    <div class="cabins-head">
+      <span class="eyebrow reveal"><span class="dot"></span> Tres almas, nueve cabañas</span>
+      <h2 class="section-title reveal d1" style="margin:0 auto">Elige el <em>estado de ánimo</em><br>que viniste a buscar.</h2>
+      <p class="lead reveal d2">No son categorías de precio. Son tres formas distintas de desconectar. Cada una con su propio carácter, su propia luz y su propio silencio. Todas en el mismo valle, a 2.840 metros.</p>
+    </div>
+
+    <article class="cabin reveal" data-accent="amber">
+      <div class="cabin-media" data-asset="brasa">
+        <span class="cabin-badge b-amber">El abrazo</span>
+        <div class="ph"><div class="ph-img"></div></div>
+      </div>
+      <div class="cabin-body">
+        <span class="kicker">Para el alma que viene cansada</span>
+        <h3>La Brasa</h3>
+        <p class="vibe">Granito cortado a mano, vigas de roble carbonizado y una chimenea que no se apaga en toda tu estadía. El refugio de leña de toda la vida, pero ejecutado como un Tierra Patagonia.</p>
+        <ul class="rituals">
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3-2 4.2-2 7.2a2.2 2.2 0 0 0 4.4 0c0-1.2 0-1.4.6-2.2 1.6 1.6 2.7 3.6 2.7 6a5.7 5.7 0 0 1-11.4 0C6.3 9.6 12 8.4 12 3Z"/></svg></span> Chimenea encendida al llegar + leña ilimitada</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M5 12a7 7 0 0 1 14 0M7 16c0 2 2 3 5 3s5-1 5-3"/><path d="M9 8c0-1 1-1 1-2M14 8c0-1 1-1 1-2" opacity=".7"/></svg></span> Cacao de olla y pan de leña cada mañana</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-2a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2M3 18h18M7 12V8a2 2 0 0 1 2-2M11 12V7a2 2 0 0 1 2-2"/></svg></span> Cama king con manta de lana tejida a mano</li>
+        </ul>
+        <div class="cabin-foot">
+          <div class="price"><small>Desde</small><b>$280<span> / noche</span></b></div>
+          <a href="#" class="btn btn-primary" data-wa="brasa">Reservar La Brasa</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="cabin reveal" data-accent="gold">
+      <div class="cabin-media" data-asset="mirador">
+        <span class="cabin-badge b-gold">El vértigo bonito</span>
+        <div class="ph"><div class="ph-img"></div></div>
+      </div>
+      <div class="cabin-body">
+        <span class="kicker">Para quien viene a mirar lejos</span>
+        <h3>El Mirador</h3>
+        <p class="vibe">Paredes de vidrio de piso a techo y un deck que se asoma al vacío. Te despiertas dentro de un mar de nubes con el jacuzzi infinito humeando a un paso de la cama.</p>
+        <ul class="rituals">
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 12a7 7 0 0 1 14 0M7 16c0 2 2 3 5 3s5-1 5-3"/><path d="M2 20c2-2 4-2 6 0M14 20c2-2 4-2 6 0" opacity=".6"/></svg></span> Jacuzzi privado al borde del precipicio</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="3.5"/><path d="M12 5v2M12 19v2M4 13H2M22 13h-2M6.3 7.3 4.9 5.9M17.7 7.3l1.4-1.4"/></svg></span> Amanecer garantizado frente al valle</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 2v3M5 8h14l-1.5 9a3 3 0 0 1-3 2.5h-5A3 3 0 0 1 6.5 17L5 8Z"/></svg></span> Botella de vino de la casa de bienvenida</li>
+        </ul>
+        <div class="cabin-foot">
+          <div class="price"><small>Desde</small><b>$420<span> / noche</span></b></div>
+          <a href="#" class="btn btn-primary" data-wa="mirador">Reservar El Mirador</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="cabin reveal" data-accent="moss">
+      <div class="cabin-media" data-asset="nido">
+        <span class="cabin-badge b-moss">La infancia</span>
+        <div class="ph"><div class="ph-img"></div></div>
+      </div>
+      <div class="cabin-body">
+        <span class="kicker">Para el que aún cree en los cuentos</span>
+        <h3>El Nido</h3>
+        <p class="vibe">Una cabaña de troncos colgada entre las palmas de cera, a la que se llega por un puente de madera y cable de bronce. Hamaca en la terraza, luz tenue y el bosque nublado respirando alrededor.</p>
+        <ul class="rituals">
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-3 4-3 6 0M12 16c2-3 4-3 6 0"/><path d="M2 19c3-4 6-4 9 0M9 19c3-4 6-4 9 0" opacity=".6"/><path d="M5 14V9a3 3 0 0 1 6 0M14 14V9a3 3 0 0 1 6 0" opacity=".4"/></svg></span> Puente colgante + hamaca doble privada</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14l-1 11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 9Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3M9 13v4M15 13v4" opacity=".6"/></svg></span> Desayuno-canasta izado a tu puerta</li>
+          <li><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l8-8M14 9l7-7M11 11l3 3"/><circle cx="12" cy="12" r="9" opacity=".4"/><path d="M14 4h6v6"/></svg></span> Telescopio para contar estrellas</li>
+        </ul>
+        <div class="cabin-foot">
+          <div class="price"><small>Desde</small><b>$350<span> / noche</span></b></div>
+          <a href="#" class="btn btn-primary" data-wa="nido">Reservar El Nido</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FIT / NO-FIT — Filtro explícito -->
+<section class="fit-nofit">
+  <div class="wrap">
+    <div class="fnf-head">
+      <span class="eyebrow reveal" style="justify-content:center"><span class="dot"></span> Antes de escribirnos</span>
+      <h2 class="section-title reveal d1" style="margin:0 auto">Para quién es —<br>y para quién <em>no</em>.</h2>
+      <p class="lead reveal d2">Somos 9 cabañas, no 90. Si no encajas, te ahorramos el viaje y nos ahorramos una reseña tibia.</p>
+    </div>
+    <div class="fnf-card for reveal">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+        Es para ti si…
+      </h3>
+      <p>Llegas buscando soltar, no consumir.</p>
+      <ul class="fnf-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Necesitas apagar el teléfono 48 horas sin culpa</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Quieres leer, caminar y dormir, en ese orden</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Te emociona la idea de no tener señal</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Vienes en pareja o solo, sin niños menores de 12</li>
+      </ul>
+    </div>
+    <div class="fnf-card not reveal d1">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+        NO es para ti si…
+      </h3>
+      <p>Te vamos a ser honestos, aunque nos cueste la reserva.</p>
+      <ul class="fnf-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Buscas discoteca, spa urbano o servicio 24/7</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Necesitas WiFi de alta velocidad para trabajar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Te incomoda caminar 200 m por sendero de piedra</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Esperas all-inclusive con bufet a la carta</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="day" id="dia">
+  <div class="wrap">
+    <div class="day-head">
+      <span class="eyebrow reveal" style="justify-content:center"><span class="dot"></span> Un día cualquiera</span>
+      <h2 class="section-title reveal d1" style="margin:0 auto">Así se siente <em>no hacer nada</em>.</h2>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-progress" id="tlProgress"></div>
+
+      <div class="tl-item reveal">
+        <div class="tl-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="3.5"/><path d="M12 5v2M5 12H3M21 12h-2M6.3 8.3 4.9 6.9M17.7 8.3l1.4-1.4M3 19h18" opacity=".5"/></svg></div>
+        <div class="tl-time">06:30 <span class="tl-dur">≈ 1 h</span></div>
+        <h4>Pan, cacao y niebla</h4>
+        <p>Abres la puerta y el valle está cubierto de nubes. El termo humea en la mesa. Nadie te apura. El único plan es masticar despacio.</p>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="tl-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l5-8 4 5 3-4 6 7Z"/><circle cx="8" cy="6" r="1.5" opacity=".5"/></svg></div>
+        <div class="tl-time">11:00 <span class="tl-dur">≈ 2 h</span></div>
+        <h4>El sendero del venado</h4>
+        <p>Cuatro kilómetros de bosque privado, marcado con faroles de bronce. Si tienes suerte, el venado te mira primero. La niebla se levanta a media subida.</p>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 12a7 7 0 0 1 14 0M7 16c0 2 2 3 5 3s5-1 5-3"/><path d="M2 20c2-2 4-2 6 0M14 20c2-2 4-2 6 0" opacity=".6"/></svg></div>
+        <div class="tl-time">16:00 <span class="tl-dur">≈ 90 min</span></div>
+        <h4>Jacuzzi entre las nubes</h4>
+        <p>El sol baja, el agua sube a 39°. Te quedas hasta que los dedos se arrugan y la cabeza se vacía. La ciudad, allá abajo, sigue siendo irreal.</p>
+      </div>
+      <div class="tl-item reveal d3">
+        <div class="tl-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.2 3-2 4.2-2 7.2a2.2 2.2 0 0 0 4.4 0c0-1.2 0-1.4.6-2.2 1.6 1.6 2.7 3.6 2.7 6a5.7 5.7 0 0 1-11.4 0C6.3 9.6 12 8.4 12 3Z"/></svg></div>
+        <div class="tl-time">20:00 <span class="tl-dur">≈ 2 h</span></div>
+        <h4>Fogata, vino y silencio</h4>
+        <p>Las pieles, el fuego, los malvaviscos. La conversación fluye sin notificaciones que la rompan. A las once todavía hay brasas.</p>
+      </div>
+      <div class="tl-item reveal d4">
+        <div class="tl-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6Z"/><circle cx="8" cy="9" r=".6" fill="currentColor"/><circle cx="13" cy="15" r=".6" fill="currentColor"/></svg></div>
+        <div class="tl-time">23:00 <span class="tl-dur">hasta el sueño</span></div>
+        <h4>La Vía Láctea, de frente</h4>
+        <p>Sin luces de ciudad compitiendo. Te acuestas con el cuello descansado de tanto mirar para arriba. Mañana la niebla vuelve a tapar todo, y está bien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap grid">
+    <div class="stat reveal"><div class="num" data-count="2840" data-suffix=" m">0</div><div class="lbl">Metros de silencio</div></div>
+    <div class="stat reveal d1"><div class="num" data-count="9" data-suffix="">0</div><div class="lbl">Cabañas, ni una más</div></div>
+    <div class="stat reveal d2"><div class="num" data-count="0" data-suffix="">0</div><div class="lbl">Pantallas obligatorias</div></div>
+    <div class="stat reveal d3"><div class="num" data-count="4.9" data-decimals="1" data-suffix=" ★">0</div><div class="lbl">Promedio real · 312 reseñas</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="voices" id="voces">
+  <div class="wrap">
+    <div class="voices-head">
+      <span class="eyebrow reveal" style="justify-content:center"><span class="dot"></span> Lo que escribieron al bajar</span>
+      <h2 class="section-title reveal d1" style="margin:0 auto">Vienen por una noche.<br>Se van <em>con ganas</em>.</h2>
+    </div>
+    <div class="v-grid">
+      <article class="v-card reveal">
+        <div class="quote">“</div>
+        <p>Llegué con el cuello contracturado de tres meses cerrando el trimestre. Al segundo día dormí 11 horas seguidas. Mi hija bautizó a la ardilla del sendero como “Pepa” y todavía la nombra cada vez que ve un árbol.</p>
+        <div class="v-who">
+          <div class="av-wrap">
+            <img class="av" src="https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-avatar-mariana.webp?updatedAt=1784689436762&tr=w-160,h-160,cm-maintain_ratio,q-85,f-webp" alt="Mariana Restrepo" loading="lazy" width="52" height="52" />
+            <span class="av-verify" title="Estadía verificada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-9"/></svg></span>
+          </div>
+          <div><b>Mariana Restrepo</b><span>Buenos Aires · Argentina</span></div>
+        </div>
+        <div class="v-foot">
+          <div class="vstars">★★★★★</div>
+          <div class="v-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg> Cabaña El Nido · Abr 2026</div>
+        </div>
+      </article>
+      <article class="v-card reveal d1">
+        <div class="quote">“</div>
+        <p>Le dije a mi equipo que estaba “en una capacitación”. Mentira piadosa: estaba en el jacuzzi de El Mirador viendo el sol salir por encima de las nubes. Volví siendo mejor jefe, lo juro. Y con una foto que no le enseñé a nadie.</p>
+        <div class="v-who">
+          <div class="av-wrap">
+            <img class="av" src="https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-avatar-daniel.webp?updatedAt=1784689436717&tr=w-160,h-160,cm-maintain_ratio,q-85,f-webp" alt="Daniel Torres" loading="lazy" width="52" height="52" />
+            <span class="av-verify" title="Estadía verificada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-9"/></svg></span>
+          </div>
+          <div><b>Daniel Torres</b><span>Madrid · España</span></div>
+        </div>
+        <div class="v-foot">
+          <div class="vstars">★★★★★</div>
+          <div class="v-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg> Cabaña El Mirador · Feb 2026</div>
+        </div>
+      </article>
+      <article class="v-card reveal d2">
+        <div class="quote">“</div>
+        <p>Lo que más recuerdo no es la vista, es el olor a leña al abrir los ojos y el pan tibio en la puerta. Mi esposo y yo no hablábamos así desde la luna de miel, y han pasado catorce años. Gracias por devolvernos eso.</p>
+        <div class="v-who">
+          <div class="av-wrap">
+            <img class="av" src="https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-avatar-lucia.webp?updatedAt=1784689436619&tr=w-160,h-160,cm-maintain_ratio,q-85,f-webp" alt="Lucía Cárdenas" loading="lazy" width="52" height="52" />
+            <span class="av-verify" title="Estadía verificada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-9"/></svg></span>
+          </div>
+          <div><b>Lucía Cárdenas</b><span>Ciudad de México · México</span></div>
+        </div>
+        <div class="v-foot">
+          <div class="vstars">★★★★★</div>
+          <div class="v-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg> Cabaña La Brasa · Dic 2025</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA ESPECÍFICA -->
+<section class="guarantee">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="g-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow"><span class="dot"></span> La Garantía Niebla &amp; Brasa</span>
+      <h2>Si no duermes <em>once horas</em> la primera noche,<br>te devolvemos el 100%.</h2>
+      <p class="lead">Sin preguntas raras. Sin letra pequeña escondida. Sin tener que justificar nada. Solo escríbenos antes del check-out del segundo día y procesamos el reembolso en 48 horas hábiles.</p>
+      <ul class="g-conditions">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span><b>Aplica si:</b> no lograste dormir más de 8 horas seguidas en tu primera noche, y nos lo dices antes del mediodía del segundo día.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span><b>No aplica si:</b> reservaste para una sola noche (no damos tiempo al cuerpo de soltar) o si pediste excursión externa con regreso tardío.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span><b>Por qué lo ofrecemos:</b> en 4 años, 312 huéspedes y 0 reembolsos pedidos. Sabemos lo que vendemos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL — Urgencia estructurada -->
+<section class="final" id="reservar">
+  <div class="ph" data-asset="bonfire"><div class="ph-img"></div></div>
+  <div class="wrap">
+    <span class="eyebrow reveal" style="justify-content:center"><span class="dot"></span> La brasa ya está encendida</span>
+    <h2 class="reveal d1">Tu montaña te está<br>esperando <em>en silencio</em>.</h2>
+    <p class="lead reveal d2">Tres pasos. Sin formularios eternos, sin letras chiquitas. Solo tú, una conversación, y una cabaña con el fuego ya listo.</p>
+
+    <div class="final-ritual reveal d2">
+      <div class="ritual-step">
+        <div class="rs-num">i</div>
+        <h5>Escribes</h5>
+        <p>Un WhatsApp contándonos qué fechas buscas y qué cabaña te llamó.</p>
+      </div>
+      <div class="ritual-step">
+        <div class="rs-num">ii</div>
+        <h5>Confirmamos</h5>
+        <p>En menos de 10 minutos tienes la cabaña apartada. Sin pago por adelantado.</p>
+      </div>
+      <div class="ritual-step">
+        <div class="rs-num">iii</div>
+        <h5>Fogata lista</h5>
+        <p>Llegas y la chimenea ya está encendida. El cacao, en la olla. Solo respiras.</p>
+      </div>
+    </div>
+
+    <a href="#" class="btn btn-primary pulse-ring reveal d3" id="finalWa" style="font-size:1.12rem;padding:20px 42px">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.715z"/></svg>
+      Apartar mi cabaña por WhatsApp
+    </a>
+    <div class="micro reveal d4">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Respuesta en &lt; 10 min</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Sin pago por adelantado</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Reagendas gratis hasta 72 h antes</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a href="#top" class="brand">
+        <span class="mark" aria-hidden="true"><span class="mark-img" role="img" aria-label="Logo Niebla y Brasa"></span></span>
+        <span class="b-name"><b>Niebla &amp; Brasa</b><span>Refugio de Montaña</span></span>
+      </a>
+      <p class="foot-about">Nueve cabañas de granito, vidrio y silencio en el Valle de Niebla, a 2.840 m.s.n.m. Un lugar pequeño, a propósito, para que sigas siéndolo tú también.</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>Explora</h5>
+        <a href="#experiencia">La experiencia</a>
+        <a href="#cabanas">Las cabañas</a>
+        <a href="#dia">Un día aquí</a>
+        <a href="#voces">Huéspedes</a>
+      </div>
+      <div class="foot-col">
+        <h5>Cómo llegar</h5>
+        <a href="#reservar">Reservar</a>
+        <a href="#">Ruta y mapa</a>
+        <a href="#">Preguntas frecuentes</a>
+        <a href="#">Política de reagendado</a>
+      </div>
+      <div class="foot-col">
+        <h5>Escríbenos</h5>
+        <a href="#">hola@nieblaybrasa.com</a>
+        <a href="#">+58 412 994 7834</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr"></span> Niebla &amp; Brasa · Hecho con leña y paciencia.</span>
+    <span>Valle de Niebla · 2.840 m.s.n.m.</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE (naranja) -->
+<a href="#" class="wa-float" id="waFloat" aria-label="Reservar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.715z"/></svg>
+</a>
+<div class="wa-tip" id="waTip">¿Listo para apagar el ruido? Escríbenos 👋</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const ASSETS = {
+  hero:    "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-hero-valley-dusk.webp?updatedAt=1784689437331",
+  brasa:   "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-cabin-brasa-interior.webp?updatedAt=1784689436436",
+  mirador: "https://ik.imagekit.io/zoamotionlab/HOTEL/Cabin_cantilevered_over_cliff_edniebla-brasa-cabin-mirador-dawn.webp?updatedAt=1784689436298",
+  nido:    "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-cabin-nido-mist.webp?updatedAt=1784689436937",
+  jacuzzi: "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-jacuzzi-milky-way.webp?updatedAt=1784689436804",
+  bonfire: "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-bonfire-nightfall.webp?updatedAt=1784689436895",
+  cacao:   "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-ritual-cacao-dawn.webp?updatedAt=1784689438646",
+  milky:   "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-milky-way-zenith.webp?updatedAt=1784689438503",
+  logo:    "https://ik.imagekit.io/zoamotionlab/HOTEL/niebla-brasa-logo-mark-concept.webp?updatedAt=1784689437927"
+};
+
+const WA_NUMBER = "584129947834";
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Helper: ImageKit transforms ---------- */
+function ik(url, opts){
+  const tr = Object.entries(opts).map(([k,v])=>`${k}-${v}`).join(',');
+  const sep = url.includes('?') ? '&' : '?';
+  return url + sep + 'tr=' + tr;
+}
+
+/* ---------- Logo (background-image para mejor fit) ---------- */
+function paintLogo(){
+  const isMobile = window.innerWidth < 980;
+  const logoUrl = ik(ASSETS.logo, {w:100,h:100,cm:'maintain_ratio',q:isMobile?'80':'90',f:'webp'});
+  document.querySelectorAll('.mark-img').forEach(el=>{
+    el.style.backgroundImage = `url("${logoUrl}")`;
+  });
+}
+
+/* ---------- Pintar imágenes con tamaño según contexto + lazy-load ---------- */
+function paintImages(){
+  const opts = {rootMargin:'200px 0px',threshold:0.01};
+  const imgObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el = entry.target;
+        const key = el.getAttribute('data-asset');
+        const url = ASSETS[key];
+        const layer = el.querySelector('.ph-img');
+        if(url && layer){
+          let w = 1600, h = 900, cm = 'extract';
+          const inCabin = el.classList.contains('cabin-media') || el.closest('.cabin-media');
+          const inExp = el.closest('.exp-card');
+          const inManifesto = el.closest('.manifesto-img');
+          const inFinal = el.closest('.final');
+          const inHero = el.closest('.hero');
+          // Tamaños más pequeños para móvil (mejor rendimiento)
+          const isMobile = window.innerWidth < 980;
+          if(inHero){ w = isMobile ? 800 : 1600; h = isMobile ? 1000 : 900; }
+          else if(inCabin){ w = isMobile ? 600 : 1000; h = isMobile ? 800 : 1300; }
+          else if(inExp){ w = isMobile ? 600 : 1200; h = isMobile ? 450 : 800; }
+          else if(inManifesto){ w = isMobile ? 500 : 900; h = isMobile ? 670 : 1200; }
+          else if(inFinal){ w = isMobile ? 800 : 1920; h = isMobile ? 600 : 1080; }
+          const finalUrl = ik(url, {w,h,cm,q:isMobile?'72':'82',f:'webp'});
+          layer.style.backgroundImage = `url("${finalUrl}")`;
+          const probe = new Image();
+          probe.onload = ()=>{
+            el.classList.add('loaded');
+            if(inCabin) el.closest('.cabin')?.classList.add('loaded');
+            if(inExp) el.closest('.exp-card')?.classList.add('loaded');
+            if(inManifesto) el.closest('.manifesto-img')?.classList.add('loaded');
+            if(inFinal) el.closest('.final')?.classList.add('loaded');
+            if(inHero) el.classList.add('loaded');
+            imgObserver.unobserve(el);
+          };
+          probe.onerror = ()=>{ imgObserver.unobserve(el); };
+          probe.src = finalUrl;
+        }
+      }
+    });
+  }, opts);
+  document.querySelectorAll('[data-asset]').forEach(el=>imgObserver.observe(el));
+}
+
+/* ---------- WhatsApp contextual ---------- */
+function waLink(cabin){
+  const base = "¡Hola Niebla & Brasa! 🌲 Quiero apartar mi escape a la montaña.";
+  const map = {
+    brasa:   " Me llama mucho la cabaña *La Brasa* (la de la chimenea).",
+    mirador: " Me llama mucho la cabaña *El Mirador* (la del jacuzzi al vacío).",
+    nido:    " Me llama mucho la cabaña *El Nido* (la casa del árbol)."
+  };
+  const msg = base + (map[cabin] || "") + " ¿Me ayudan con fechas disponibles?";
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+function bindWhatsApp(){
+  document.querySelectorAll('[data-wa]').forEach(a=>{
+    a.setAttribute('href', waLink(a.getAttribute('data-wa')));
+    a.setAttribute('target','_blank'); a.setAttribute('rel','noopener');
+  });
+  ['finalWa','waFloat'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){ el.setAttribute('href', waLink('')); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener'); }
+  });
+}
+
+/* ---------- Scroll progress + nav + timeline (throttled) ---------- */
+const scrollbar = document.getElementById('scrollbar');
+const nav = document.getElementById('nav');
+let scrollTicking = false;
+function onScroll(){
+  if(scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(()=>{
+    const h = document.documentElement;
+    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    scrollbar.style.width = (scrolled*100) + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 40);
+    updateTimeline();
+    scrollTicking = false;
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+
+/* ---------- Occupancy bar ---------- */
+const occFill = document.getElementById('occFill');
+const occPct  = document.getElementById('occPct');
+let occDone = false;
+const occIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && !occDone){
+      occDone = true;
+      const target = 78;
+      requestAnimationFrame(()=>{ occFill.style.width = target + '%'; });
+      let cur = 0;
+      const step = ()=>{
+        cur += 2;
+        if(cur>=target){cur=target;}
+        occPct.textContent = cur+'%';
+        if(cur<target) requestAnimationFrame(step);
+      };
+      step();
+    }
+  });
+},{threshold:.4});
+occIO.observe(document.querySelector('.urgency'));
+
+/* ---------- Timeline scroll-bound ---------- */
+const timeline = document.getElementById('timeline');
+const tlProgress = document.getElementById('tlProgress');
+const tlItems = [...document.querySelectorAll('.tl-item')];
+function updateTimeline(){
+  if(!timeline) return;
+  const rect = timeline.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = rect.height;
+  const passed = Math.min(Math.max((vh*0.55 - rect.top),0), total);
+  const pct = total ? passed/total : 0;
+  tlProgress.style.height = (pct*100) + '%';
+  let activeIdx = -1;
+  tlItems.forEach((it,i)=>{
+    const nodeTop = it.offsetTop;
+    const isActive = passed > nodeTop + 8;
+    it.classList.toggle('active', isActive);
+    if(isActive) activeIdx = i;
+  });
+  tlItems.forEach((it,i)=>{
+    if(activeIdx >= 0 && i !== activeIdx) it.classList.add('dim');
+    else it.classList.remove('dim');
+  });
+}
+
+/* ---------- Contadores ---------- */
+const counters = document.querySelectorAll('[data-count]');
+const cIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el = e.target;
+      const end = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals||"0",10);
+      const suffix = el.dataset.suffix||"";
+      const dur = 1700; const t0 = performance.now();
+      const tick = (t)=>{
+        const p = Math.min((t-t0)/dur,1);
+        const eased = 1-Math.pow(1-p,3);
+        const val = (end*eased);
+        el.textContent = (dec? val.toFixed(dec) : Math.round(val).toLocaleString('es-VE')) + suffix;
+        if(p<1) requestAnimationFrame(tick);
+        else el.textContent = (dec? end.toFixed(dec) : Math.round(end).toLocaleString('es-VE')) + suffix;
+      };
+      requestAnimationFrame(tick);
+      cIO.unobserve(el);
+    }
+  });
+},{threshold:.6});
+counters.forEach(c=>cIO.observe(c));
+
+/* ---------- Embers ---------- */
+(function(){
+  const box = document.getElementById('embers');
+  if(!box || reduceMotion) return;
+  const isMobile = window.innerWidth < 980;
+  const n = isMobile ? 8 : 22; /* menos partículas en móvil para perf */
+  for(let i=0;i<n;i++){
+    const s = document.createElement('i');
+    const size = 2 + Math.random()*4;
+    s.style.left = Math.random()*100 + '%';
+    s.style.width = s.style.height = size+'px';
+    s.style.animationDuration = (7 + Math.random()*9) + 's';
+    s.style.animationDelay = (Math.random()*8) + 's';
+    s.style.background = Math.random()>.5 ? 'var(--amber)' : 'var(--ember)';
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- Spotlight cursor ---------- */
+(function(){
+  if(reduceMotion) return;
+  const hero = document.querySelector('.hero');
+  const spot = document.getElementById('heroSpot');
+  if(!hero || !spot) return;
+  hero.addEventListener('mousemove', (e)=>{
+    const r = hero.getBoundingClientRect();
+    spot.style.setProperty('--mx', ((e.clientX - r.left)/r.width*100) + '%');
+    spot.style.setProperty('--my', ((e.clientY - r.top)/r.height*100) + '%');
+  });
+})();
+
+/* ---------- Parallax sutil hero (solo desktop) ---------- */
+(function(){
+  if(reduceMotion) return;
+  if(window.innerWidth < 980) return; /* sin parallax en móvil */
+  const bg = document.getElementById('heroBg');
+  if(!bg) return;
+  let ticking = false;
+  window.addEventListener('scroll', ()=>{
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        const y = window.scrollY;
+        if(y < window.innerHeight){
+          bg.style.transform = `translateY(${y*0.22}px) scale(${1 + y*0.0003})`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, {passive:true});
+})();
+
+/* ---------- WhatsApp tooltip ---------- */
+const waTip = document.getElementById('waTip');
+const isMobile = window.matchMedia('(max-width: 980px)').matches;
+if(!isMobile){
+  setTimeout(()=>{ waTip.classList.add('show'); }, 4200);
+  setTimeout(()=>{ waTip.classList.remove('show'); }, 11000);
+}
+const waFloat = document.getElementById('waFloat');
+waFloat.addEventListener('mouseenter',()=>waTip.classList.add('show'));
+waFloat.addEventListener('mouseleave',()=>waTip.classList.remove('show'));
+
+/* ---------- Burger + mobile menu ---------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* ---------- Year ---------- */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- Init ---------- */
+paintLogo();
+paintImages();
+bindWhatsApp();
+onScroll();
+</script>
+</body>
+</html>

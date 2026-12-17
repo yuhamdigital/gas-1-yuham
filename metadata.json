@@ -1,0 +1,6 @@
+{
+  "name": "YUHAM.DIGITAL — Base de Operaciones",
+  "description": "Plataforma de crecimiento digital para negocios reales: Hub, Diagnóstico Digital, Páginas de Ventas, Anuncios Meta y TikTok, Sistemas a Medida, Portafolio y Base de Operaciones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

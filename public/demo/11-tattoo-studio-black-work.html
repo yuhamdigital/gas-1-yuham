@@ -1,0 +1,2276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOCTURNE — Black Work Studio · Lima</title>
+<meta name="description" content="Black Work Studio en Lima. Linework, dotwork, geometría sagrada y ornamental. +10 años especializados en tinta negra. Sesiones desde 150 soles. Agenda tu cita." />
+<meta name="theme-color" content="#050505" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23E8E4DC' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23E8E4DC'/%3E%3C/svg%3E" />
+<!--
+  NOCTURNE — Black Work Studio (v2 auditada)
+  Imágenes verificadas (todas reales, todas blackwork / tinta negra):
+  - Hero:    Unsplash photo-1611501275019-9b5cda994e8d (espalda con piezas negras)
+  - Solución: Unsplash photo-1565058379802-bbe93b2f703a (artista trabajando, guantes negros)
+  - Galería: 7 imágenes verificadas de blackwork (manga black&grey, espalda blackout,
+             geometría, dotwork, ornamental, linework) vía servicio de búsqueda de imágenes
+  - Video:   "Drawn on Ornamental Blackwork Tattoo" — Tragic Magic Tattoo (YouTube, 07:18)
+  En producción, reemplazar por el portafolio real del estudio.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preconnect" href="https://z-cdn.chatglm.cn" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#050505;
+    --black-deep:#0A0A0A;
+    --surface:#101010;
+    --surface-2:#161616;
+    --bone:#E8E4DC;
+    --ash:#3A3A3A;
+    --ink:#8A8A8A;
+    --accent:#C4B5A0;
+    --line:rgba(232,228,220,0.10);
+    --line-strong:rgba(232,228,220,0.18);
+    --ease:cubic-bezier(0.22,1,0.36,1);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  html{
+    scroll-behavior:smooth;
+    scroll-padding-top:5.5rem;
+    -webkit-text-size-adjust:100%;
+  }
+
+  body{
+    background:var(--black);
+    color:var(--bone);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* Grain — MUY sutil, apenas perceptible */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    pointer-events:none;
+    opacity:0.03;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay;
+  }
+
+  ::selection{background:var(--bone);color:var(--black)}
+
+  img{display:block;max-width:100%;height:auto}
+
+  a{color:inherit;text-decoration:none}
+
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  :focus-visible{outline:1px solid var(--bone);outline-offset:3px}
+
+  /* ---------- Fondo geométrico fijo (linework sutil) ---------- */
+  .bg-geo{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    color:var(--bone);
+    opacity:0.05;
+  }
+  .bg-geo svg{width:100%;height:100%;display:block}
+
+  /* ---------- Scroll progress ---------- */
+  .scroll-progress{
+    position:fixed;
+    top:0;left:0;
+    height:1px;
+    width:0%;
+    background:var(--bone);
+    z-index:10000;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:9000;
+    padding:1.5rem 2rem;
+    display:flex;
+    align-items:center;
+    gap:2rem;
+    opacity:0.55;
+    transition:opacity 0.5s var(--ease), background 0.5s var(--ease), padding 0.5s var(--ease);
+  }
+  .nav.scrolled{
+    opacity:1;
+    background:rgba(5,5,5,0.88);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    padding:1rem 2rem;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-brand{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1.3rem;
+    letter-spacing:0.25em;
+    color:var(--bone);
+    white-space:nowrap;
+  }
+  .nav-brand span{color:var(--ink)}
+  .nav-links{
+    margin-left:auto;
+    display:flex;
+    align-items:center;
+    gap:1.9rem;
+  }
+  .nav-links a{
+    position:relative;
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink);
+    padding:0.35rem 0;
+    transition:color 0.3s var(--ease);
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    height:1px;width:100%;
+    background:var(--bone);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform 0.5s var(--ease);
+  }
+  .nav-links a:hover{color:var(--bone)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-links .nav-cta{
+    border:1px solid var(--line-strong);
+    padding:0.6rem 1.1rem;
+    color:var(--bone);
+    transition:background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .nav-links .nav-cta::after{display:none}
+  .nav-links .nav-cta:hover{background:var(--bone);color:var(--black);border-color:var(--bone)}
+  .nav-tag{
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.2em;
+    color:var(--ink);
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  @media(max-width:960px){
+    .nav-links a:not(.nav-cta){display:none}
+    .nav-tag{display:none}
+    .nav-links{gap:0}
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    z-index:9000;
+    background:rgba(5,5,5,0.92);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line-strong);
+    padding:0.8rem 3.2rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.6rem 1.4rem;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    transform:translateY(100%);
+    transition:transform 0.6s var(--ease);
+  }
+  .countdown.show{transform:translateY(0)}
+  .countdown .cd-label b{color:var(--bone);font-weight:400}
+  .countdown .cd-timer{display:flex;align-items:baseline;gap:0.55rem}
+  .countdown .cd-unit{display:inline-flex;align-items:baseline;gap:0.18rem}
+  .countdown .cd-unit b{
+    color:var(--bone);
+    font-weight:700;
+    font-size:0.78rem;
+    min-width:1.5em;
+    text-align:center;
+  }
+  .countdown .cd-unit i{color:var(--ash);font-style:normal;font-size:0.6rem}
+  .countdown .cd-sep{color:var(--ash)}
+  .countdown .cd-close{
+    position:absolute;
+    right:1rem;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--ink);
+    padding:0.4rem;
+    line-height:0;
+    transition:color 0.3s var(--ease);
+  }
+  .countdown .cd-close:hover{color:var(--bone)}
+  @media(max-width:700px){
+    .countdown{padding:0.7rem 2.8rem 0.7rem 1rem;font-size:0.56rem;gap:0.4rem 0.9rem}
+  }
+
+  /* ---------- Layout ---------- */
+  section{
+    position:relative;
+    padding:7rem 2rem;
+  }
+  .container{
+    max-width:1280px;
+    margin:0 auto;
+    width:100%;
+  }
+  .container-narrow{max-width:860px;margin:0 auto;width:100%}
+
+  /* ---------- Typography helpers ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--ink);
+    display:inline-flex;
+    align-items:center;
+    gap:0.75rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:2rem;
+    height:1px;
+    background:var(--ink);
+    display:inline-block;
+  }
+  .section-num{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    color:var(--ash);
+  }
+  .sec-title{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(2.2rem,5.5vw,4rem);
+    line-height:1;
+    letter-spacing:-0.01em;
+    color:var(--bone);
+    max-width:22ch;
+  }
+  .sec-title em{font-style:italic;color:var(--ink)}
+  .lead{font-size:1.05rem;color:var(--ink);line-height:1.7;font-weight:300}
+
+  /* ---------- Ornament divider (linework entre secciones) ---------- */
+  .orn{
+    display:flex;
+    align-items:center;
+    gap:1.25rem;
+    max-width:1280px;
+    margin:0 auto 4rem;
+    width:100%;
+    color:rgba(232,228,220,0.4);
+    pointer-events:none;
+  }
+  .orn .orn-l{
+    flex:1;
+    height:1px;
+  }
+  .orn .orn-l:first-child{background:linear-gradient(90deg,transparent,var(--line-strong))}
+  .orn .orn-l:last-child{background:linear-gradient(90deg,var(--line-strong),transparent)}
+  .orn svg{flex-shrink:0;opacity:0.9}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s var(--ease), transform 1s var(--ease);
+    will-change:opacity,transform;
+  }
+  .reveal.visible{opacity:1;transform:none}
+  .reveal-delay-1{transition-delay:0.08s}
+  .reveal-delay-2{transition-delay:0.16s}
+  .reveal-delay-3{transition-delay:0.24s}
+  .reveal-delay-4{transition-delay:0.32s}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:1fr;
+    padding:0;
+    overflow:hidden;
+  }
+  @media(min-width:900px){
+    .hero{grid-template-columns:1.05fr 1fr}
+  }
+  .hero-text{
+    position:relative;
+    padding:8.5rem 2rem 4.5rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:2.1rem;
+  }
+  @media(min-width:900px){
+    .hero-text{padding:8rem 4rem 4rem}
+  }
+  .hero-text > *{position:relative;z-index:1}
+  /* Dotwork — patrón de puntos sutil */
+  .hero-dots{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:radial-gradient(rgba(232,228,220,0.16) 1px, transparent 1.6px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse 75% 62% at 32% 38%, #000 0%, transparent 72%);
+    mask-image:radial-gradient(ellipse 75% 62% at 32% 38%, #000 0%, transparent 72%);
+    opacity:0.55;
+  }
+  .hero-headline{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(3rem,9vw,7.2rem);
+    line-height:0.92;
+    letter-spacing:-0.02em;
+    color:var(--bone);
+  }
+  .hero-headline em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--ink);
+  }
+  .hero-sub{
+    max-width:36rem;
+    color:var(--ink);
+    font-size:1.02rem;
+    line-height:1.75;
+    font-weight:300;
+  }
+  .hero-sub strong{color:var(--bone);font-weight:400}
+  .hero-cta{display:flex;gap:0.9rem;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.75rem;
+    font-family:var(--mono);
+    font-size:0.7rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    padding:1.05rem 1.7rem;
+    border:1px solid transparent;
+    transition:background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), letter-spacing 0.45s var(--ease);
+  }
+  .btn svg{width:0.9rem;height:0.9rem;flex-shrink:0}
+  .btn-solid{background:var(--bone);color:var(--black);border-color:var(--bone);font-weight:700}
+  .btn-solid:hover{background:transparent;color:var(--bone);letter-spacing:0.28em}
+  .btn-ghost{color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{color:var(--bone);border-color:var(--bone);letter-spacing:0.28em}
+  .hero-meta{
+    display:flex;
+    gap:0;
+    flex-wrap:wrap;
+    padding-top:1.75rem;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta .stat{
+    display:flex;
+    flex-direction:column;
+    gap:0.3rem;
+    padding:0 2rem 0 1.1rem;
+    border-left:1px solid var(--line-strong);
+    margin-right:0.5rem;
+  }
+  .hero-meta .stat:first-child{padding-left:0;border-left:none}
+  .hero-meta .stat .v{
+    font-family:var(--serif);
+    font-size:1.7rem;
+    font-weight:400;
+    color:var(--bone);
+    line-height:1;
+  }
+  .hero-meta .stat .l{
+    font-family:var(--mono);
+    font-size:0.58rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .hero-image{
+    position:relative;
+    overflow:hidden;
+    min-height:52vh;
+    background:var(--black-deep);
+  }
+  @media(min-width:900px){
+    .hero-image{min-height:100vh}
+  }
+  .hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.1) brightness(0.8);
+    transform:scale(1.02);
+  }
+  .hero-image::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, var(--black) 0%, transparent 22%, transparent 100%),
+               linear-gradient(180deg, transparent 60%, rgba(5,5,5,0.65) 100%);
+    pointer-events:none;
+  }
+  @media(max-width:899px){
+    .hero-image::after{
+      background:linear-gradient(180deg, var(--black) 0%, transparent 18%, transparent 70%, rgba(5,5,5,0.75) 100%);
+    }
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:2rem;
+    left:2rem;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.75rem;
+    z-index:5;
+  }
+  .scroll-cue .lbl{
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .scroll-cue .line{
+    width:1px;
+    height:3rem;
+    background:linear-gradient(180deg, var(--bone), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-cue .line::after{
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;
+    height:40%;
+    background:var(--bone);
+    animation:scrollLine 2.4s var(--ease) infinite;
+  }
+  @keyframes scrollLine{
+    0%{transform:translateY(-100%)}
+    100%{transform:translateY(250%)}
+  }
+
+  /* ---------- Section header ---------- */
+  .sec-head{
+    display:flex;
+    flex-direction:column;
+    gap:1.5rem;
+    margin-bottom:4rem;
+  }
+  .sec-head .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+  }
+
+  /* ---------- PROBLEM (cards con esquinas cortadas) ---------- */
+  #problem{border-top:1px solid var(--line)}
+  .problem-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:1.1rem;
+  }
+  @media(min-width:800px){
+    .problem-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  .pain{
+    position:relative;
+    --cut:16px;
+    padding:2.8rem 2.1rem;
+    background:rgba(232,228,220,0.17);
+    clip-path:polygon(0 var(--cut), var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+    transition:background 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .pain::before{
+    content:"";
+    position:absolute;
+    inset:1px;
+    background:#070707;
+    clip-path:polygon(0 var(--cut), var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  }
+  .pain > *{position:relative;z-index:1}
+  .pain:hover{background:rgba(232,228,220,0.38);transform:translateY(-3px)}
+  .pain:nth-child(1){--cut:20px}
+  .pain:nth-child(2){--cut:11px}
+  .pain:nth-child(3){--cut:26px}
+  .pain .idx{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    color:var(--ash);
+    display:block;
+    margin-bottom:1.4rem;
+  }
+  .pain h3{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.65rem;
+    line-height:1.12;
+    color:var(--bone);
+    margin-bottom:1rem;
+  }
+  .pain p{
+    color:var(--ink);
+    font-size:0.94rem;
+    line-height:1.7;
+  }
+
+  /* ---------- SOLUTION ---------- */
+  .solution-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:3rem;
+    align-items:start;
+  }
+  @media(min-width:1000px){
+    .solution-wrap{grid-template-columns:0.9fr 1.1fr;gap:5rem}
+  }
+  .solution-image{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .solution-image img{
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.1) brightness(0.78);
+    transition:transform 1.4s var(--ease);
+  }
+  .solution-image:hover img{transform:scale(1.03)}
+  .solution-image .tag{
+    position:absolute;
+    bottom:1.25rem;left:1.25rem;
+    font-family:var(--mono);
+    font-size:0.58rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--bone);
+    padding:0.5rem 0.75rem;
+    background:rgba(5,5,5,0.72);
+    border:1px solid var(--line-strong);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+  }
+  .pillars{
+    display:flex;
+    flex-direction:column;
+    border-top:1px solid var(--line);
+  }
+  .pillar{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:1.5rem;
+    padding:1.75rem 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .pillar .ico{
+    width:2.5rem;height:2.5rem;
+    color:var(--bone);
+    flex-shrink:0;
+    opacity:0.9;
+  }
+  .pillar .ico svg{width:100%;height:100%}
+  .pillar .body h4{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.35rem;
+    color:var(--bone);
+    margin-bottom:0.4rem;
+    line-height:1.2;
+  }
+  .pillar .body p{
+    color:var(--ink);
+    font-size:0.92rem;
+    line-height:1.65;
+  }
+  .pillar .body .lbl{
+    font-family:var(--mono);
+    font-size:0.58rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ash);
+    display:block;
+    margin-bottom:0.5rem;
+  }
+
+  /* ---------- VALUE STACK ---------- */
+  #value{border-top:1px solid var(--line)}
+  .value-grid{border-top:1px solid var(--line)}
+  .value-row{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:1rem 1.5rem;
+    align-items:center;
+    padding:1.5rem 0.5rem;
+    border-bottom:1px solid var(--line);
+    transition:background 0.4s var(--ease);
+  }
+  .value-row:hover{background:rgba(232,228,220,0.02)}
+  .value-row .n{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    color:var(--ash);
+    width:1.5rem;
+  }
+  .value-row .desc{
+    font-family:var(--serif);
+    font-size:1.25rem;
+    font-weight:400;
+    color:var(--bone);
+    line-height:1.2;
+  }
+  .value-row .desc small{
+    display:block;
+    font-family:var(--sans);
+    font-size:0.8rem;
+    color:var(--ink);
+    margin-top:0.25rem;
+    font-weight:300;
+  }
+  .value-row .price{
+    font-family:var(--mono);
+    font-size:0.82rem;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .value-total{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:1.75rem 0.5rem;
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .value-total .lbl{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .value-total .v{
+    font-family:var(--serif);
+    font-size:1.4rem;
+    color:var(--bone);
+    text-decoration:line-through;
+    text-decoration-color:var(--ash);
+  }
+  .value-final{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:1.75rem 0.5rem;
+    margin-top:0.5rem;
+    border-top:1px solid var(--line-strong);
+    flex-wrap:wrap;
+    gap:1rem;
+  }
+  .value-final .lbl{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--bone);
+  }
+  .value-final .v{
+    font-family:var(--serif);
+    font-size:clamp(2.5rem,6vw,3.5rem);
+    font-weight:300;
+    color:var(--bone);
+    line-height:1;
+  }
+  .value-final .v small{
+    font-family:var(--mono);
+    font-size:0.66rem;
+    color:var(--ink);
+    display:block;
+    text-align:right;
+    margin-top:0.5rem;
+    letter-spacing:0.1em;
+  }
+
+  /* ---------- PROCESS ---------- */
+  #process{border-top:1px solid var(--line)}
+  .process-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  @media(min-width:800px){
+    .process-grid{grid-template-columns:repeat(4,1fr)}
+  }
+  .step{
+    padding:2.5rem 1.75rem;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    position:relative;
+    transition:background 0.5s var(--ease);
+  }
+  @media(min-width:800px){
+    .step{border-right:1px solid var(--line)}
+    .step:last-child{border-right:none}
+  }
+  .step:hover{background:rgba(232,228,220,0.015)}
+  .step .n{
+    font-family:var(--serif);
+    font-size:2.5rem;
+    font-weight:300;
+    color:var(--ash);
+    line-height:1;
+    font-style:italic;
+  }
+  .step .ico{
+    width:2rem;height:2rem;
+    color:var(--bone);
+    opacity:0.85;
+  }
+  .step .ico svg{width:100%;height:100%}
+  .step h4{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.5rem;
+    color:var(--bone);
+  }
+  .step p{
+    color:var(--ink);
+    font-size:0.9rem;
+    line-height:1.65;
+  }
+
+  /* ---------- GALLERY (mosaico asimétrico) ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-auto-rows:92px;
+    grid-auto-flow:dense;
+    gap:10px;
+  }
+  .t-a{grid-column:span 2;grid-row:span 4}
+  .t-b{grid-column:span 4;grid-row:span 2}
+  .t-c{grid-column:span 2;grid-row:span 2}
+  .t-d{grid-column:span 2;grid-row:span 3}
+  .t-e{grid-column:span 2;grid-row:span 2}
+  .t-f{grid-column:span 2;grid-row:span 2}
+  .t-cta{grid-column:span 2;grid-row:span 1}
+  @media(max-width:1099px) and (min-width:700px){
+    .gallery-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:86px}
+    .t-b{grid-column:span 4}
+    .t-cta{grid-column:span 4}
+  }
+  @media(max-width:699px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:98px;gap:8px}
+    .t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:span 2}
+    .t-a,.t-d{grid-row:span 5}
+    .t-b,.t-c,.t-e,.t-f{grid-row:span 4}
+    .t-cta{grid-column:span 2;grid-row:span 1}
+  }
+  .gitem{
+    position:relative;
+    overflow:hidden;
+    background:var(--surface);
+    margin:0;
+  }
+  .gitem img{
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.1) brightness(0.8);
+    transition:transform 1.2s var(--ease), filter 0.8s var(--ease);
+  }
+  @media(hover:hover){
+    .gitem:hover img{
+      transform:scale(1.05);
+      filter:grayscale(1) contrast(1.15) brightness(0.62);
+    }
+  }
+  .gitem .ov{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:1.25rem;
+    opacity:0;
+    transition:opacity 0.5s var(--ease);
+    background:linear-gradient(180deg, transparent 42%, rgba(5,5,5,0.88) 100%);
+    pointer-events:none;
+  }
+  @media(hover:hover){
+    .gitem:hover .ov{opacity:1}
+  }
+  @media(hover:none){
+    .gitem .ov{
+      opacity:1;
+      background:linear-gradient(180deg, transparent 55%, rgba(5,5,5,0.82) 100%);
+    }
+  }
+  .gitem .ov .k{
+    font-family:var(--mono);
+    font-size:0.58rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:0.45rem;
+  }
+  .gitem .ov .t{
+    font-family:var(--serif);
+    font-size:1.2rem;
+    color:var(--bone);
+    font-style:italic;
+    font-weight:400;
+    line-height:1.15;
+  }
+  .gitem .ov::after{
+    content:"";
+    display:block;
+    width:2rem;
+    height:1px;
+    background:var(--bone);
+    margin-top:0.7rem;
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.7s var(--ease) 0.1s;
+  }
+  .gitem:hover .ov::after{transform:scaleX(1)}
+  /* Tile CTA */
+  .gitem-cta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    padding:0 1.5rem;
+    border:1px solid var(--line);
+    background:transparent;
+    transition:background 0.5s var(--ease), border-color 0.5s var(--ease);
+  }
+  .gitem-cta .cta-k{
+    font-family:var(--mono);
+    font-size:0.58rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .gitem-cta .cta-t{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.15rem;
+    color:var(--bone);
+    transition:gap 0.5s var(--ease);
+  }
+  .gitem-cta .cta-t svg{width:1rem;height:1rem;flex-shrink:0}
+  .gitem-cta:hover{background:rgba(232,228,220,0.04);border-color:var(--line-strong)}
+  .gitem-cta:hover .cta-t{gap:1rem}
+
+  /* ---------- VIDEO ---------- */
+  #video{border-top:1px solid var(--line)}
+  .video-wrap{
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    background:var(--black-deep);
+    border:1px solid var(--line);
+    cursor:pointer;
+  }
+  .video-wrap img{
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.1) brightness(0.5);
+    transition:filter 0.6s var(--ease), transform 1.2s var(--ease);
+  }
+  .video-wrap:hover img{filter:grayscale(1) contrast(1.12) brightness(0.42);transform:scale(1.02)}
+  .video-wrap iframe{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    border:0;
+  }
+  .v-corner{
+    position:absolute;
+    width:16px;height:16px;
+    border:0 solid rgba(232,228,220,0.4);
+    z-index:3;
+    pointer-events:none;
+  }
+  .v-corner.tl{top:12px;left:12px;border-top-width:1px;border-left-width:1px}
+  .v-corner.tr{top:12px;right:12px;border-top-width:1px;border-right-width:1px}
+  .v-corner.bl{bottom:12px;left:12px;border-bottom-width:1px;border-left-width:1px}
+  .v-corner.br{bottom:12px;right:12px;border-bottom-width:1px;border-right-width:1px}
+  .v-badge{
+    position:absolute;
+    right:1.1rem;
+    bottom:1rem;
+    z-index:3;
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.18em;
+    color:var(--bone);
+    background:rgba(5,5,5,0.72);
+    border:1px solid var(--line-strong);
+    padding:0.35rem 0.6rem;
+    pointer-events:none;
+  }
+  .video-play{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:5.5rem;height:5.5rem;
+    border:1px solid var(--bone);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(5,5,5,0.4);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    z-index:4;
+    transition:background 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .video-play::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border:1px solid rgba(232,228,220,0.35);
+    border-radius:50%;
+    animation:pulse 3.2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:0.5}
+    70%,100%{transform:scale(1.4);opacity:0}
+  }
+  .video-wrap:hover .video-play{
+    background:rgba(232,228,220,0.96);
+    transform:translate(-50%,-50%) scale(1.05);
+  }
+  .video-play svg{
+    width:1.35rem;height:1.35rem;
+    color:var(--bone);
+    margin-left:0.2rem;
+    transition:color 0.5s var(--ease);
+  }
+  .video-wrap:hover .video-play svg{color:var(--black)}
+  .video-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    max-width:1100px;
+    margin:1.25rem auto 0;
+    padding:0 0.25rem;
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink);
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+
+  /* ---------- GUARANTEE (círculo ornamental) ---------- */
+  .guarantee{
+    text-align:center;
+    padding:8rem 2rem;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .g-circle{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    color:var(--bone);
+  }
+  .g-circle svg{
+    width:min(82vw,600px);
+    height:auto;
+    opacity:0.07;
+    animation:spin 140s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .g-inner{position:relative}
+  .guarantee .shield{
+    width:3.6rem;height:3.6rem;
+    margin:0 auto 2.2rem;
+    color:var(--bone);
+  }
+  .guarantee .shield svg{width:100%;height:100%}
+  .guarantee h2{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(2rem,5vw,3.4rem);
+    line-height:1.1;
+    color:var(--bone);
+    max-width:20ch;
+    margin:0 auto 2rem;
+  }
+  .guarantee h2 em{font-style:italic;color:var(--ink)}
+  .guarantee p{
+    max-width:48rem;
+    margin:0 auto;
+    color:var(--ink);
+    font-size:1.05rem;
+    line-height:1.75;
+  }
+
+  /* ---------- FAQ ---------- */
+  #faq{border-top:1px solid var(--line)}
+  .faq-list{border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-q{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1.5rem;
+    padding:1.7rem 0.25rem;
+    text-align:left;
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:1.32rem;
+    color:var(--bone);
+    line-height:1.2;
+    transition:opacity 0.4s var(--ease);
+  }
+  .faq-q:hover{opacity:0.75}
+  .faq-q .ico{
+    width:1.15rem;height:1.15rem;
+    flex-shrink:0;
+    color:var(--ink);
+    transition:transform 0.5s var(--ease), color 0.4s var(--ease);
+  }
+  .faq-item.open .faq-q .ico{transform:rotate(45deg);color:var(--bone)}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.6s var(--ease);
+  }
+  .faq-a-inner{
+    padding:0 0 1.7rem;
+    color:var(--ink);
+    font-size:0.98rem;
+    line-height:1.75;
+    max-width:60ch;
+  }
+
+  /* ---------- FORM ---------- */
+  .form-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:3rem;
+    align-items:start;
+  }
+  @media(min-width:1000px){
+    .form-wrap{grid-template-columns:0.85fr 1.15fr;gap:5rem}
+  }
+  .form-intro h2{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(2.2rem,5.5vw,3.6rem);
+    line-height:1;
+    color:var(--bone);
+    margin-bottom:1.5rem;
+  }
+  .form-intro h2 em{font-style:italic;color:var(--ink)}
+  .form-intro p{
+    color:var(--ink);
+    line-height:1.75;
+    margin-bottom:2rem;
+  }
+  .form-intro .micro{
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ash);
+    padding-top:1.5rem;
+    border-top:1px solid var(--line);
+  }
+  .form-card{
+    background:#0A0A0A;
+    border:1px solid var(--line-strong);
+    padding:2.5rem;
+  }
+  @media(max-width:600px){
+    .form-card{padding:1.75rem 1.4rem}
+  }
+  .form-row{margin-bottom:1.5rem}
+  .form-row label{
+    display:block;
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:0.6rem;
+  }
+  .form-row input,
+  .form-row select,
+  .form-row textarea{
+    width:100%;
+    background:rgba(232,228,220,0.025);
+    border:1px solid rgba(232,228,220,0.12);
+    padding:0.85rem 1rem;
+    color:var(--bone);
+    font-family:var(--sans);
+    font-size:0.98rem;
+    font-weight:300;
+    border-radius:0;
+    transition:border-color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .form-row input::placeholder,
+  .form-row textarea::placeholder{color:var(--ash)}
+  .form-row input:focus,
+  .form-row select:focus,
+  .form-row textarea:focus{
+    outline:none;
+    border-color:rgba(232,228,220,0.5);
+    background:rgba(232,228,220,0.05);
+  }
+  .form-row textarea{resize:vertical;min-height:4.5rem}
+  .form-row select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%238A8A8A' stroke-width='1'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 0.9rem center;
+    padding-right:2.2rem;
+    cursor:pointer;
+  }
+  .form-row select option{background:#0A0A0A;color:var(--bone)}
+  .form-grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.5rem;
+  }
+  @media(max-width:520px){
+    .form-grid-2{grid-template-columns:1fr;gap:1.5rem}
+  }
+  .submit-btn{
+    width:100%;
+    background:var(--bone);
+    color:var(--black);
+    padding:1.2rem 2rem;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    font-weight:700;
+    border:1px solid var(--bone);
+    transition:background 0.4s var(--ease), color 0.4s var(--ease), letter-spacing 0.4s var(--ease);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.75rem;
+    margin-top:0.5rem;
+  }
+  .submit-btn:hover{
+    background:transparent;
+    color:var(--bone);
+    letter-spacing:0.3em;
+  }
+  .submit-btn svg{width:1rem;height:1rem}
+  .form-note{
+    margin-top:1rem;
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.1em;
+    color:var(--ash);
+    text-align:center;
+    text-transform:uppercase;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:auto;
+    border-top:1px solid var(--line);
+    padding:4rem 2rem 6.5rem;
+    background:var(--black-deep);
+  }
+  .foot-grid{
+    max-width:1280px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2.5rem;
+  }
+  @media(min-width:700px){
+    .foot-grid{grid-template-columns:1.5fr 1fr 1fr}
+  }
+  .foot-brand{
+    font-family:var(--serif);
+    font-size:1.8rem;
+    font-weight:400;
+    letter-spacing:0.18em;
+    color:var(--bone);
+    margin-bottom:0.75rem;
+  }
+  .foot-brand span{color:var(--ink)}
+  .foot-tag{
+    color:var(--ink);
+    font-size:0.9rem;
+    line-height:1.7;
+    max-width:24rem;
+  }
+  .foot-col h5{
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ash);
+    margin-bottom:1rem;
+  }
+  .foot-col p,.foot-col a{
+    color:var(--ink);
+    font-size:0.9rem;
+    line-height:1.8;
+    display:block;
+    transition:color 0.3s var(--ease);
+  }
+  .foot-col a:hover{color:var(--bone)}
+  .foot-bottom{
+    max-width:1280px;
+    margin:3rem auto 0;
+    padding-top:2rem;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-family:var(--mono);
+    font-size:0.6rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--ash);
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    .scroll-cue .line::after{display:none}
+    .countdown{transform:translateY(0)}
+    .countdown:not(.show){transform:translateY(100%)}
+    .gitem img{filter:grayscale(1) contrast(1.1) brightness(0.8)}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media(max-width:700px){
+    section{padding:5rem 1.4rem}
+    .guarantee{padding:6rem 1.4rem}
+    .hero-text{padding:7.5rem 1.4rem 3.5rem;gap:1.6rem}
+    .hero-meta .stat{padding-right:1.1rem}
+    .nav{padding:1.2rem 1.4rem}
+    .nav.scrolled{padding:0.9rem 1.4rem}
+    .orn{padding:0 0.5rem}
+    .foot-bottom{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- Fondo geométrico sutil (linework) -->
+<div class="bg-geo" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+    <circle cx="1160" cy="170" r="330" stroke="currentColor" stroke-width="1"/>
+    <circle cx="1160" cy="170" r="238" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7"/>
+    <circle cx="230" cy="740" r="205" stroke="currentColor" stroke-width="1"/>
+    <circle cx="230" cy="740" r="150" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7"/>
+    <path d="M960 455 h170" stroke="currentColor" stroke-width="1"/>
+    <path d="M300 300 h100" stroke="currentColor" stroke-width="1"/>
+    <rect x="224" y="734" width="12" height="12" transform="rotate(45 230 740)" stroke="currentColor" stroke-width="1"/>
+    <g fill="currentColor">
+      <circle cx="92" cy="300" r="1.6"/><circle cx="92" cy="322" r="1.6"/><circle cx="92" cy="344" r="1.6"/>
+      <circle cx="92" cy="366" r="1.6"/><circle cx="92" cy="388" r="1.6"/><circle cx="92" cy="410" r="1.6"/>
+    </g>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#hero">NOCTURNE <span>—</span> Black Work Studio</a>
+  <div class="nav-links">
+    <a href="#gallery">Portafolio</a>
+    <a href="#process">Proceso</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-cta" href="#form">Agendar</a>
+  </div>
+  <div class="nav-tag">Lima · PE</div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="hero-text">
+    <div class="hero-dots" aria-hidden="true"></div>
+    <span class="eyebrow reveal">Black Work Studio · Lima</span>
+    <h1 class="hero-headline reveal reveal-delay-1">
+      La tinta negra<br><em>no improvisa.</em>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Black work no es solo tatuaje. Es precisión, es contraste, es una decisión permanente sobre tu piel.
+      Más de <strong>10 años especializados en negro</strong>: linework, dotwork, geometría sagrada, ornamental.
+      Cada línea hecha a mano, cada punto con intención. <strong>Desde 150 soles.</strong> Agenda tu cita.
+    </p>
+    <div class="hero-cta reveal reveal-delay-3">
+      <a class="btn btn-solid" href="#form">
+        <span>Agendar consulta</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"/><path d="M13 6 L19 12 L13 18"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#gallery">
+        <span>Ver portafolio</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5 V19"/><path d="M6 13 L12 19 L18 13"/></svg>
+      </a>
+    </div>
+    <div class="hero-meta reveal reveal-delay-4">
+      <div class="stat">
+        <span class="v" data-count="15" data-suffix="+">0</span>
+        <span class="l">Años tatuando</span>
+      </div>
+      <div class="stat">
+        <span class="v" data-count="10" data-suffix="+">0</span>
+        <span class="l">Años en black work</span>
+      </div>
+      <div class="stat">
+        <span class="v" data-count="3200" data-suffix="+">0</span>
+        <span class="l">Tatuajes realizados</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img
+      src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=1000&h=1400&fit=crop&q=80&auto=format"
+      alt="Espalda con tatuaje black work de gran formato, tinta negra sobre piel"
+      loading="eager" fetchpriority="high" decoding="async"
+      data-fallback="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=1000&h=1400&fit=crop&q=70&auto=format" />
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="lbl">Desliza</span>
+      <span class="line"></span>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">01 / Problema</span>
+        <span class="eyebrow">Lo que ya sabes</span>
+      </div>
+      <h2 class="sec-title reveal">No es un tatuaje cualquiera. <em>Es negro puro sobre tu piel.</em></h2>
+    </div>
+
+    <div class="problem-grid">
+      <article class="pain reveal">
+        <span class="idx">— 01</span>
+        <h3>Un tatuaje mal hecho te dura toda la vida.</h3>
+        <p>Y lo sabes. Por eso no te lo haces con cualquiera. Un black work mal ejecutado no se puede arreglar fácil — las líneas se engrosan, los puntos se corren, el negro se degrada. No hay margen de error en negro puro.</p>
+      </article>
+      <article class="pain reveal reveal-delay-1">
+        <span class="idx">— 02</span>
+        <h3>La mayoría de tatuadores no saben de black work.</h3>
+        <p>Saben tatuaje general. Color, realismo, tradicional. Pero black work es otra disciplina. Requiere técnica específica, agujas específicas, dilución de tinta específica. No cualquiera puede hacerlo bien.</p>
+      </article>
+      <article class="pain reveal reveal-delay-2">
+        <span class="idx">— 03</span>
+        <h3>No sabes dónde buscar un especialista en Lima.</h3>
+        <p>Hay buenos tatuadores en Lima. Pero encontrar uno especializado EXCLUSIVAMENTE en black work, con más de 10 años en la disciplina, es otra cosa. No quieres a un generalista para algo tan específico.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="orn" aria-hidden="true">
+      <span class="orn-l"></span>
+      <svg width="60" height="12" viewBox="0 0 60 12" fill="none">
+        <circle cx="6" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+        <rect x="26.8" y="2.8" width="6.4" height="6.4" transform="rotate(45 30 6)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="54" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+      </svg>
+      <span class="orn-l"></span>
+    </div>
+
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">02 / Solución</span>
+        <span class="eyebrow">Método Nocturne</span>
+      </div>
+      <h2 class="sec-title reveal">Black work hecho con <em>precisión quirúrgica.</em></h2>
+    </div>
+
+    <div class="solution-wrap">
+      <div class="solution-image reveal">
+        <img
+          src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=900&h=1125&fit=crop&q=80&auto=format"
+          alt="Tatuador con guantes negros trabajando linework en el antebrazo de un cliente"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=900&h=1125&fit=crop&q=70&auto=format" />
+        <span class="tag">Sesión en curso · Barranco</span>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar reveal">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21 L14 10"/>
+              <path d="M14 10 L18 6"/>
+              <circle cx="19" cy="5" r="1.6"/>
+              <path d="M16 8 L20 12"/>
+              <path d="M9 15 L11 17"/>
+            </svg>
+          </span>
+          <div class="body">
+            <span class="lbl">Pilar 01</span>
+            <h4>Especialización exclusiva</h4>
+            <p>+10 años SOLO en black work. No somos generalistas que también hacen negro. Es lo único que hacemos, y lo hacemos mejor que nadie en Lima.</p>
+          </div>
+        </div>
+
+        <div class="pillar reveal reveal-delay-1">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 C12 3, 6 11, 6 15 a6 6 0 0 0 12 0 C18 11, 12 3, 12 3 Z"/>
+              <path d="M9 15 a3 3 0 0 0 3 3"/>
+            </svg>
+          </span>
+          <div class="body">
+            <span class="lbl">Pilar 02</span>
+            <h4>Materiales de calidad</h4>
+            <p>Tintas profesionales importadas, agujas configuradas específicamente para negro sólido y linework fino. La dilución correcta para que el negro no se degrade con el tiempo.</p>
+          </div>
+        </div>
+
+        <div class="pillar reveal reveal-delay-2">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M12 4 L12 20"/>
+              <path d="M4 12 L20 12"/>
+              <path d="M6.3 6.3 L17.7 17.7"/>
+              <path d="M17.7 6.3 L6.3 17.7"/>
+            </svg>
+          </span>
+          <div class="body">
+            <span class="lbl">Pilar 03</span>
+            <h4>Diseño personalizado</h4>
+            <p>No stencils genéricos ni catálogos copiados. Cada diseño se dibuja para tu cuerpo, tu piel y tu anatomía. Lo revisas, lo ajustamos, hasta que sea exactamente tuyo.</p>
+          </div>
+        </div>
+
+        <div class="pillar reveal reveal-delay-3">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 L13.5 9 L20.5 10 L15 14.5 L17 21.5 L12 17.5 L7 21.5 L9 14.5 L3.5 10 L10.5 9 Z"/>
+            </svg>
+          </span>
+          <div class="body">
+            <span class="lbl">Pilar 04</span>
+            <h4>Estudio con estilo</h4>
+            <p>Espacio pensado para que la sesión sea una experiencia, no un trámite. Ambiente oscuro, música, comodidad. Te relajas, nosotros nos enfocamos en la línea.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section id="value">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">03 / Value Stack</span>
+        <span class="eyebrow">Lo que incluye la sesión</span>
+      </div>
+      <h2 class="sec-title reveal">Todo lo que entra en tu sesión. <em>Nada escondido.</em></h2>
+    </div>
+
+    <div class="value-grid reveal">
+      <div class="value-row">
+        <span class="n">01</span>
+        <span class="desc">Consulta y evaluación de tu piel<small>Análisis de zona, elasticidad y viabilidad del diseño</small></span>
+        <span class="price">S/.50</span>
+      </div>
+      <div class="value-row">
+        <span class="n">02</span>
+        <span class="desc">Diseño personalizado a medida<small>Boceto único, revisiones ilimitadas antes de la sesión</small></span>
+        <span class="price">S/.100</span>
+      </div>
+      <div class="value-row">
+        <span class="n">03</span>
+        <span class="desc">Sesión de black work <small>Desde piezas pequeñas de 5cm · linework, dotwork u ornamental</small></span>
+        <span class="price">S/.150</span>
+      </div>
+      <div class="value-row">
+        <span class="n">04</span>
+        <span class="desc">Materiales profesionales<small>Tinta importada, agujas configuradas, apósitos y aftercare inicial</small></span>
+        <span class="price">S/.60</span>
+      </div>
+      <div class="value-row">
+        <span class="n">05</span>
+        <span class="desc">Guía de cuidado post-tatuaje<small>Protocolo de 15 días, seguimiento por WhatsApp</small></span>
+        <span class="price">S/.20</span>
+      </div>
+
+      <div class="value-total">
+        <span class="lbl">Valor total declarado</span>
+        <span class="v">S/.380</span>
+      </div>
+
+      <div class="value-final">
+        <span class="lbl">Tu inversión desde</span>
+        <span class="v">S/.150<small>* precio de lanzamiento por 7 días</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">04 / Proceso</span>
+        <span class="eyebrow">Cómo funciona</span>
+      </div>
+      <h2 class="sec-title reveal">Cuatro pasos. <em>Cero improvisación.</em></h2>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal">
+        <span class="n">01</span>
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5 H18 a2 2 0 0 1 2 2 V15 a2 2 0 0 1 -2 2 H8 L4 20 Z"/>
+            <path d="M8 9 H16"/>
+            <path d="M8 12 H13"/>
+          </svg>
+        </span>
+        <h4>Consulta</h4>
+        <p>Hablas con nosotros. Vemos tu idea, tu piel, tu cuerpo. Te decimos si es viable y cómo debe abordarse.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <span class="n">02</span>
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21 L7 17"/>
+            <path d="M7 17 L18 6"/>
+            <path d="M16 4 L20 8"/>
+            <path d="M14 6 L18 10"/>
+          </svg>
+        </span>
+        <h4>Diseño</h4>
+        <p>Diseñamos algo único para ti. Lo revisas. Lo ajustamos. Hasta que estés 100% convencido antes de tocar tu piel.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <span class="n">03</span>
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7 L12 12 L16 14"/>
+          </svg>
+        </span>
+        <h4>Sesión</h4>
+        <p>Día de la sesión. Estudio cómodo, música, ambiente. Tú relajado, nosotros enfocados en cada línea y cada punto.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <span class="n">04</span>
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20 C12 20, 3 14.5, 3 8.5 A4.5 4.5 0 0 1 12 6 A4.5 4.5 0 0 1 21 8.5 C21 14.5, 12 20, 12 20 Z"/>
+          </svg>
+        </span>
+        <h4>Cuidado</h4>
+        <p>Te entregamos la guía de cuidado. Te decimos exactamente qué hacer por 15 días. Seguimiento por WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="orn" aria-hidden="true">
+      <span class="orn-l"></span>
+      <svg width="60" height="12" viewBox="0 0 60 12" fill="none">
+        <circle cx="6" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+        <rect x="26.8" y="2.8" width="6.4" height="6.4" transform="rotate(45 30 6)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="54" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+      </svg>
+      <span class="orn-l"></span>
+    </div>
+
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">05 / Portafolio</span>
+        <span class="eyebrow">Trabajos reales</span>
+      </div>
+      <h2 class="sec-title reveal">Cada línea cuenta. <em>Cada punto importa.</em></h2>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <figure class="gitem t-a">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc9b37219683.jpg"
+          alt="Tatuaje black work de manga en antebrazo, sombras negras de alto contraste"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=700&h=1300&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Black &amp; Grey · Manga</span>
+          <span class="t">Sombra y colmillo</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem t-b">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/82aa2badc6cc.jpg"
+          alt="Pieza black work de gran formato cubriendo espalda alta y cuello"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=1400&h=700&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Black Work · Espalda</span>
+          <span class="t">Negro sólido, sin degradar</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem t-c">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5f226b976be2.jpg"
+          alt="Tatuaje geométrico black work en antebrazo con retícula de rombos"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=700&h=700&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Geometría · Antebrazo</span>
+          <span class="t">Simetría exacta</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem t-d">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d8d78e52ae03.jpg"
+          alt="Mandala de dotwork en tinta negra sobre espalda alta"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=700&h=1000&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Dotwork · Espalda</span>
+          <span class="t">Puntos con intención</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem t-e">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8adfaea5392a.jpg"
+          alt="Tatuaje ornamental de líneas finas con dotwork en hombro"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=700&h=700&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Ornamental · Hombro</span>
+          <span class="t">Delicadeza en negro</span>
+        </figcaption>
+      </figure>
+
+      <figure class="gitem t-f">
+        <img
+          src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3cd49607b49c.jpg"
+          alt="Linework celestial en tinta negra: luna, planetas y polvo de estrellas"
+          loading="lazy" decoding="async"
+          data-fallback="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=700&h=700&fit=crop&q=70&auto=format" />
+        <figcaption class="ov">
+          <span class="k">Linework · Brazo</span>
+          <span class="t">Líneas que no se borran</span>
+        </figcaption>
+      </figure>
+
+      <a class="gitem gitem-cta t-cta" href="https://instagram.com" target="_blank" rel="noopener">
+        <span class="cta-k">Instagram</span>
+        <span class="cta-t">
+          Portafolio completo
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"/><path d="M13 6 L19 12 L13 18"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="container">
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">06 / En acción</span>
+        <span class="eyebrow">Sesión real</span>
+      </div>
+      <h2 class="sec-title reveal">Mira cómo trabajamos. <em>Sin filtros.</em></h2>
+      <p class="lead reveal reveal-delay-1" style="max-width:42rem;">No es un video promocional. Es una sesión real. Sin cortes, sin edits, sin pose. Solo tinta, aguja y silencio.</p>
+    </div>
+
+    <div class="video-wrap reveal" id="videoWrap" data-video="Ymjoej4my0s">
+      <img
+        src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/acc01f4a66d8.png"
+        alt="Detalle de mangas black work durante una sesión de tatuaje"
+        loading="lazy" decoding="async" id="videoThumb"
+        data-fallback="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?w=1400&h=790&fit=crop&q=70&auto=format" />
+      <span class="v-corner tl" aria-hidden="true"></span>
+      <span class="v-corner tr" aria-hidden="true"></span>
+      <span class="v-corner bl" aria-hidden="true"></span>
+      <span class="v-corner br" aria-hidden="true"></span>
+      <span class="v-badge" aria-hidden="true">07:18</span>
+      <button class="video-play" aria-label="Reproducir video de sesión de black work">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4 L20 12 L6 20 Z"/></svg>
+      </button>
+    </div>
+    <div class="video-meta">
+      <span>// Timelapse ornamental · 07:18 min</span>
+      <span>Nocturne Studio · Lima</span>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee" id="guarantee">
+  <div class="g-circle" aria-hidden="true">
+    <svg viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="196" stroke="currentColor" stroke-width="1"/>
+      <circle cx="200" cy="200" r="182" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7"/>
+      <circle cx="200" cy="200" r="168" stroke="currentColor" stroke-width="1"/>
+      <circle cx="200" cy="200" r="112" stroke="currentColor" stroke-width="1"/>
+      <circle cx="200" cy="200" r="98" stroke="currentColor" stroke-width="1" stroke-dasharray="1 7"/>
+      <g stroke="currentColor" stroke-width="1">
+        <line x1="200" y1="4" x2="200" y2="18"/>
+        <line x1="200" y1="382" x2="200" y2="396"/>
+        <line x1="4" y1="200" x2="18" y2="200"/>
+        <line x1="382" y1="200" x2="396" y2="200"/>
+        <line x1="62" y1="62" x2="72" y2="72"/>
+        <line x1="328" y1="62" x2="338" y2="72"/>
+        <line x1="62" y1="338" x2="72" y2="328"/>
+        <line x1="328" y1="338" x2="338" y2="328"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1" opacity="0.8">
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(30 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(60 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(120 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(150 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(210 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(240 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(300 200 200)"/>
+        <line x1="200" y1="4" x2="200" y2="18" transform="rotate(330 200 200)"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="200" cy="4" r="3"/><circle cx="200" cy="396" r="3"/>
+        <circle cx="4" cy="200" r="3"/><circle cx="396" cy="200" r="3"/>
+      </g>
+      <rect x="191" y="191" width="18" height="18" transform="rotate(45 200 200)" stroke="currentColor" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="container-narrow g-inner">
+    <div class="shield reveal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2 L20 5 V11 C20 16, 16 20, 12 22 C8 20, 4 16, 4 11 V5 Z"/>
+        <path d="M8.5 12 L11 14.5 L15.5 9.5"/>
+      </svg>
+    </div>
+    <h2 class="reveal reveal-delay-1">Si el diseño no te convence, <em>lo rehacemos sin costo.</em></h2>
+    <p class="reveal reveal-delay-2">Si el diseño no te convence antes de empezar la sesión, lo rehacemos sin costo. Si durante la sesión algo no se siente bien, paramos. Tu piel, tu decisión. Sin presión, sin prisas, sin sorpresas.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <div class="top">
+        <span class="section-num">07 / FAQ</span>
+        <span class="eyebrow">Las dudas reales</span>
+      </div>
+      <h2 class="sec-title reveal">Antes de agendar, <em>esto necesitas saber.</em></h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Cuánto duele un black work?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">El dolor depende de la zona, no del estilo. Zonas con poca grasa (costillas, muñecas, rodillas) duelen más. El black work con agujas finas de linework suele ser más llevadero que el realismo. Trabajamos por sesiones de máximo 2-3 horas para que no se vuelva insoportable.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Cuánto tarda en sanar?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">La piel cierra en 7 a 10 días. La sanación completa (incluyendo la capa profunda) toma entre 4 y 6 semanas. Te damos una guía detallada de 15 días y te hacemos seguimiento por WhatsApp para asegurarnos de que sane perfecto.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Hacen cover-ups (cubrir tatuajes viejos)?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Sí, pero depende del tatuaje original. El black work es ideal para cover-ups porque el negro sólido cubre casi todo. Primero evaluamos tu tatuaje actual en consulta y te decimos honestamente si se puede cubrir o si conviene un laser session previo.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Necesito tener el diseño listo?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">No. La mayoría viene solo con una idea o una referencia. Nosotros diseñamos desde cero. Si ya tienes un diseño, lo revisamos y lo adaptamos a black work si hace falta. Lo importante es que el diseño final sea tuyo y encaje con tu cuerpo.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Cuánto cuesta un tatuaje más grande?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Los 150 soles son el punto de partida para piezas pequeñas (5-10cm). Para piezas medianas y grandes el precio se calcula por sesión o por pieza completa en la consulta, según tamaño, detalle y zona. Siempre te damos el precio cerrado antes de empezar. Cero sorpresas.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>¿Cómo agendo mi cita?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 5 V19"/><path d="M5 12 H19"/></svg></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Llena el formulario al final de esta página. Te contactamos por WhatsApp en minutos para coordinar la consulta (presencial o por video). La consulta es sin compromiso. Solo agendamos la sesión si ambos estamos seguros de que es el diseño correcto para ti.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+  <div class="container">
+    <div class="orn" aria-hidden="true">
+      <span class="orn-l"></span>
+      <svg width="60" height="12" viewBox="0 0 60 12" fill="none">
+        <circle cx="6" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+        <rect x="26.8" y="2.8" width="6.4" height="6.4" transform="rotate(45 30 6)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="54" cy="6" r="1.3" fill="currentColor" opacity="0.6"/>
+      </svg>
+      <span class="orn-l"></span>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-intro reveal">
+        <span class="eyebrow" style="margin-bottom:1.5rem;">08 / Agendar</span>
+        <h2>Tu piel se merece <em>un especialista.</em></h2>
+        <p>Agenda tu consulta. Te respondemos por WhatsApp en minutos. Sin compromiso, sin presión. Solo una conversación honesta sobre lo que quieres tatuarte y si somos el estudio correcto para hacerlo.</p>
+        <p class="micro">// Precio de lanzamiento desde S/.150 · por 7 días</p>
+      </div>
+
+      <form class="form-card reveal reveal-delay-1" id="bookingForm" novalidate>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" required />
+          </div>
+          <div class="form-row">
+            <label for="phone">WhatsApp</label>
+            <input type="tel" id="phone" name="phone" placeholder="999 888 777" autocomplete="tel" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="type">Tipo de black work</label>
+          <select id="type" name="type" required>
+            <option value="" disabled selected>Selecciona un estilo</option>
+            <option value="Linework">Linework</option>
+            <option value="Dotwork">Dotwork</option>
+            <option value="Geometría sagrada">Geometría sagrada</option>
+            <option value="Ornamental">Ornamental</option>
+            <option value="Cover-up">Cover-up</option>
+            <option value="No estoy seguro">No estoy seguro</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="size">Tamaño aproximado</label>
+          <select id="size" name="size" required>
+            <option value="" disabled selected>Selecciona un tamaño</option>
+            <option value="Pequeño (5-10cm)">Pequeño (5-10cm)</option>
+            <option value="Mediano (10-20cm)">Mediano (10-20cm)</option>
+            <option value="Grande (20cm+)">Grande (20cm+)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="zone">Zona del cuerpo</label>
+          <textarea id="zone" name="zone" placeholder="Ej: antebrazo interno, costilla izquierda, espalda..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          <span>Agendar mi cita</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12 H19"/><path d="M13 6 L19 12 L13 18"/></svg>
+        </button>
+        <p class="form-note">Te contactamos por WhatsApp en minutos. Sin compromiso.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand">NOCTURNE <span>—</span></div>
+      <p class="foot-tag">Black Work Studio especializado en linework, dotwork, geometría sagrada y ornamental. Lima, Perú. La tinta negra no improvisa.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Estudio</h5>
+      <p>Barranco, Lima</p>
+      <p>Lun a Sáb · 11h — 20h</p>
+      <p>Cita previa exclusiva</p>
+    </div>
+    <div class="foot-col">
+      <h5>Contacto</h5>
+      <a href="https://wa.me/51999999999" target="_blank" rel="noopener">WhatsApp · +51 999 999 999</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">@nocturne.blackwork</a>
+      <a href="#form">Agendar cita</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Nocturne — Black Work Studio</span>
+    <span>Lima · Perú</span>
+  </div>
+</footer>
+
+<!-- COUNTDOWN -->
+<div class="countdown" id="countdown">
+  <span class="cd-label">Oferta de lanzamiento · sesión desde <b>S/.150</b> · termina en</span>
+  <span class="cd-timer" role="timer">
+    <span class="cd-unit"><b id="cd-d">7</b><i>d</i></span>
+    <span class="cd-sep">·</span>
+    <span class="cd-unit"><b id="cd-h">00</b><i>h</i></span>
+    <span class="cd-sep">·</span>
+    <span class="cd-unit"><b id="cd-m">00</b><i>m</i></span>
+    <span class="cd-sep">·</span>
+    <span class="cd-unit"><b id="cd-s">00</b><i>s</i></span>
+  </span>
+  <button class="cd-close" id="cdClose" aria-label="Cerrar contador">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6 L18 18"/><path d="M18 6 L6 18"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- Imagenes: fallback si una URL falla ---------- */
+  var imgs = document.querySelectorAll("img[data-fallback]");
+  imgs.forEach(function(img){
+    img.addEventListener("error", function(){
+      if(img.dataset.fbDone === "1") return;
+      img.dataset.fbDone = "1";
+      img.src = img.getAttribute("data-fallback");
+    });
+  });
+
+  /* ---------- Scroll progress ---------- */
+  var progress = $("scrollProgress");
+  function updateProgress(){
+    if(!progress) return;
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop || document.body.scrollTop);
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (scrolled / max) * 100 : 0;
+    progress.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  updateProgress();
+
+  /* ---------- Nav on scroll ---------- */
+  var nav = $("nav");
+  function navScroll(){
+    if(!nav) return;
+    if((window.scrollY || document.documentElement.scrollTop) > 60){
+      nav.classList.add("scrolled");
+    } else {
+      nav.classList.remove("scrolled");
+    }
+  }
+  window.addEventListener("scroll", navScroll, {passive:true});
+  navScroll();
+
+  /* ---------- Reveal on scroll (IntersectionObserver + fallback) ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if(prefersReduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("visible"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+
+    /* Fallback 4s: fuerza mostrar lo que quede oculto */
+    setTimeout(function(){
+      revealEls.forEach(function(el){
+        if(!el.classList.contains("visible")) el.classList.add("visible");
+      });
+    }, 4000);
+  }
+
+  /* ---------- Stats animados ---------- */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    var suffix = el.getAttribute("data-suffix") || "";
+    if(prefersReduced){
+      el.textContent = target.toLocaleString("es-PE") + suffix;
+      return;
+    }
+    var duration = 1800;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3); /* easeOutCubic */
+      var val = Math.floor(eased * target);
+      el.textContent = val.toLocaleString("es-PE") + suffix;
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString("es-PE") + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var stats = document.querySelectorAll("[data-count]");
+  if(prefersReduced || !("IntersectionObserver" in window)){
+    stats.forEach(animateCount);
+  } else {
+    var statIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCount(entry.target);
+          statIO.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.5});
+    stats.forEach(function(el){ statIO.observe(el); });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  var faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    var a = item.querySelector(".faq-a");
+    q.addEventListener("click", function(){
+      var isOpen = item.classList.contains("open");
+      faqItems.forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = null;
+        other.querySelector(".faq-q").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+        q.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+  /* Recalcular altura del item abierto al redimensionar */
+  var resizeT;
+  window.addEventListener("resize", function(){
+    clearTimeout(resizeT);
+    resizeT = setTimeout(function(){
+      var open = document.querySelector(".faq-item.open .faq-a");
+      if(open) open.style.maxHeight = open.scrollHeight + "px";
+    }, 150);
+  }, {passive:true});
+
+  /* ---------- Video: facade lazy (iframe solo al click) ---------- */
+  var videoWrap = $("videoWrap");
+  if(videoWrap){
+    videoWrap.addEventListener("click", function(){
+      if(videoWrap.dataset.loaded === "1") return;
+      videoWrap.dataset.loaded = "1";
+      var id = videoWrap.getAttribute("data-video");
+      var thumb = $("videoThumb");
+      var play = videoWrap.querySelector(".video-play");
+      var badge = videoWrap.querySelector(".v-badge");
+      if(thumb) thumb.style.display = "none";
+      if(play) play.style.display = "none";
+      if(badge) badge.style.display = "none";
+      var corners = videoWrap.querySelectorAll(".v-corner");
+      corners.forEach(function(c){ c.style.display = "none"; });
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0&modestbranding=1";
+      iframe.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");
+      iframe.setAttribute("allowfullscreen","");
+      iframe.setAttribute("title","Sesión de black work — timelapse");
+      videoWrap.appendChild(iframe);
+      videoWrap.style.cursor = "default";
+    });
+  }
+
+  /* ---------- Countdown 7 días persistente (localStorage) ---------- */
+  var CD_KEY = "nocturne_cd_end";
+  var CD_CLOSED_KEY = "nocturne_cd_closed";
+  var CD_DAYS = 7;
+  var cdEnd;
+  try {
+    var stored = localStorage.getItem(CD_KEY);
+    if(stored){
+      cdEnd = parseInt(stored, 10);
+      if(isNaN(cdEnd) || cdEnd < Date.now()){
+        cdEnd = Date.now() + CD_DAYS * 86400000;
+        localStorage.setItem(CD_KEY, String(cdEnd));
+      }
+    } else {
+      cdEnd = Date.now() + CD_DAYS * 86400000;
+      localStorage.setItem(CD_KEY, String(cdEnd));
+    }
+  } catch(e){
+    cdEnd = Date.now() + CD_DAYS * 86400000;
+  }
+
+  var cdD = $("cd-d"), cdH = $("cd-h"), cdM = $("cd-m"), cdS = $("cd-s");
+  var cdEl = $("countdown");
+  var cdClosed = false;
+  try {
+    if(sessionStorage.getItem(CD_CLOSED_KEY) === "1") cdClosed = true;
+  } catch(e){}
+
+  /* Aparece solo cuando el usuario pasa el hero — nada invasivo */
+  var cdShown = false;
+  function cdTryShow(){
+    if(cdShown || cdClosed || !cdEl) return;
+    var hero = $("hero");
+    var th = hero ? hero.offsetHeight * 0.6 : 420;
+    if((window.scrollY || document.documentElement.scrollTop) > th){
+      cdShown = true;
+      cdEl.classList.add("show");
+      window.removeEventListener("scroll", cdTryShow);
+    }
+  }
+  window.addEventListener("scroll", cdTryShow, {passive:true});
+  cdTryShow();
+
+  var cdClose = $("cdClose");
+  if(cdClose){
+    cdClose.addEventListener("click", function(){
+      cdClosed = true;
+      if(cdEl) cdEl.classList.remove("show");
+      try { sessionStorage.setItem(CD_CLOSED_KEY, "1"); } catch(e){}
+    });
+  }
+
+  var cdInterval = null;
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function tick(){
+    if(!cdD || !cdH || !cdM || !cdS) return;
+    var diff = cdEnd - Date.now();
+    if(diff <= 0){
+      cdD.textContent = "0"; cdH.textContent = "00"; cdM.textContent = "00"; cdS.textContent = "00";
+      if(cdInterval){ clearInterval(cdInterval); cdInterval = null; }
+      if(cdEl) cdEl.classList.remove("show");
+      return;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    cdD.textContent = d;
+    cdH.textContent = pad(h);
+    cdM.textContent = pad(m);
+    cdS.textContent = pad(s);
+  }
+  tick();
+  cdInterval = setInterval(tick, 1000);
+
+  /* ---------- Form -> WhatsApp ---------- */
+  var form = $("bookingForm");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var name = (document.getElementById("name").value || "").trim();
+      var phone = (document.getElementById("phone").value || "").trim();
+      var type = (document.getElementById("type").value || "").trim();
+      var size = (document.getElementById("size").value || "").trim();
+      var zone = (document.getElementById("zone").value || "").trim();
+
+      if(!name || !phone || !type || !size || !zone){
+        var firstInvalid = form.querySelector(":invalid");
+        if(firstInvalid){
+          firstInvalid.focus();
+          firstInvalid.style.borderColor = "rgba(232,228,220,0.5)";
+          setTimeout(function(){ firstInvalid.style.borderColor = ""; }, 1600);
+        }
+        return;
+      }
+
+      var msg =
+        "Hola NOCTURNE, quiero agendar una cita de black work.%0A%0A" +
+        "• Nombre: " + encodeURIComponent(name) + "%0A" +
+        "• WhatsApp: " + encodeURIComponent(phone) + "%0A" +
+        "• Tipo de black work: " + encodeURIComponent(type) + "%0A" +
+        "• Tamaño: " + encodeURIComponent(size) + "%0A" +
+        "• Zona: " + encodeURIComponent(zone) + "%0A%0A" +
+        "Vi la oferta desde S/.150. ¿Qué disponibilidad tienen?";
+
+      var waUrl = "https://wa.me/51999999999?text=" + msg;
+      window.open(waUrl, "_blank", "noopener");
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>

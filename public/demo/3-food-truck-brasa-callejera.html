@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A0A0A" />
+<title>BRASA CALLEJERA — Smash Burger Doble a 260°C | Food Truck</title>
+<meta name="description" content="Smash burger doble, patties aplastados en plancha a 260°C, queso americano fundido y pan brioche. Pide por WhatsApp y paga al recibir. Lista en 8 minutos o toppings gratis." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0A;
+  --black-2:#141414;
+  --black-3:#1F1F1F;
+  --red:#DC2626;
+  --red-2:#B91C1C;
+  --red-3:#991B1B;
+  --yellow:#FBBF24;
+  --yellow-2:#F59E0B;
+  --yellow-3:#D97706;
+  --white:#FFFFFF;
+  --cream:#FFFBF0;
+  --cream-2:#F5EEDB;
+  --paper:#FFFDF4;
+  --lettuce:#3FA34D;
+  --lettuce-2:#2D7A37;
+  --lettuce-3:#1F5A28;
+  --line:rgba(255,255,255,0.10);
+  --line-d:rgba(255,255,255,0.18);
+  --line-s:rgba(10,10,10,0.12);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--black);
+  color:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  font-weight:500;
+}
+/* Film grain sutil sobre toda la página */
+body::after{
+  content:'';position:fixed;inset:0;z-index:999;pointer-events:none;
+  background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;
+}
+::selection{background:var(--red);color:var(--white)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:2px}
+.display{font-family:'Bebas Neue',sans-serif;letter-spacing:0.02em;font-weight:400}
+.mono{font-family:'Space Mono',monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;width:100%}
+@media(min-width:768px){.wrap{padding:0 40px}}
+
+/* ---------- SCROLL PROGRESS ---------- */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:5px;z-index:300;pointer-events:none}
+.scroll-progress__bar{height:100%;background:linear-gradient(90deg,var(--red) 0%,var(--yellow) 100%);width:0%;transition:width .08s linear;box-shadow:0 0 14px rgba(220,38,38,.6),0 0 28px rgba(251,191,36,.28)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,10,10,0);backdrop-filter:blur(0);border-bottom:1px solid transparent;transition:background .4s ease,backdrop-filter .4s ease,border-color .4s ease,padding .4s ease}
+.nav.scrolled{background:rgba(10,10,10,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;max-width:1280px;margin:0 auto;transition:padding .4s ease}
+.nav.scrolled .nav__inner{padding:12px 24px}
+@media(min-width:768px){.nav__inner,.nav.scrolled .nav__inner{padding-left:40px;padding-right:40px}}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.06em;color:var(--cream)}
+.brand__flame{width:26px;height:26px;color:var(--yellow);flex-shrink:0}
+.brand small{display:block;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--red);line-height:1;margin-top:2px}
+.nav__links{display:flex;align-items:center;gap:26px}
+.nav__links a{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.18em;color:rgba(255,251,240,.62);position:relative;padding:4px 0;transition:color .25s}
+.nav__links a::after{content:'';position:absolute;left:0;right:100%;bottom:-2px;height:2px;background:var(--yellow);transition:right .3s cubic-bezier(.22,1,.36,1)}
+.nav__links a:hover{color:var(--cream)}
+.nav__links a:hover::after{right:0}
+@media(max-width:980px){.nav__links{display:none}}
+.nav__right{display:flex;align-items:center;gap:16px}
+.nav__status{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:11px;color:var(--lettuce);letter-spacing:0.08em;white-space:nowrap}
+.nav__status .dot{width:8px;height:8px;background:var(--lettuce);border-radius:50%;box-shadow:0 0 10px var(--lettuce);animation:pulse-live 1.4s infinite;flex-shrink:0}
+.nav__status.closed{color:var(--red)}
+.nav__status.closed .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+@keyframes pulse-live{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+.nav__cta{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.1em;background:var(--red);color:var(--cream);padding:8px 18px;border-radius:3px;border:2px solid var(--cream);box-shadow:3px 3px 0 var(--yellow);transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.nav__cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--yellow);background:var(--red-2)}
+.nav__cta:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--yellow)}
+.lbl-short{display:none}
+@media(max-width:560px){
+  .nav__inner,.nav.scrolled .nav__inner{padding-left:16px;padding-right:16px}
+  .brand{font-size:22px}
+  .nav__cta{font-size:17px;padding:7px 14px}
+  .nav__status{gap:6px}
+  .lbl-full{display:none}
+  .lbl-short{display:inline}
+}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:140px 0 90px;overflow:hidden;background:var(--black);min-height:100vh;display:flex;align-items:center}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(circle at 18% 78%,rgba(220,38,38,.28) 0%,transparent 42%),
+  radial-gradient(circle at 82% 22%,rgba(251,191,36,.20) 0%,transparent 42%);
+  pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 22px,rgba(255,255,255,.014) 22px,rgba(255,255,255,.014) 24px);pointer-events:none}
+.hero__inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:48px;align-items:center;width:100%}
+@media(min-width:960px){.hero__inner{grid-template-columns:1.05fr .95fr;gap:64px}}
+.hero__copy{position:relative}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow);margin-bottom:28px;letter-spacing:0.22em;text-transform:uppercase;padding:8px 14px;border:1px solid rgba(251,191,36,.5);border-radius:2px;background:rgba(251,191,36,.06)}
+.hero__eyebrow .dot{width:6px;height:6px;background:var(--yellow);border-radius:50%;animation:pulse-live 1.4s infinite}
+.hero__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,13vw,168px);line-height:0.82;letter-spacing:0.005em;margin-bottom:28px;color:var(--cream)}
+.hero__title .l1{display:block}
+.hero__title .l2{display:block;color:var(--yellow);text-shadow:7px 7px 0 var(--red)}
+.hero__title .l3{display:block;font-size:0.42em;letter-spacing:0.34em;color:var(--cream);margin-top:14px;font-family:'Space Mono',monospace;font-weight:700;opacity:.85}
+.hero__sub{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:rgba(255,251,240,.82);max-width:520px;margin-bottom:32px;font-weight:400}
+.hero__sub strong{color:var(--cream);font-weight:700}
+.hero__sub .hl{color:var(--yellow);font-weight:700}
+.hero__meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero__meta-item{display:flex;flex-direction:column;gap:4px;padding:0 8px;border-right:1px solid var(--line)}
+.hero__meta-item:last-child{border-right:none}
+.hero__meta-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(26px,3.4vw,40px);color:var(--yellow);line-height:1}
+.hero__meta-lbl{font-size:11px;color:rgba(255,251,240,.68);letter-spacing:0.14em;text-transform:uppercase;font-family:'Space Mono',monospace}
+.hero__scrollcue{margin-top:36px;display:flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,251,240,.55)}
+.hero__scrollcue .line{width:54px;height:2px;background:var(--red);position:relative;overflow:hidden;flex-shrink:0}
+.hero__scrollcue .line::after{content:'';position:absolute;inset:0;background:var(--yellow);transform:translateX(-100%);animation:slide-cue 2.2s ease-in-out infinite}
+@keyframes slide-cue{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+
+/* HERO VISUAL */
+.hero__visual{position:relative;height:460px}
+@media(min-width:960px){.hero__visual{height:560px}}
+.hero__img{width:100%;height:100%;border-radius:6px;object-fit:cover;box-shadow:0 36px 70px rgba(0,0,0,.6),10px 10px 0 var(--red);transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.hero__visual:hover .hero__img{transform:scale(1.025) rotate(-.5deg)}
+/* Sticker circular de precio */
+.hero__tag1{
+  position:absolute;top:16px;right:-14px;width:112px;height:112px;border-radius:50%;
+  background:var(--yellow);color:var(--black);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;z-index:3;
+  border:3px solid var(--black);box-shadow:4px 4px 0 var(--black),0 16px 32px rgba(0,0,0,.45);
+  animation:float-a 5s ease-in-out infinite;
+}
+.hero__tag1::before{content:'';position:absolute;inset:5px;border:2px dashed rgba(10,10,10,.55);border-radius:50%}
+.hero__tag1 .big{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;letter-spacing:.02em}
+.hero__tag1 .sm{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.hero__tag2{position:absolute;bottom:96px;left:-12px;background:var(--lettuce);color:var(--cream);padding:10px 16px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;transform:rotate(-6deg);text-transform:uppercase;z-index:3;font-weight:700;box-shadow:4px 4px 0 var(--black);animation:float-b 6s ease-in-out infinite}
+.hero__count{position:absolute;bottom:-26px;right:18px;background:var(--cream);color:var(--black);padding:16px 22px;border-radius:4px;box-shadow:0 18px 36px rgba(0,0,0,.5);text-align:center;z-index:3;border:3px solid var(--black)}
+.hero__count-num{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--red);line-height:1}
+.hero__count-lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;margin-top:3px;color:var(--black-2)}
+@keyframes float-a{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(8deg) translateY(-12px)}}
+@keyframes float-b{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-6deg) translateY(10px)}}
+.count-flash{animation:count-flash .55s ease}
+@keyframes count-flash{0%{color:var(--yellow);text-shadow:0 0 18px rgba(251,191,36,.55)}100%{}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--red);color:var(--cream);padding:16px 0;overflow:hidden;border-top:3px solid var(--black);border-bottom:3px solid var(--black);position:relative;z-index:5}
+.marquee__track{display:flex;gap:0;white-space:nowrap;animation:scroll-x 30s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.06em;width:max-content;will-change:transform;transform:translateZ(0)}
+.marquee__item{display:inline-flex;align-items:center;gap:36px;padding-right:36px}
+.marquee__item::after{content:'';width:9px;height:9px;background:var(--yellow);transform:rotate(45deg);flex-shrink:0}
+.marquee__item.alt::after{background:var(--black)}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- SECTION SHELL ---------- */
+.section{padding:96px 0;position:relative}
+@media(min-width:768px){.section{padding:128px 0}}
+.section--dark{background:var(--black)}
+.section--darker{background:#060606;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:26px 26px}
+.section--cream{background:radial-gradient(circle at 50% 0%,#FFFDF6 0%,var(--cream) 60%);color:var(--black)}
+.section--red{background:var(--red);color:var(--cream)}
+.section__head{max-width:820px;margin:0 auto 72px;text-align:center}
+.section__eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;margin-bottom:22px;color:var(--yellow)}
+.section--cream .section__eyebrow{color:var(--red)}
+.section--red .section__eyebrow{color:var(--black)}
+.section__eyebrow::before{content:'';width:28px;height:1px;background:currentColor;opacity:.6}
+.section__eyebrow::after{content:'';width:28px;height:1px;background:currentColor;opacity:.6}
+.section__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6.4vw,80px);line-height:0.92;letter-spacing:0.01em;margin-bottom:22px;color:var(--cream)}
+.section--cream .section__title{color:var(--black)}
+.section--red .section__title{color:var(--cream)}
+.section__title .accent{color:var(--yellow)}
+.section--cream .section__title .accent{color:var(--red)}
+.section--red .section__title .accent{color:var(--black)}
+.section__title .strike{position:relative;display:inline-block}
+.section__title .strike::after{content:'';position:absolute;left:-4%;right:-4%;top:54%;height:8px;background:var(--red);transform:rotate(-2deg);z-index:-1}
+.section--cream .section__title .strike::after{background:var(--yellow)}
+.section__sub{font-size:17px;line-height:1.6;color:rgba(255,251,240,.72);max-width:640px;margin:0 auto}
+.section--cream .section__sub{color:rgba(10,10,10,.72)}
+.section--red .section__sub{color:rgba(255,251,240,.85)}
+
+/* ---------- PROBLEM ---------- */
+.problems{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:820px){.problems{grid-template-columns:repeat(3,1fr);gap:28px}}
+.problem{background:var(--black-2);border:1px solid var(--line);border-radius:6px;padding:36px 28px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s}
+.problem::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.problem:hover{transform:translateY(-6px);border-color:rgba(220,38,38,.4);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.problem:hover::before{transform:scaleX(1)}
+.problem__num{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--red);opacity:.18;position:absolute;top:18px;right:22px}
+.problem__icon{width:46px;height:46px;color:var(--red);margin-bottom:22px}
+.problem__title{font-family:'Bebas Neue',sans-serif;font-size:27px;letter-spacing:0.02em;color:var(--cream);margin-bottom:14px;line-height:1.05}
+.problem__body{font-size:15px;line-height:1.6;color:rgba(255,251,240,.7)}
+
+/* ---------- SOLUTION (Named System) ---------- */
+.solution{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media(min-width:980px){.solution{grid-template-columns:.95fr 1.05fr;gap:72px}}
+.solution__sys{display:inline-flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.24em;text-transform:uppercase;color:var(--yellow);margin-bottom:18px;padding:8px 14px;border:1px solid rgba(251,191,36,.4);border-radius:2px;background:rgba(251,191,36,.05)}
+.solution__name{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,112px);line-height:0.85;letter-spacing:0.01em;color:var(--cream);margin-bottom:20px}
+.solution__name .deg{color:var(--red);text-shadow:6px 6px 0 var(--yellow)}
+.solution__lead{font-size:18px;line-height:1.6;color:rgba(255,251,240,.85);margin-bottom:36px;font-weight:500}
+.solution__lead .hl{color:var(--yellow);font-weight:700}
+.pillars{display:flex;flex-direction:column;gap:18px}
+.pillar{display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--black-2);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;transition:transform .35s ease,border-color .35s,background .35s}
+.pillar:hover{transform:translateX(6px);border-left-color:var(--yellow);background:#171717}
+.pillar__icon{width:44px;height:44px;flex-shrink:0;color:var(--yellow);padding:8px;background:rgba(251,191,36,.08);border-radius:4px}
+.pillar__body h4{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em;color:var(--cream);margin-bottom:6px;line-height:1.1}
+.pillar__body p{font-size:14px;line-height:1.55;color:rgba(255,251,240,.72)}
+.solution__visual{position:relative}
+.solution__img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5);display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.solution__visual:hover .solution__img{transform:scale(1.02)}
+.solution__badge{position:absolute;top:20px;left:20px;background:var(--black);color:var(--yellow);padding:14px 18px;border-radius:4px;border:2px solid var(--yellow);box-shadow:5px 5px 0 var(--red);text-align:center;transform:rotate(-4deg);animation:float-badge 7s ease-in-out infinite;z-index:2}
+.solution__badge b{font-family:'Bebas Neue',sans-serif;font-size:38px;display:block;line-height:1;color:var(--yellow)}
+.solution__badge span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--cream);opacity:.7}
+.solution__stamp{position:absolute;bottom:-22px;right:-8px;background:var(--lettuce);color:var(--cream);width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--cream);transform:rotate(-12deg);box-shadow:0 12px 28px rgba(0,0,0,.4);animation:float-stamp 8s ease-in-out infinite;z-index:2}
+.solution__stamp b{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:.9;letter-spacing:0.04em}
+.solution__stamp span{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-top:3px}
+@keyframes float-badge{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-8px)}}
+@keyframes float-stamp{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-12deg) translateY(8px)}}
+
+/* ---------- VALUE STACK ---------- */
+.vstack-wrap{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+@media(min-width:980px){.vstack-wrap{grid-template-columns:1.1fr .9fr;gap:64px}}
+.vstack{background:var(--paper);border:2px solid var(--black);border-radius:8px;overflow:hidden;box-shadow:14px 14px 0 var(--red)}
+.vstack__head{background:var(--black);color:var(--cream);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-d)}
+.vstack__head h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.04em;color:var(--yellow)}
+.vstack__head span{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,251,240,.55)}
+.vstack__list{list-style:none}
+.vstack__item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px dashed rgba(10,10,10,.14);transition:background .3s}
+.vstack__item:last-of-type{border-bottom:none}
+.vstack__item:hover{background:rgba(251,191,36,.12)}
+.vstack__item-name{display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px;color:var(--black)}
+.vstack__item-name svg{width:22px;height:22px;color:var(--red);flex-shrink:0}
+.vstack__item-name small{display:block;font-weight:400;font-size:12px;color:rgba(10,10,10,.58);font-family:'Space Mono',monospace}
+.vstack__item-price{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--black);letter-spacing:0.02em;white-space:nowrap}
+.vstack__item.bonus{background:rgba(63,163,77,.1)}
+.vstack__item.bonus .vstack__item-price{color:var(--lettuce-2)}
+.vstack__total{background:var(--black);color:var(--cream);padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vstack__total-lbl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,251,240,.6)}
+.vstack__total-old{font-size:16px;color:rgba(255,251,240,.4);text-decoration:line-through;margin-right:10px}
+.vstack__total-now{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--yellow);line-height:1;letter-spacing:0.02em}
+.vstack__side{text-align:center}
+.vstack__side h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5.5vw,64px);line-height:0.9;color:var(--black);margin-bottom:18px}
+.vstack__side h3 .y{color:var(--red)}
+.vstack__side p{font-size:16px;color:rgba(10,10,10,.72);margin-bottom:26px;max-width:380px;margin-left:auto;margin-right:auto}
+.vstack__paytag{display:inline-flex;align-items:center;gap:12px;background:var(--lettuce);color:var(--cream);padding:14px 22px;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.06em;box-shadow:5px 5px 0 var(--black);transition:transform .25s,box-shadow .25s}
+.vstack__paytag:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--black)}
+.vstack__paytag svg{width:26px;height:26px}
+
+/* ---------- GUARANTEE ---------- */
+.guarantee{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:820px;margin:0 auto;padding:64px 32px 56px;background:var(--black-2);border:2px solid var(--yellow);border-radius:8px;position:relative;box-shadow:12px 12px 0 var(--red)}
+.guarantee__seal{position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:84px;height:84px;background:var(--yellow);color:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid var(--black);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.guarantee__seal svg{width:42px;height:42px}
+.guarantee__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.6vw,52px);line-height:0.95;color:var(--yellow);margin:18px 0 18px;letter-spacing:0.02em}
+.guarantee__body{font-size:17px;line-height:1.6;color:rgba(255,251,240,.82);max-width:600px}
+.guarantee__body strong{color:var(--cream)}
+
+/* ---------- MENU ---------- */
+.menu-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:620px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.menu-card{background:var(--black-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),border-color .4s,box-shadow .4s;position:relative;display:flex;flex-direction:column}
+.menu-card:hover{transform:translateY(-8px);border-color:var(--red);box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.menu-card__imgwrap{position:relative;overflow:hidden}
+.menu-card__img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.menu-card:hover .menu-card__img{transform:scale(1.06)}
+.menu-card__tag{position:absolute;top:14px;left:14px;background:var(--red);color:var(--cream);padding:6px 12px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;border-radius:2px;z-index:2;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.menu-card__tag.gold{background:var(--yellow);color:var(--black)}
+.menu-card__tag.green{background:var(--lettuce);color:var(--cream)}
+.menu-card__body{padding:22px 22px 26px;display:flex;flex-direction:column;flex:1}
+.menu-card__name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.03em;color:var(--cream);line-height:1.05;margin-bottom:8px}
+.menu-card__desc{font-size:13px;line-height:1.5;color:rgba(255,251,240,.64);margin-bottom:16px;min-height:39px}
+.menu-card__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px dashed var(--line-d);padding-top:16px;margin-top:auto}
+.menu-card__price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--yellow);letter-spacing:0.02em}
+.menu-card__kcal{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,251,240,.55)}
+
+/* ---------- SCHEDULE + COUNTER ---------- */
+.schedule{display:grid;grid-template-columns:1fr;gap:36px}
+@media(min-width:980px){.schedule{grid-template-columns:1.3fr .7fr;gap:48px;align-items:start}}
+.schedule__list{display:flex;flex-direction:column;gap:10px}
+.sched-row{display:grid;grid-template-columns:90px 1fr auto;gap:16px;align-items:center;padding:18px 20px;background:var(--black-2);border:1px solid var(--line);border-left:4px solid var(--line-d);border-radius:4px;transition:all .35s}
+.sched-row:hover{border-left-color:var(--yellow);background:#171717}
+.sched-row.today{border-left-color:var(--lettuce);background:rgba(63,163,77,.08);border-color:rgba(63,163,77,.3);box-shadow:0 0 24px rgba(63,163,77,.12)}
+.sched-row.today .sched-row__day{color:var(--lettuce)}
+.sched-day{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.04em;color:var(--cream);line-height:1}
+.sched-day small{display:inline-flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lettuce);margin-top:5px;font-weight:700;background:rgba(63,163,77,.15);border:1px solid rgba(63,163,77,.45);border-radius:2px;padding:2px 7px}
+.sched-loc{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,251,240,.82)}
+.sched-loc svg{width:18px;height:18px;color:var(--red);flex-shrink:0}
+.sched-loc small{display:block;font-family:'Space Mono',monospace;font-size:10px;color:rgba(255,251,240,.55);letter-spacing:0.08em}
+.sched-hr{font-family:'Space Mono',monospace;font-size:13px;color:var(--yellow);font-weight:700;text-align:right;white-space:nowrap}
+.sched-now{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lettuce);margin-bottom:24px;padding:8px 14px;border:1px solid rgba(63,163,77,.4);border-radius:2px;background:rgba(63,163,77,.08);width:max-content}
+.sched-now .dot{width:8px;height:8px;background:var(--lettuce);border-radius:50%;box-shadow:0 0 10px var(--lettuce);animation:pulse-live 1.4s infinite}
+.sched-now.closed{color:var(--red);border-color:rgba(220,38,38,.4);background:rgba(220,38,38,.07)}
+.sched-now.closed .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+.counter-card{background:var(--black-2);border:2px solid var(--red);border-radius:8px;padding:36px 28px;text-align:center;position:relative;overflow:hidden;box-shadow:8px 8px 0 var(--yellow)}
+.counter-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(220,38,38,.18) 0%,transparent 60%);pointer-events:none}
+.counter-card__lbl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px;position:relative}
+.counter-card__num{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,92px);line-height:1;color:var(--cream);letter-spacing:0.02em;position:relative;margin-bottom:6px}
+.counter-card__sub{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,251,240,.55);position:relative}
+.counter-card__live{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lettuce);position:relative}
+.counter-card__live .dot{width:7px;height:7px;background:var(--lettuce);border-radius:50%;box-shadow:0 0 8px var(--lettuce);animation:pulse-live 1.4s infinite}
+
+/* ---------- COUNTDOWN (URGENCY) ---------- */
+.urgency{position:relative;overflow:hidden}
+.urgency::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,transparent,transparent 28px,rgba(0,0,0,.08) 28px,rgba(0,0,0,.08) 30px);pointer-events:none}
+.urgency__inner{position:relative;display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media(min-width:920px){.urgency__inner{grid-template-columns:1fr 1fr;gap:56px}}
+.urgency__copy h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,76px);line-height:0.88;color:var(--cream);margin-bottom:18px;letter-spacing:0.01em}
+.urgency__copy h3 .y{color:var(--black);text-shadow:5px 5px 0 var(--cream)}
+.urgency__copy p{font-size:17px;line-height:1.6;color:rgba(255,251,240,.92);margin-bottom:24px;font-weight:500}
+.urgency__copy p strong{color:var(--black)}
+.urgency__fineprint{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(255,251,240,.75);text-transform:uppercase}
+.countdown{background:var(--black);border-radius:8px;padding:36px 28px;border:3px solid var(--black);box-shadow:10px 10px 0 var(--cream)}
+.countdown__lbl{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--yellow);text-align:center;margin-bottom:22px}
+.countdown__grid{display:flex;align-items:center;justify-content:center;gap:6px}
+.cd-unit{background:var(--black-2);border:1px solid var(--line-d);border-radius:4px;padding:18px 4px;text-align:center;flex:1;min-width:0}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5.4vw,56px);line-height:1;color:var(--yellow);letter-spacing:0.02em}
+.cd-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,251,240,.55);margin-top:6px}
+.cd-sep{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,4vw,40px);color:var(--yellow);opacity:.7;animation:blink-sep 1s steps(2,start) infinite;flex-shrink:0;transform:translateY(-6px)}
+@keyframes blink-sep{50%{opacity:.2}}
+.countdown__price{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line-d)}
+.countdown__price-old{font-size:18px;color:rgba(255,251,240,.4);text-decoration:line-through}
+.countdown__price-now{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--cream);line-height:1}
+
+/* ---------- GALLERY ---------- */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;max-width:920px;margin:0 auto}
+@media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr);gap:30px}}
+.polaroid{background:var(--cream);padding:12px 12px 44px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;position:relative;margin:8px 2px;will-change:transform}
+.polaroid::before{content:'';position:absolute;top:-13px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-2.5deg);background:rgba(250,222,150,.55);border:1px solid rgba(217,119,6,.18);box-shadow:0 3px 8px rgba(0,0,0,.22);z-index:2}
+.polaroid:nth-child(1){transform:rotate(-3deg)}
+.polaroid:nth-child(2){transform:rotate(2.5deg)}
+.polaroid:nth-child(3){transform:rotate(-2deg)}
+.polaroid:nth-child(4){transform:rotate(3deg)}
+.polaroid:nth-child(5){transform:rotate(-2.5deg)}
+.polaroid:nth-child(6){transform:rotate(2deg)}
+.polaroid:hover{transform:rotate(0) translateY(-10px) scale(1.04);box-shadow:0 30px 60px rgba(0,0,0,.6);z-index:5}
+.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--black-2)}
+.polaroid__cap{position:absolute;bottom:11px;left:0;right:0;text-align:center;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--black);font-weight:700}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{background:var(--black-2);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:var(--red)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;text-align:left;padding:22px 26px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.03em;color:var(--cream);line-height:1.15;transition:color .25s}
+.faq-q:hover{color:var(--yellow)}
+.faq-q .ico{width:24px;height:24px;color:var(--yellow);flex-shrink:0;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+.faq-a__inner{padding:0 26px 24px;font-size:15px;line-height:1.65;color:rgba(255,251,240,.74)}
+
+/* ---------- FORM ---------- */
+.form-card{max-width:680px;margin:0 auto;background:var(--black-2);border:2px solid var(--line-d);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.form-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line-d)}
+.form-tab{padding:20px 16px;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.05em;color:rgba(255,251,240,.45);border-bottom:3px solid transparent;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.form-tab svg{width:22px;height:22px}
+.form-tab:hover{color:rgba(255,251,240,.75)}
+.form-tab.active{color:var(--yellow);border-bottom-color:var(--red);background:rgba(220,38,38,.06)}
+.form-body{padding:32px 28px}
+@media(min-width:600px){.form-body{padding:40px 36px}}
+.form-pane{display:none}
+.form-pane.active{display:block;animation:fadePane .4s ease}
+@keyframes fadePane{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.form-row{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+@media(min-width:560px){.form-row.two{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+.field label .req{color:var(--red)}
+.field input,.field select,.field textarea{background:var(--black);border:1px solid var(--line-d);border-radius:4px;padding:14px 16px;color:var(--cream);font-size:15px;font-weight:500;transition:border-color .3s,box-shadow .3s;width:100%}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,251,240,.35)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23FBBF24' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px;cursor:pointer}
+.field select option{background:var(--black);color:var(--cream)}
+.field textarea{resize:vertical;min-height:90px}
+.form-cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:8px;padding:20px 22px;background:var(--lettuce);color:var(--cream);font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.06em;border-radius:6px;border:2px solid var(--cream);box-shadow:6px 6px 0 var(--red);transition:transform .25s,box-shadow .25s,background .25s}
+.form-cta:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--red);background:var(--lettuce-2)}
+.form-cta:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--red)}
+.form-cta svg{width:26px;height:26px;flex-shrink:0}
+.form-micro{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,251,240,.58);text-align:center;flex-wrap:wrap}
+.form-micro .sep{color:var(--red)}
+.form-note{text-align:center;margin-top:20px;font-size:13px;color:rgba(255,251,240,.55)}
+
+/* ---------- FOOTER ---------- */
+.footer{background:#060606;color:var(--cream);padding:64px 0 32px;border-top:3px solid var(--red)}
+.footer__top{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:48px}
+@media(min-width:760px){.footer__top{grid-template-columns:1.4fr 1fr 1fr;gap:48px}}
+.footer__brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:0.06em;color:var(--cream)}
+.footer__brand svg{width:32px;height:32px;color:var(--yellow)}
+.footer__desc{font-size:14px;line-height:1.6;color:rgba(255,251,240,.58);max-width:340px}
+.footer__col h5{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:18px;font-weight:700}
+.footer__col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer__col li{font-size:14px;color:rgba(255,251,240,.62);display:flex;align-items:center;gap:10px}
+.footer__col li svg{width:16px;height:16px;color:var(--red);flex-shrink:0}
+.footer__bottom{padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:space-between;text-align:center}
+@media(min-width:640px){.footer__bottom{flex-direction:row;text-align:left}}
+.footer__bottom p{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:rgba(255,251,240,.42)}
+.footer__bottom .made{color:var(--red)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}
+.reveal.d5{transition-delay:.40s}
+.no-js .reveal,.no-IO .reveal{opacity:1;transform:none}
+
+/* ---------- MOBILE TWEAKS ---------- */
+@media(max-width:560px){
+  .hero{padding:120px 0 70px}
+  .hero__tag1{width:92px;height:92px;top:10px;right:-8px}
+  .hero__tag1 .big{font-size:27px}
+  .hero__tag1 .sm{font-size:7px}
+  .hero__tag2{left:-6px;font-size:10px;bottom:88px}
+  .hero__count{right:8px;bottom:-18px;padding:12px 16px}
+  .hero__count-num{font-size:30px}
+  .guarantee{padding:64px 22px 44px}
+  .vstack__item{padding:16px 18px}
+  .vstack__head{padding:16px 18px}
+  .vstack__total{padding:18px}
+  .form-cta{font-size:22px;padding:18px}
+  .sched-row{grid-template-columns:78px 1fr;gap:10px}
+  .sched-hr{grid-column:2;text-align:left;margin-top:4px}
+  .solution__stamp{right:2px;width:104px;height:104px}
+  .solution__badge{top:12px;left:12px;padding:10px 14px}
+  .solution__badge b{font-size:30px}
+  .polaroid{padding:10px 10px 40px}
+  .polaroid__cap{font-size:9px;bottom:9px}
+}
+
+/* reduce motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .marquee__track{animation:none!important;transform:none}
+  .cd-sep{animation:none!important;opacity:.7}
+}
+</style>
+</head>
+<body class="no-js">
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollBar"></div></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="brand" aria-label="Brasa Callejera — inicio">
+      <svg class="brand__flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5c.4 3-1.4 4.3-2.9 5.6-1.4 1.2-2.7 2.3-2.7 4.4 0 .7.2 1.4.5 2-1-.7-1.7-1.9-1.7-3.4 0-1.4.6-2.4 1.2-3.4.6-1 1.2-2 1.2-3.4 0-1.1-.5-2.1-.9-2.8 1.5.4 2.7 1.4 3.6 2.6.5-1.5.5-3.1.1-4.6 1.7.8 3 2.2 3.7 4 .4-1 .5-2.1.4-3.2 1.8 1.4 2.5 3.7 2.5 5.7 0 3-1.7 5.2-3.4 7.2.5-.9.7-2 .7-3 0-2.6-1.5-4.4-2.5-6.4-.6 1.3-1.6 2.4-2.9 3 .9-1.2 1.5-2.6 1.5-4.1-.4-.5-.9-.9-1.3-1.2zM12 23c4.4 0 8-2.9 8-7 0-2.2-1.1-3.9-2.3-5.3-.2 1.4-.9 2.5-1.9 3.3.5-1.4.5-2.9-.2-4.3-.7 1.6-2 2.7-3.3 3.6-1.3.9-2.3 1.7-2.3 3.2 0 .8.3 1.5.8 2-.6-.2-1.2-.7-1.5-1.4-.4.7-.6 1.5-.6 2.4 0 3.5 3.2 6.5 7.3 6.5z"/></svg>
+      <span>BRASA CALLEJERA<small>SMASH BURGER · EST. 2019</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones de la página">
+      <a href="#menu">MENÚ</a>
+      <a href="#horario">HORARIO</a>
+      <a href="#galeria">GALERÍA</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__right">
+      <div class="nav__status" id="navStatus">
+        <span class="dot"></span>
+        <span class="lbl-full" id="navStatusText">ABIERTO AHORA</span>
+        <span class="lbl-short" id="navStatusTextShort">ABIERTO</span>
+      </div>
+      <a href="#pedir" class="nav__cta">PEDIR</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <span class="hero__eyebrow reveal"><span class="dot"></span> FOOD TRUCK · DESDE 2019</span>
+      <h1 class="hero__title reveal d1">
+        <span class="l1">SMASH</span>
+        <span class="l2">BURGER</span>
+        <span class="l3">DOBLE · 260°C</span>
+      </h1>
+      <p class="hero__sub reveal d2">
+        Patties aplastados en plancha a <span class="hl">260°C</span>. Queso americano fundido. Pan brioche tostado en mantequilla. <strong>Servido en 8 minutos</strong> o te invitamos los toppings. Pide por WhatsApp y <span class="hl">paga al recibir</span>.
+      </p>
+      <div class="hero__meta reveal d3">
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">260°C</span>
+          <span class="hero__meta-lbl">Plancha</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">8'</span>
+          <span class="hero__meta-lbl">Lista</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num" id="heroServed">12,400</span>
+          <span class="hero__meta-lbl">Servidas</span>
+        </div>
+      </div>
+      <div class="hero__scrollcue reveal d4">
+        <span class="line"></span> Desliza · la costra te espera
+      </div>
+    </div>
+    <div class="hero__visual reveal d2">
+      <img class="hero__img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&h=1100&fit=crop&q=80" alt="Smash burger doble con queso fundido sobre pan brioche tostado" fetchpriority="high" />
+      <div class="hero__tag1"><span class="big">$8.50</span><span class="sm">Smash<br>doble</span></div>
+      <div class="hero__tag2">PAGAS AL RECIBIR</div>
+      <div class="hero__count">
+        <div class="hero__count-num" id="heroCount">12,400</div>
+        <div class="hero__count-lbl">Burgers servidas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marqueeTrack">
+    <span class="marquee__item">SMASH DOBLE $8.50</span>
+    <span class="marquee__item alt">260°C DE COSTRA</span>
+    <span class="marquee__item">PAGA AL RECIBIR</span>
+    <span class="marquee__item alt">8 MIN O TOPPINGS GRATIS</span>
+    <span class="marquee__item">CARNE ANGUS NUNCA CONGELADA</span>
+    <span class="marquee__item alt">PIDE POR WHATSAPP</span>
+    <span class="marquee__item">SMASH DOBLE $8.50</span>
+    <span class="marquee__item alt">260°C DE COSTRA</span>
+    <span class="marquee__item">PAGA AL RECIBIR</span>
+    <span class="marquee__item alt">8 MIN O TOPPINGS GRATIS</span>
+    <span class="marquee__item">CARNE ANGUS NUNCA CONGELADA</span>
+    <span class="marquee__item alt">PIDE POR WHATSAPP</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section section--dark" id="problema">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">El problema de la calle</span>
+      <h2 class="section__title reveal d1">La comida rápida <span class="strike">rápida</span><br>no debería saber a <span class="accent">cartón</span>.</h2>
+      <p class="section__sub reveal d2">Si has comido una burger últimamente y te dejó igual, esto te va a doler un poco. Pero también te va a explicar por qué hacemos lo que hacemos.</p>
+    </div>
+    <div class="problems">
+      <article class="problem reveal d1">
+        <span class="problem__num">01</span>
+        <svg class="problem__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 4l1.5 4M16 4l1.5 4M7 20l1.5-4M16 20l1.5-4" opacity=".5"/></svg>
+        <h3 class="problem__title">Las burgers de cadena saben a cartón.</h3>
+        <p class="problem__body">Carne finita, pan del supermercado, queso que no es queso. Pagas $12 por algo que no te deja satisfecho —y que sabes que podría ser mucho mejor.</p>
+      </article>
+      <article class="problem reveal d2">
+        <span class="problem__num">02</span>
+        <svg class="problem__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        <h3 class="problem__title">La comida callejera de siempre es aburrida.</h3>
+        <p class="problem__body">Mismos perros calientes, mismas arepas, misma comida sin alma. Quieres algo que te sorprenda, no lo de siempre. Algo que valga la pena contarle a alguien.</p>
+      </article>
+      <article class="problem reveal d3">
+        <span class="problem__num">03</span>
+        <svg class="problem__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        <h3 class="problem__title">Pides comida y tarda una eternidad.</h3>
+        <p class="problem__body">Pides, esperas 30 minutos, te traen algo tibio. La comida rápida no debería tardar tanto. La palabra "rápida" debería significar algo de verdad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section section--darker" id="sistema">
+  <div class="wrap">
+    <div class="solution">
+      <div class="solution__copy">
+        <span class="solution__sys reveal"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.5c.4 3-1.4 4.3-2.9 5.6-1.4 1.2-2.7 2.3-2.7 4.4 0 3.8 3.6 7 8 7s8-3.2 8-7c0-3-1.7-5.2-3.4-7.2.5.9.7 2 .7 3 0-2.6-1.5-4.4-2.5-6.4-.6 1.3-1.6 2.4-2.9 3 .9-1.2 1.5-2.6 1.5-4.1-.4-.5-.9-.9-1.3-1.2-.4-.7-.9-1.2-1.3-1.5z"/></svg> NAMED SYSTEM</span>
+        <h2 class="solution__name reveal d1">SMASH<br>DOBLE<br><span class="deg">260°C</span></h2>
+        <p class="solution__lead reveal d2">No es una burger cualquiera. Es un sistema de <span class="hl">3 pasos</span> que garantiza una costra caramelizada, carne jugosa y un tiempo de entrega que cumplimos —o pagamos los toppings.</p>
+        <div class="pillars">
+          <div class="pillar reveal d2">
+            <div class="pillar__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 1.5c.4 3-1.4 4.3-2.9 5.6-1.4 1.2-2.7 2.3-2.7 4.4 0 3.8 3.6 7 8 7s8-3.2 8-7c0-3-1.7-5.2-3.4-7.2.5.9.7 2 .7 3 0-2.6-1.5-4.4-2.5-6.4-.6 1.3-1.6 2.4-2.9 3 .9-1.2 1.5-2.6 1.5-4.1-.4-.5-.9-.9-1.3-1.2-.4-.7-.9-1.2-1.3-1.5z"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h4>Pilar 1 · Plancha a 260°C</h4>
+              <p>Temperatura exacta para sellar la carne en segundos. Costra caramelizada por fuera, jugo sellado por dentro. Sin esta temperatura, no hay smash —hay tortilla.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d3">
+            <div class="pillar__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 011 1v0a7 7 0 01-7 7h-4a7 7 0 01-7-7v0a1 1 0 011-1z"/><path d="M5 11c0-2 1-3 3-3M19 11c0-2-1-3-3-3M9 8V5M15 8V5"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h4>Pilar 2 · 90g × 2 de carne Angus</h4>
+              <p>Nunca congelada. Molida en el día, formada a mano y aplastada en plancha al momento. Angus por su marmoleo —grasa que se funde y sabor que se queda.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d4">
+            <div class="pillar__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            </div>
+            <div class="pillar__body">
+              <h4>Pilar 3 · 8 minutos o toppings gratis</h4>
+              <p>Reloj que corre desde que confirmas el pedido. Si pasa de 8 minutos, los toppings extra van por nuestra cuenta. Sin preguntas, sin disculpas raras.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="solution__visual reveal d2">
+        <img class="solution__img" src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=900&h=900&fit=crop&q=80" alt="Smash burger doble con queso americano fundido y pan brioche" loading="lazy" />
+        <div class="solution__badge">
+          <b>260°</b>
+          <span>PLANCHA</span>
+        </div>
+        <div class="solution__stamp">
+          <b>8 MIN</b>
+          <span>o toppings<br>gratis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STACK -->
+<section class="section section--cream" id="valor">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">Value stack</span>
+      <h2 class="section__title reveal d1">Lo que recibes por <span class="accent">$8.50</span></h2>
+      <p class="section__sub reveal d2">Desglose honesto de lo que entra en tu Smash Doble. Suma lo que vale cada cosa. Vas a entender por qué el precio tiene sentido.</p>
+    </div>
+    <div class="vstack-wrap">
+      <div class="vstack reveal d1">
+        <div class="vstack__head">
+          <h3>SMASH DOBLE</h3>
+          <span>combo completo</span>
+        </div>
+        <ul class="vstack__list">
+          <li class="vstack__item">
+            <div class="vstack__item-name">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 011 1v0a7 7 0 01-7 7h-4a7 7 0 01-7-7v0a1 1 0 011-1z"/><path d="M5 11c0-2 1-3 3-3M19 11c0-2-1-3-3-3"/></svg>
+              <div>Smash Doble<small>2× Angus 90g aplastados</small></div>
+            </div>
+            <span class="vstack__item-price">$8.50</span>
+          </li>
+          <li class="vstack__item">
+            <div class="vstack__item-name">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg>
+              <div>Queso americano<small>fundido sobre la carne</small></div>
+            </div>
+            <span class="vstack__item-price">$1.00</span>
+          </li>
+          <li class="vstack__item">
+            <div class="vstack__item-name">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v4H4z"/><path d="M6 11v6M18 11v6M4 17h16"/></svg>
+              <div>Pan brioche<small>tostado en mantequilla</small></div>
+            </div>
+            <span class="vstack__item-price">$1.50</span>
+          </li>
+          <li class="vstack__item">
+            <div class="vstack__item-name">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 8 5 11 5 15a7 7 0 0014 0c0-4-3-7-7-13z"/></svg>
+              <div>Salsa de la casa<small>receta secreta del truck</small></div>
+            </div>
+            <span class="vstack__item-price">$0.50</span>
+          </li>
+          <li class="vstack__item bonus">
+            <div class="vstack__item-name">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <div>Listo en 8 min<small>o toppings gratis</small></div>
+            </div>
+            <span class="vstack__item-price">$0.00</span>
+          </li>
+        </ul>
+        <div class="vstack__total">
+          <span class="vstack__total-lbl">Valor total · pagas</span>
+          <span><span class="vstack__total-old">$11.50</span><span class="vstack__total-now">$8.50</span></span>
+        </div>
+      </div>
+      <div class="vstack__side reveal d2">
+        <h3>PAGAS<br><span class="y">$8.50</span><br>AL RECIBIR</h3>
+        <p>No te pedimos tarjeta. No te pedimos anticipo. Pides por WhatsApp, recoges tu burger caliente y pagas ahí. Así de simple.</p>
+        <span class="vstack__paytag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          PAGAS AL RECIBIR
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section section--dark" id="garantia">
+  <div class="wrap">
+    <div class="section__head" style="margin-bottom:56px">
+      <span class="section__eyebrow reveal">La garantía</span>
+      <h2 class="section__title reveal d1">Si tardamos, <span class="accent">pagamos nosotros</span>.</h2>
+    </div>
+    <div class="guarantee reveal d2">
+      <div class="guarantee__seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+      </div>
+      <h3 class="guarantee__title">8 MINUTOS<br>O TOPPINGS GRATIS</h3>
+      <p class="guarantee__body">Si tardamos <strong>más de 8 minutos</strong> en preparar tu pedido desde que lo confirmamos, te invitamos los toppings extra. <strong>Sin preguntas.</strong> Sin necesidad de reclamar fuerte, sin esperar al gerente. Lo ves, lo señalas, y se aplica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section section--darker" id="menu">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">El menú</span>
+      <h2 class="section__title reveal d1">No solo <span class="accent">smash</span>.<br>Pero el smash manda.</h2>
+      <p class="section__sub reveal d2">Seis opciones. Cada una con la misma plancha, la misma carne y el mismo reloj de 8 minutos corriendo.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card reveal d1">
+        <div class="menu-card__imgwrap">
+          <span class="menu-card__tag gold">ESTRELLA</span>
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=600&h=600&fit=crop&q=80" alt="Smash burger doble con queso americano fundido" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Smash Doble</h3>
+          <p class="menu-card__desc">2× Angus 90g, queso americano, pan brioche, salsa de la casa.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$8.50</span>
+            <span class="menu-card__kcal">~620 KCAL</span>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d2">
+        <div class="menu-card__imgwrap">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop&q=80" alt="Smash burger clásica con queso fundido" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Smash Clásica</h3>
+          <p class="menu-card__desc">1× Angus 90g, queso, pan brioche. Para los días de menos hambre.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$6.00</span>
+            <span class="menu-card__kcal">~420 KCAL</span>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d3">
+        <div class="menu-card__imgwrap">
+          <span class="menu-card__tag green">POLLO</span>
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=600&h=600&fit=crop&q=80" alt="Crispy chicken burger crujiente" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Crispy Chicken</h3>
+          <p class="menu-card__desc">Muslo marinado 12h, empanizado crujiente, col slaw, salsa picante.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$7.50</span>
+            <span class="menu-card__kcal">~580 KCAL</span>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d1">
+        <div class="menu-card__imgwrap">
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&h=600&fit=crop&q=80" alt="Patatas fritas crujientes de doble fritura" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Patatas Clásicas</h3>
+          <p class="menu-card__desc">Cortadas en el día, doble fritura, sal de la casa.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$3.00</span>
+            <span class="menu-card__kcal">~380 KCAL</span>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d2">
+        <div class="menu-card__imgwrap">
+          <span class="menu-card__tag">CARGADAS</span>
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1639024471283-03518883512d?w=600&h=600&fit=crop&q=80" alt="Loaded fries con queso fundido y bacon" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Loaded Fries</h3>
+          <p class="menu-card__desc">Patatas, queso fundido, bacon crocante, cebollín, salsa de la casa.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$5.50</span>
+            <span class="menu-card__kcal">~640 KCAL</span>
+          </div>
+        </div>
+      </article>
+      <article class="menu-card reveal d3">
+        <div class="menu-card__imgwrap">
+          <span class="menu-card__tag gold">COMBO</span>
+          <img class="menu-card__img" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&h=600&fit=crop&q=80" alt="Combo de smash burger con patatas fritas" loading="lazy" />
+        </div>
+        <div class="menu-card__body">
+          <h3 class="menu-card__name">Combo Brasa</h3>
+          <p class="menu-card__desc">Smash Doble + patatas + bebida. El combo que la gente repite.</p>
+          <div class="menu-card__foot">
+            <span class="menu-card__price">$11.00</span>
+            <span class="menu-card__kcal">AHORRA $1.00</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE + COUNTER -->
+<section class="section section--dark" id="horario">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">Dónde y cuándo</span>
+      <h2 class="section__title reveal d1">Esta semana <span class="accent">estamos aquí</span></h2>
+      <p class="section__sub reveal d2">El truck se mueve todos los días. Este es el horario fijo de la semana. Hoy se marca solo.</p>
+    </div>
+    <div class="schedule">
+      <div>
+        <div class="sched-now reveal" id="schedNow">
+          <span class="dot"></span> <span id="schedNowText">Consulta el horario de la semana</span>
+        </div>
+        <div class="schedule__list" id="schedList">
+          <div class="sched-row" data-jsday="2">
+            <div class="sched-day">Martes</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Av. Reforma 123 (frente al parque)<small>Centro</small></span></div>
+            <div class="sched-hr">12:00 – 22:00</div>
+          </div>
+          <div class="sched-row" data-jsday="3">
+            <div class="sched-day">Miércoles</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Plaza las Américas, calle lateral<small>Norte</small></span></div>
+            <div class="sched-hr">12:00 – 22:00</div>
+          </div>
+          <div class="sched-row" data-jsday="4">
+            <div class="sched-day">Jueves</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Estación Metro Bellas Artes<small>Centro</small></span></div>
+            <div class="sched-hr">12:00 – 22:00</div>
+          </div>
+          <div class="sched-row" data-jsday="5">
+            <div class="sched-day">Viernes</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Mercado Roma, entrada principal<small>Roma</small></span></div>
+            <div class="sched-hr">12:00 – 23:00</div>
+          </div>
+          <div class="sched-row" data-jsday="6">
+            <div class="sched-day">Sábado</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Parque España, esquina food trucks<small>Condesa</small></span></div>
+            <div class="sched-hr">11:00 – 23:00</div>
+          </div>
+          <div class="sched-row" data-jsday="0">
+            <div class="sched-day">Domingo</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Feria de food trucks, Av. Insurgentes<small>Sur</small></span></div>
+            <div class="sched-hr">11:00 – 21:00</div>
+          </div>
+          <div class="sched-row" data-jsday="1">
+            <div class="sched-day">Lunes</div>
+            <div class="sched-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Cerrado — descanso del truck<small>—</small></span></div>
+            <div class="sched-hr">Cerrado</div>
+          </div>
+        </div>
+      </div>
+      <div class="counter-card reveal d2">
+        <div class="counter-card__lbl">BURGERS SERVIDAS</div>
+        <div class="counter-card__num" id="bigCount">12,400</div>
+        <div class="counter-card__sub">desde 2019 · contando</div>
+        <div class="counter-card__live"><span class="dot"></span> CONTADOR EN VIVO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY / COUNTDOWN -->
+<section class="section section--red urgency" id="oferta">
+  <div class="wrap">
+    <div class="urgency__inner">
+      <div class="urgency__copy">
+        <span class="section__eyebrow reveal">Oferta de lanzamiento</span>
+        <h3 class="reveal d1">PRECIO DE<br><span class="y">APERTURA</span><br>SE ACABA.</h3>
+        <p class="reveal d2">Lanzamos el truck en esta zona y queremos que lo pruebes. <strong>$8.50 en vez de $11.50</strong> mientras dure el contador. Cuando llega a cero, vuelve al precio regular.</p>
+        <p class="urgency__fineprint reveal d3">El precio vuelve a $11.50 cuando el contador llega a cero.</p>
+      </div>
+      <div class="countdown reveal d2">
+        <div class="countdown__lbl"><svg style="width:14px;height:14px;vertical-align:-2px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 14.5 14.5"/><path d="M9 2h6M12 2v3"/></svg>La oferta termina en</div>
+        <div class="countdown__grid">
+          <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Días</div></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Horas</div></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Min</div></div>
+          <div class="cd-sep" aria-hidden="true">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Seg</div></div>
+        </div>
+        <div class="countdown__price">
+          <span class="countdown__price-old">$11.50</span>
+          <span class="countdown__price-now">$8.50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section--darker" id="galeria">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">La calle</span>
+      <h2 class="section__title reveal d1">El truck, <span class="accent">la plancha</span>, la gente.</h2>
+      <p class="section__sub reveal d2">Una semana cualquiera con Brasa Callejera. Fotos reales, sin stock.</p>
+    </div>
+    <div class="gallery">
+      <figure class="polaroid reveal d1">
+        <img src="https://images.unsplash.com/photo-1565731423830-6f06f4a2a2c9?w=500&h=500&fit=crop&q=80" alt="Food truck de Brasa Callejera estacionado en la calle" loading="lazy" />
+        <figcaption class="polaroid__cap">EL TRUCK</figcaption>
+      </figure>
+      <figure class="polaroid reveal d2">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=500&fit=crop&q=80" alt="Smash burger recién hecha" loading="lazy" />
+        <figcaption class="polaroid__cap">SMASH DOBLE</figcaption>
+      </figure>
+      <figure class="polaroid reveal d3">
+        <img src="https://images.unsplash.com/photo-1550317138-10000687a72b?w=500&h=500&fit=crop&q=80" alt="Burger doble con queso fundido" loading="lazy" />
+        <figcaption class="polaroid__cap">QUESO FUNDIDO</figcaption>
+      </figure>
+      <figure class="polaroid reveal d1">
+        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&h=500&fit=crop&q=80" alt="Patatas fritas crujientes" loading="lazy" />
+        <figcaption class="polaroid__cap">PATATAS</figcaption>
+      </figure>
+      <figure class="polaroid reveal d2">
+        <img src="https://images.unsplash.com/photo-1639024471283-03518883512d?w=500&h=500&fit=crop&q=80" alt="Loaded fries cargadas con queso y bacon" loading="lazy" />
+        <figcaption class="polaroid__cap">LOADED FRIES</figcaption>
+      </figure>
+      <figure class="polaroid reveal d3">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&h=500&fit=crop&q=80" alt="Combo completo de smash burger con patatas" loading="lazy" />
+        <figcaption class="polaroid__cap">COMBO BRASA</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--dark" id="faq">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">Antes de pedir</span>
+      <h2 class="section__title reveal d1">Preguntas que <span class="accent">todo el mundo</span> hace</h2>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item reveal d1">
+        <button class="faq-q" aria-expanded="false">¿Dónde están hoy?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">El truck se mueve todos los días. Revisa la sección "Esta semana estamos aquí" —ahí está el horario fijo de los 7 días con la ubicación de cada uno. El día de hoy se marca solo para que no tengas que buscarlo.</div></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q" aria-expanded="false">¿Hacen delivery?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">No usamos apps de delivery. El modelo es recogida en el truck: pides por WhatsApp, eliges la hora, llegas y te la entregamos caliente. Así garantizamos los 8 minutos y que la pagues al recibir.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" aria-expanded="false">¿Puedo reservar el truck para un evento?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">Sí. Cumpleaños, eventos de empresa, inauguraciones, matrimonios. Usa la pestaña "Evento" del formulario de abajo y cuéntanos fecha, personas y tipo de evento. Te respondemos por WhatsApp con propuesta y precio.</div></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" aria-expanded="false">¿Tienen opciones sin carne?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">Tenemos el Crispy Chicken como alternativa de carne. Para una opción 100% vegetal, escríbenos por WhatsApp con un día de anticipación y preparamos una smash de lentejas y hongos con la misma costra.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q" aria-expanded="false">¿Aceptan tarjeta?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">Sí. Aceptamos tarjeta (débito y crédito) y efectivo. También pago móvil. Recuerda: pagas al recibir, cuando tienes la burger en la mano.</div></div>
+      </div>
+      <div class="faq-item reveal d3">
+        <button class="faq-q" aria-expanded="false">¿Cuál es el horario?<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+        <div class="faq-a"><div class="faq-a__inner">Martes a domingo, de 12:00 a 22:00. Lunes descansamos (también la plancha necesita su día). Cada día estamos en una ubicación distinta —mira el horario semanal más arriba para saber exactamente dónde.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section section--darker" id="pedir">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__eyebrow reveal">Pide ahora</span>
+      <h2 class="section__title reveal d1">Tu burger, <span class="accent">a un WhatsApp</span>.</h2>
+      <p class="section__sub reveal d2">Completa el formulario. Se abre WhatsApp con tu pedido ya armado. PAGAS AL RECIBIR.</p>
+    </div>
+    <div class="form-card reveal d2">
+      <div class="form-tabs" role="tablist" aria-label="Tipo de solicitud">
+        <button class="form-tab active" role="tab" type="button" aria-selected="true" data-tab="pedido" id="tabPedido" aria-controls="panePedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 011 1v0a7 7 0 01-7 7h-4a7 7 0 01-7-7v0a1 1 0 011-1z"/><path d="M5 11c0-2 1-3 3-3M19 11c0-2-1-3-3-3"/></svg>
+          HACER PEDIDO
+        </button>
+        <button class="form-tab" role="tab" type="button" aria-selected="false" data-tab="evento" id="tabEvento" aria-controls="paneEvento">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          RESERVAR EVENTO
+        </button>
+      </div>
+      <div class="form-body">
+        <!-- PANE: PEDIDO -->
+        <form class="form-pane active" id="panePedido" role="tabpanel" aria-labelledby="tabPedido" onsubmit="return false;">
+          <div class="form-row two">
+            <div class="field">
+              <label for="pNombre">Nombre <span class="req">*</span></label>
+              <input type="text" id="pNombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="field">
+              <label for="pWhats">WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="pWhats" name="whatsapp" placeholder="+52 555 123 4567" required />
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="pPedido">Pedido <span class="req">*</span></label>
+              <select id="pPedido" name="pedido" required>
+                <option value="">Elige tu burger…</option>
+                <option>Smash Doble — $8.50</option>
+                <option>Smash Clásica — $6.00</option>
+                <option>Crispy Chicken — $7.50</option>
+                <option>Combo Brasa — $11.00</option>
+                <option>Patatas Clásicas — $3.00</option>
+                <option>Loaded Fries — $5.50</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pCant">Cantidad <span class="req">*</span></label>
+              <select id="pCant" name="cantidad" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6+">6 o más</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="pHora">Hora de recogida <span class="req">*</span></label>
+              <input type="time" id="pHora" name="hora" required />
+            </div>
+            <div class="field">
+              <label for="pModo">Modo <span class="req">*</span></label>
+              <select id="pModo" name="modo" required>
+                <option value="">Elige…</option>
+                <option>Recoger en el truck</option>
+                <option>Quiero que me esperen</option>
+                <option>No estoy seguro / pregunten</option>
+              </select>
+            </div>
+          </div>
+          <button class="form-cta" id="ctaPedido" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.3-.2-.7-.1-1 .2l-1.2 1.2c-1.8-.9-3.2-2.3-4.1-4.1l1.2-1.2c.3-.3.4-.7.2-1L8.6 5.6c-.2-.4-.7-.5-1.1-.3L4.9 6.7c-.4.2-.6.6-.5 1 .8 4.3 3.6 7.8 7.8 9.1.4.1.8 0 1-.3l1.5-2.5c.3-.5.1-1.1-.4-1.3zM12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+            ENVIAR PEDIDO POR WHATSAPP
+          </button>
+          <div class="form-micro">
+            <span>PAGAS AL RECIBIR</span><span class="sep">·</span><span>TE RESPONDEMOS EN MINUTOS</span>
+          </div>
+        </form>
+        <!-- PANE: EVENTO -->
+        <form class="form-pane" id="paneEvento" role="tabpanel" aria-labelledby="tabEvento" onsubmit="return false;">
+          <div class="form-row two">
+            <div class="field">
+              <label for="eNombre">Nombre <span class="req">*</span></label>
+              <input type="text" id="eNombre" name="evNombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="field">
+              <label for="eWhats">WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="eWhats" name="evWhatsapp" placeholder="+52 555 123 4567" required />
+            </div>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="eTipo">Tipo de evento <span class="req">*</span></label>
+              <select id="eTipo" name="evTipo" required>
+                <option value="">Elige…</option>
+                <option>Cumpleaños</option>
+                <option>Evento de empresa</option>
+                <option>Inauguración</option>
+                <option>Matrimonio</option>
+                <option>Festival / feria</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ePers">Personas <span class="req">*</span></label>
+              <select id="ePers" name="evPersonas" required>
+                <option value="">Elige…</option>
+                <option>20–50</option>
+                <option>50–100</option>
+                <option>100–200</option>
+                <option>200+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="eFecha">Fecha del evento <span class="req">*</span></label>
+              <input type="date" id="eFecha" name="evFecha" required />
+            </div>
+          </div>
+          <button class="form-cta" id="ctaEvento" type="button">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.3-.2-.7-.1-1 .2l-1.2 1.2c-1.8-.9-3.2-2.3-4.1-4.1l1.2-1.2c.3-.3.4-.7.2-1L8.6 5.6c-.2-.4-.7-.5-1.1-.3L4.9 6.7c-.4.2-.6.6-.5 1 .8 4.3 3.6 7.8 7.8 9.1.4.1.8 0 1-.3l1.5-2.5c.3-.5.1-1.1-.4-1.3zM12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+            ENVIAR SOLICITUD POR WHATSAPP
+          </button>
+          <div class="form-micro">
+            <span>PROPUESTA EN 24H</span><span class="sep">·</span><span>SIN COMPROMISO</span>
+          </div>
+        </form>
+        <p class="form-note">Atendido personalmente por el equipo del truck. Sin intermediarios, sin bots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1.5c.4 3-1.4 4.3-2.9 5.6-1.4 1.2-2.7 2.3-2.7 4.4 0 3.8 3.6 7 8 7s8-3.2 8-7c0-3-1.7-5.2-3.4-7.2.5.9.7 2 .7 3 0-2.6-1.5-4.4-2.5-6.4-.6 1.3-1.6 2.4-2.9 3 .9-1.2 1.5-2.6 1.5-4.1-.4-.5-.9-.9-1.3-1.2-.4-.7-.9-1.2-1.3-1.5z"/></svg>
+          BRASA CALLEJERA
+        </div>
+        <p class="footer__desc">Food truck de smash burgers. Patties aplastados a 260°C, carne Angus nunca congelada, pan brioche en mantequilla. Pide por WhatsApp, paga al recibir.</p>
+      </div>
+      <div class="footer__col">
+        <h5>Encuéntranos</h5>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Mar–Dom · 12:00–22:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg> Se mueve cada día · mira el horario</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Lunes cerrado</li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h5>Pide por WhatsApp</h5>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2.6-1.3c-.3-.2-.7-.1-1 .2l-1.2 1.2c-1.8-.9-3.2-2.3-4.1-4.1l1.2-1.2c.3-.3.4-.7.2-1L8.6 5.6c-.2-.4-.7-.5-1.1-.3L4.9 6.7c-.4.2-.6.6-.5 1 .8 4.3 3.6 7.8 7.8 9.1.4.1.8 0 1-.3l1.5-2.5c.3-.5.1-1.1-.4-1.3zM12 2a10 10 0 100 20 10 10 0 000-20z"/></svg> Responde en minutos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Paga al recibir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 011 1v0a7 7 0 01-7 7h-4a7 7 0 01-7-7v0a1 1 0 011-1z"/><path d="M5 11c0-2 1-3 3-3M19 11c0-2-1-3-3-3"/></svg> Smash Doble $8.50</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2024 BRASA CALLEJERA · FOOD TRUCK · DESDE 2019</p>
+      <p class="made">HECHO CON FUEGO · 260°C</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.body.classList.remove('no-js');
+
+  var WHATSAPP_NUMBER = '525555555555'; // demo — cambiar por el número real del truck
+
+  /* ---------- helpers localStorage seguros ---------- */
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+
+  /* ---------- fallback si una imagen no carga ---------- */
+  var IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='800' height='600' fill='%23141414'/%3E%3Ctext x='400' y='290' fill='%23FBBF24' font-family='Arial' font-size='42' font-weight='900' text-anchor='middle' letter-spacing='4'%3EBRASA%3C/text%3E%3Ctext x='400' y='340' fill='%23DC2626' font-family='Arial' font-size='30' font-weight='900' text-anchor='middle' letter-spacing='6'%3ECALLEJERA%3C/text%3E%3C/svg%3E";
+  document.addEventListener('error', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'IMG' && !t.getAttribute('data-fb')){
+      t.setAttribute('data-fb','1');
+      t.src = IMG_FALLBACK;
+    }
+  }, true);
+
+  /* ---------- SCROLL PROGRESS + NAV ---------- */
+  var scrollBar = document.getElementById('scrollBar');
+  var nav = document.getElementById('nav');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var st = window.pageYOffset || document.documentElement.scrollTop;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? (st / h) * 100 : 0;
+      if(scrollBar) scrollBar.style.width = p + '%';
+      if(nav){ if(st > 30) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- REVEAL ON SCROLL (con fallback) ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    document.body.classList.add('no-IO');
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    // Seguridad: si algo visible en el viewport quedó sin revelar tras 2s, se revela
+    setTimeout(function(){
+      reveals.forEach(function(el){
+        if(!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight){
+          el.classList.add('in');
+        }
+      });
+    }, 2000);
+  }
+
+  /* ---------- CONTADOR DE BURGERS (natural) ---------- */
+  var EPOCH = new Date(2024, 0, 1).getTime();
+  var daysSince = Math.max(0, Math.floor((Date.now() - EPOCH) / 86400000));
+  var count = 12400 + daysSince * 7; // ~7 burgers/día desde la época base
+  var heroServed = document.getElementById('heroServed');
+  var heroCount = document.getElementById('heroCount');
+  var bigCount = document.getElementById('bigCount');
+  function fmt(n){ return n.toLocaleString('es-ES'); }
+  function paint(){
+    var f = fmt(count);
+    if(heroServed) heroServed.textContent = f;
+    if(heroCount) heroCount.textContent = f;
+    if(bigCount) bigCount.textContent = f;
+  }
+  paint();
+  function flash(el){
+    if(!el) return;
+    el.classList.remove('count-flash');
+    void el.offsetWidth;
+    el.classList.add('count-flash');
+  }
+  function bump(){
+    if(!document.hidden){
+      count += Math.floor(Math.random() * 2) + 1; // 1..2
+      paint();
+      flash(bigCount);
+      flash(heroCount);
+    }
+    var next = 3200 + Math.floor(Math.random() * 5200); // 3.2s–8.4s
+    setTimeout(bump, next);
+  }
+  setTimeout(bump, 3400);
+
+  /* ---------- HORARIO: HOY + ESTADO ---------- */
+  var today = new Date().getDay(); // 0=Dom,1=Lun,...,6=Sáb
+  var schedList = document.getElementById('schedList');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.sched-row'));
+  var todayRow = null;
+  rows.forEach(function(r){
+    if(parseInt(r.getAttribute('data-jsday'), 10) === today){ todayRow = r; }
+  });
+  if(todayRow){
+    todayRow.classList.add('today');
+    var dayEl = todayRow.querySelector('.sched-day');
+    if(dayEl && !dayEl.querySelector('small')){
+      dayEl.insertAdjacentHTML('beforeend', '<small>HOY</small>');
+    }
+    if(schedList && schedList.firstChild !== todayRow){
+      schedList.insertBefore(todayRow, schedList.firstChild);
+    }
+  }
+  var navStatus = document.getElementById('navStatus');
+  var navStatusText = document.getElementById('navStatusText');
+  var navStatusTextShort = document.getElementById('navStatusTextShort');
+  var schedNow = document.getElementById('schedNow');
+  var schedNowText = document.getElementById('schedNowText');
+
+  var openNow = false;
+  var todayHr = todayRow ? (todayRow.querySelector('.sched-hr').textContent || '') : '';
+  if(todayHr && todayHr.indexOf('Cerrado') === -1){
+    var m = todayHr.match(/(\d+):00\s*[–-]\s*(\d+):00/);
+    if(m){
+      var a = parseInt(m[1], 10);
+      var b = parseInt(m[2], 10);
+      if(b <= a) b += 12;
+      var nowH = new Date().getHours();
+      if(nowH >= a && nowH < b) openNow = true;
+    }
+  }
+  if(navStatus){
+    if(openNow){
+      navStatus.classList.remove('closed');
+      if(navStatusText) navStatusText.textContent = 'ABIERTO AHORA';
+      if(navStatusTextShort) navStatusTextShort.textContent = 'ABIERTO';
+    } else {
+      navStatus.classList.add('closed');
+      if(navStatusText) navStatusText.textContent = 'CERRADO AHORA';
+      if(navStatusTextShort) navStatusTextShort.textContent = 'CERRADO';
+    }
+  }
+  if(schedNow){
+    if(openNow){
+      schedNow.classList.remove('closed');
+      if(schedNowText) schedNowText.textContent = 'ABIERTO HOY · ' + todayHr;
+    } else if(todayHr.indexOf('Cerrado') !== -1){
+      schedNow.classList.add('closed');
+      if(schedNowText) schedNowText.textContent = 'HOY CERRADO · VOLVEMOS MAÑANA';
+    } else {
+      schedNow.classList.add('closed');
+      var reOpen = todayHr.split('–')[1] || todayHr.split('-')[1] || '';
+      if(schedNowText) schedNowText.textContent = 'CERRADO AHORA · VUELVE ' + reOpen.trim();
+    }
+  }
+
+  /* ---------- COUNTDOWN 7 DÍAS (localStorage) ---------- */
+  var KEY = 'brasa_countdown_end';
+  var SEVEN = 7 * 24 * 60 * 60 * 1000;
+  var end = parseInt(lsGet(KEY) || '0', 10);
+  if(!end || isNaN(end) || end < Date.now()){
+    end = Date.now() + SEVEN;
+    lsSet(KEY, String(end));
+  }
+  var cdD = document.getElementById('cdD');
+  var cdH = document.getElementById('cdH');
+  var cdM = document.getElementById('cdM');
+  var cdS = document.getElementById('cdS');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = end - Date.now();
+    if(diff <= 0){
+      end = Date.now() + SEVEN;
+      lsSet(KEY, String(end));
+      diff = SEVEN;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var mi = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    if(cdD) cdD.textContent = pad(d);
+    if(cdH) cdH.textContent = pad(h);
+    if(cdM) cdM.textContent = pad(mi);
+    if(cdS) cdS.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- FAQ ACCORDION ---------- */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var ans = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- FORM TABS ---------- */
+  var tabs = document.querySelectorAll('.form-tab');
+  var panes = { pedido: document.getElementById('panePedido'), evento: document.getElementById('paneEvento') };
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(o){ o.classList.remove('active'); o.setAttribute('aria-selected','false'); });
+      t.classList.add('active');
+      t.setAttribute('aria-selected','true');
+      var key = t.getAttribute('data-tab');
+      Object.keys(panes).forEach(function(k){ if(panes[k]) panes[k].classList.remove('active'); });
+      if(panes[key]) panes[key].classList.add('active');
+    });
+  });
+
+  /* ---------- FORM -> WHATSAPP ---------- */
+  function val(form, name){
+    var el = form.querySelector('[name="'+name+'"]');
+    return el ? (el.value || '').trim() : '';
+  }
+  function sendWA(msg){
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank', 'noopener');
+  }
+  var ctaPedido = document.getElementById('ctaPedido');
+  var ctaEvento = document.getElementById('ctaEvento');
+
+  if(ctaPedido){
+    ctaPedido.addEventListener('click', function(){
+      var form = document.getElementById('panePedido');
+      var nombre = val(form,'nombre');
+      var wa = val(form,'whatsapp');
+      var pedido = val(form,'pedido');
+      var cantidad = val(form,'cantidad');
+      var hora = val(form,'hora');
+      var modo = val(form,'modo');
+      if(!nombre || !wa || !pedido || !cantidad || !hora || !modo){
+        alert('Completa todos los campos para armar tu pedido.');
+        return;
+      }
+      var msg = 'BRASA CALLEJERA — PEDIDO\n\n' +
+        'Nombre: ' + nombre + '\n' +
+        'WhatsApp: ' + wa + '\n' +
+        'Pedido: ' + pedido + '\n' +
+        'Cantidad: ' + cantidad + '\n' +
+        'Hora de recogida: ' + hora + '\n' +
+        'Modo: ' + modo + '\n\n' +
+        'Pago al recibir. Confirmen horario y ubicación. Gracias.';
+      sendWA(msg);
+    });
+  }
+  if(ctaEvento){
+    ctaEvento.addEventListener('click', function(){
+      var form = document.getElementById('paneEvento');
+      var nombre = val(form,'evNombre');
+      var wa = val(form,'evWhatsapp');
+      var tipo = val(form,'evTipo');
+      var personas = val(form,'evPersonas');
+      var fecha = val(form,'evFecha');
+      if(!nombre || !wa || !tipo || !personas || !fecha){
+        alert('Completa todos los campos para solicitar el truck.');
+        return;
+      }
+      var msg = 'BRASA CALLEJERA — RESERVA DE EVENTO\n\n' +
+        'Nombre: ' + nombre + '\n' +
+        'WhatsApp: ' + wa + '\n' +
+        'Tipo de evento: ' + tipo + '\n' +
+        'Personas: ' + personas + '\n' +
+        'Fecha: ' + fecha + '\n\n' +
+        'Quiero cotizar el truck para este evento. Gracias.';
+      sendWA(msg);
+    });
+  }
+})();
+</script>
+</body>
+</html>

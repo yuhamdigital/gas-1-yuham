@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated client or admin profile inside Base de Operaciones.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["client", "admin"] },
+        "accessStatus": { "type": "string", "enum": ["pending", "active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "accessStatus", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin marker document keyed by admin UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "AccountGrant": {
+      "title": "AccountGrant",
+      "description": "Manual client account activation created by SuperAdmin before or after Google sign-in.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 500 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "status", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymous non-PII QR flyer attribution and CTA click event.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string", "enum": ["page_view", "qr_visit", "cta_click", "route_nav"] },
+        "source": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "medium": { "type": "string", "maxLength": 60 },
+        "campaign": { "type": "string", "maxLength": 60 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "route": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "source", "target", "route", "createdAt"]
+    },
+    "DiagnosisRecord": {
+      "title": "DiagnosisRecord",
+      "description": "Structured Diagnóstico Digital payload attached to a user workspace.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "offer": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "audience": { "type": "string", "maxLength": 240 },
+        "bottleneck": { "type": "string", "enum": ["alcance", "conversion", "contenido", "orden"] },
+        "recommendedPalette": { "type": "string", "maxLength": 60 },
+        "plan30Days": { "type": "array" },
+        "tools": { "type": "array" },
+        "visualRefs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "industry", "offer", "bottleneck", "plan30Days", "createdAt", "updatedAt"]
+    },
+    "AcademyProgress": {
+      "title": "AcademyProgress",
+      "description": "Lesson completion, checklist progress, and interactive quiz mastery per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "difficulty": { "type": "string", "enum": ["principiante", "intermedio", "avanzado"] },
+        "completed": { "type": "boolean" },
+        "quizScore": { "type": "integer" },
+        "quizTotal": { "type": "integer" },
+        "quizPassed": { "type": "boolean" },
+        "checkedTasks": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "lessonId", "difficulty", "completed", "quizScore", "quizTotal", "quizPassed", "checkedTasks", "updatedAt"]
+    },
+    "BuilderProject": {
+      "title": "BuilderProject",
+      "description": "Landing page configuration built inside Base de Operaciones.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "presetId": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "paletteId": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "bgAsset": { "type": "string", "maxLength": 200 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "subheadline": { "type": "string", "maxLength": 400 },
+        "ctaText": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "guaranteeText": { "type": "string", "maxLength": 240 },
+        "benefits": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "industry", "presetId", "paletteId", "headline", "ctaText", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "SuperAdmin records checked by Firestore security rules."
+    },
+    "/accountGrants/{grantId}": {
+      "schema": { "$ref": "#/entities/AccountGrant" },
+      "description": "Manual account activation grants managed by SuperAdmin."
+    },
+    "/analyticsEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Anonymous non-PII QR flyer attribution and CTA click events."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profiles isolated by owner UID."
+    },
+    "/users/{userId}/diagnoses/{diagnosisId}": {
+      "schema": { "$ref": "#/entities/DiagnosisRecord" },
+      "description": "Attached Diagnóstico Digital documents for auto-configuration."
+    },
+    "/users/{userId}/academyProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/AcademyProgress" },
+      "description": "Academy lesson completion and interactive quiz scores per user."
+    },
+    "/users/{userId}/builderProjects/{projectId}": {
+      "schema": { "$ref": "#/entities/BuilderProject" },
+      "description": "Saved web builder landing configurations per user."
+    }
+  }
+}

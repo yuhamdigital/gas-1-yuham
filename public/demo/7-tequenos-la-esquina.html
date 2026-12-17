@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEQUEÑOS LA ESQUINA · Tequeños artesanales venezolanos</title>
+<meta name="description" content="Tequeños artesanales venezolanos hechos a mano. Queso duro envuelto en masa hojaldrada. Pack Familiar de 50 tequeños por $15. Pide 3 packs y el envío va por nuestra cuenta. Paga al recibir.">
+<meta name="theme-color" content="#FFF8E7">
+<meta property="og:title" content="Tequeños La Esquina · Tequeños artesanales venezolanos">
+<meta property="og:description" content="Crujiente por fuera, hilo de queso interminable por dentro. Pack Familiar de 50 tequeños por $15. Paga al recibir.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --dorado:#E8A838;
+  --dorado-dark:#D4942A;
+  --crema:#FFF8E7;
+  --crema-soft:#FFFCF3;
+  --espresso:#3D2817;
+  --espresso-deep:#2A1A0F;
+  --crust:#C97B3F;
+  --rojo:#C8362A;
+  --rojo-deep:#A82A20;
+  --line:rgba(61,40,23,.14);
+  --line-soft:rgba(61,40,23,.08);
+  --line-dark:rgba(255,248,231,.16);
+  --shadow:0 30px 70px -30px rgba(61,40,23,.5);
+  --shadow-soft:0 16px 44px -28px rgba(61,40,23,.4);
+  --shadow-card:0 24px 60px -34px rgba(61,40,23,.42);
+  --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-hand:'Caveat', cursive;
+  --maxw:1200px;
+  --gut:clamp(1.25rem,5vw,3rem);
+  --r-sm:10px;
+  --r-md:16px;
+  --r-lg:24px;
+  --r-xl:32px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ============ RESET / BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--crema);
+  color:var(--espresso);
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+::selection{background:var(--dorado);color:var(--espresso-deep)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--dorado-dark);outline-offset:3px;border-radius:4px}
+
+/* custom scrollbar */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--crema)}
+::-webkit-scrollbar-thumb{background:var(--crust);border-radius:10px;border:3px solid var(--crema)}
+::-webkit-scrollbar-thumb:hover{background:var(--dorado-dark)}
+
+/* ============ GRAIN TEXTURE (sutil) ============ */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity:.045;
+}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+section{position:relative}
+.section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+#top,#problema,#solucion,#valor,#planes,#garantia,#oferta,#faq,#pedir{scroll-margin-top:84px}
+.eyebrow{
+  font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--dorado-dark);display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--dorado-dark);opacity:.8}
+.eyebrow.center{justify-content:center}
+.eyebrow.rojo{color:var(--rojo)}
+.eyebrow.rojo::before{background:var(--rojo)}
+
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.02;letter-spacing:-.015em;color:var(--espresso)}
+.display{font-size:clamp(2.6rem,7.6vw,5.6rem);font-weight:600}
+.display-2{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:600}
+.lead{font-size:clamp(1.05rem,2.1vw,1.28rem);line-height:1.7;color:rgba(61,40,23,.78);font-weight:300;max-width:56ch}
+.hand{font-family:var(--font-hand);font-weight:700;color:var(--rojo);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1}
+.hand-gold{font-family:var(--font-hand);font-weight:700;color:var(--dorado-dark);font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.15}
+em.gold{font-style:italic;color:var(--dorado)}
+em.red{font-style:italic;color:var(--rojo)}
+
+/* dark section helpers */
+.on-dark{color:var(--crema)}
+.on-dark h1,.on-dark h2,.on-dark h3,.on-dark h4{color:var(--crema)}
+.on-dark .lead{color:rgba(255,248,231,.78)}
+.on-dark .eyebrow{color:var(--dorado)}
+.on-dark .eyebrow::before{background:var(--dorado)}
+
+/* ============ SCROLL PROGRESS (con glow) ============ */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:300;
+  background:linear-gradient(90deg,var(--dorado),var(--dorado-dark),var(--crust));
+  box-shadow:0 0 14px rgba(232,168,56,.7);
+  transition:width .08s linear;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:background .45s ease,backdrop-filter .45s ease,box-shadow .45s ease,border-color .45s ease,padding .45s ease;
+  border-bottom:1px solid transparent;
+  padding-block:1.15rem;
+}
+.nav.scrolled{
+  background:rgba(255,248,231,.92);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 6px 28px -16px rgba(61,40,23,.28);
+  border-bottom:1px solid var(--line-soft);
+  padding-block:.85rem;
+}
+.nav__inner{
+  max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--espresso);
+}
+.brand__mark{
+  width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,var(--dorado),var(--dorado-dark) 60%,var(--crust));
+  display:grid;place-items:center;
+  box-shadow:0 4px 14px -4px rgba(232,168,56,.6),inset 0 -2px 4px rgba(61,40,23,.3);
+  flex-shrink:0;
+}
+.brand__mark svg{width:22px;height:22px}
+.brand small{display:block;font-family:var(--font-body);font-size:.6rem;letter-spacing:.24em;font-weight:500;color:var(--dorado-dark);margin-top:.1rem}
+.nav__cta{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--espresso);color:var(--crema);
+  padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  transition:background .3s ease,transform .3s ease,box-shadow .3s ease;
+  box-shadow:0 8px 22px -10px rgba(61,40,23,.5);
+  white-space:nowrap;
+}
+.nav__cta:hover{background:var(--rojo);transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(200,54,42,.5)}
+.nav__cta svg{width:16px;height:16px;transition:transform .3s ease;flex-shrink:0}
+.nav__cta:hover svg{transform:translateX(2px)}
+.nav__cta .short{display:none}
+@media(max-width:600px){
+  .brand{font-size:.85rem;letter-spacing:.1em}
+  .brand small{display:none}
+  .nav__cta{padding:.62rem .95rem;font-size:.74rem;gap:.4rem}
+  .nav__cta .long{display:none}
+  .nav__cta .short{display:inline}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;padding-top:clamp(7rem,14vw,9.5rem);padding-bottom:clamp(4rem,8vw,6rem);
+  background:
+    radial-gradient(120% 80% at 85% 0%,rgba(232,168,56,.18),transparent 55%),
+    radial-gradient(100% 70% at 0% 100%,rgba(200,54,42,.06),transparent 60%),
+    var(--crema);
+  overflow:hidden;
+}
+/* sutil patrón de puntos tipo bakery */
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(61,40,23,.055) 1px,transparent 1.4px);
+  background-size:24px 24px;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero__grid{
+  display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,6vw,4rem);align-items:center;
+}
+@media(min-width:900px){
+  .hero__grid{grid-template-columns:1.05fr .95fr;gap:clamp(3rem,6vw,5rem)}
+}
+.hero__eyebrow{margin-bottom:1.6rem}
+.hero h1{margin-bottom:1.4rem}
+.hero h1 .italic{font-style:italic;font-weight:500;color:var(--rojo)}
+.hero h1 .underline-hand{position:relative;display:inline-block}
+.hero h1 .underline-hand::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:.05em;height:.18em;
+  background:var(--dorado);border-radius:4px;opacity:.55;z-index:-1;
+}
+.hero__sub{
+  font-size:clamp(1.04rem,2vw,1.22rem);line-height:1.72;color:rgba(61,40,23,.82);
+  font-weight:300;max-width:52ch;margin-bottom:1.8rem;
+}
+.hero__sub strong{color:var(--espresso);font-weight:600}
+.hero__hook{
+  display:inline-flex;align-items:center;gap:.85rem;
+  background:linear-gradient(135deg,var(--espresso),var(--espresso-deep));
+  color:var(--crema);
+  padding:1rem 1.4rem;border-radius:var(--r-md);
+  box-shadow:var(--shadow-soft);
+  margin-bottom:2rem;
+  border:1px solid rgba(232,168,56,.18);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.hero__hook:hover{transform:translateY(-2px);box-shadow:0 22px 48px -24px rgba(61,40,23,.55)}
+.hero__hook .ico{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:rgba(232,168,56,.16);display:grid;place-items:center}
+.hero__hook .ico svg{width:20px;height:20px;color:var(--dorado)}
+.hero__hook .txt{font-size:.96rem;font-weight:500;line-height:1.35}
+.hero__hook .txt b{color:var(--dorado);font-weight:700}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:1.4rem 2rem;align-items:center;
+  padding-top:1.6rem;border-top:1px solid var(--line);
+}
+.hero__meta-item{display:inline-flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:500;color:rgba(61,40,23,.78)}
+.hero__meta-item svg{width:18px;height:18px;color:var(--dorado-dark);flex-shrink:0}
+.hero__meta-item b{color:var(--espresso);font-weight:700}
+
+/* hero image */
+.hero__visual{position:relative}
+.hero__img-wrap{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  aspect-ratio:4/5;
+  box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#8a5a33,var(--espresso));
+}
+.hero__img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(61,40,23,.5));
+  pointer-events:none;
+}
+.hero__img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media(hover:hover){
+  .hero__visual:hover .hero__img-wrap img{transform:scale(1.045)}
+}
+.hero__badge-corner{
+  position:absolute;top:1.2rem;left:1.2rem;z-index:3;
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,248,231,.94);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:.6rem 1rem;border-radius:999px;
+  font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--espresso);
+  box-shadow:0 8px 22px -10px rgba(61,40,23,.4);
+}
+.hero__badge-corner svg{width:16px;height:16px;color:var(--rojo)}
+
+/* sticker de precio circular */
+.price-sticker{
+  position:absolute;bottom:-1.15rem;right:-.85rem;z-index:5;
+  width:clamp(118px,22vw,150px);height:clamp(118px,22vw,150px);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F4BC4A,var(--dorado) 45%,var(--dorado-dark) 78%,var(--crust));
+  display:grid;place-items:center;text-align:center;
+  color:var(--espresso-deep);
+  box-shadow:0 20px 40px -16px rgba(201,123,63,.7),inset 0 -6px 12px rgba(61,40,23,.25),inset 0 4px 10px rgba(255,255,255,.35);
+  transform:rotate(-8deg);
+  border:3px dashed rgba(255,248,231,.55);
+  animation:wobble 6s ease-in-out infinite;
+}
+@keyframes wobble{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(-3deg) translateY(-4px)}
+}
+.price-sticker__inner{display:flex;flex-direction:column;align-items:center;line-height:1;padding-inline:.8rem}
+.price-sticker__top{font-family:var(--font-hand);font-size:1.05rem;font-weight:700;color:var(--rojo);margin-bottom:.15rem}
+.price-sticker__price{font-family:var(--font-display);font-size:clamp(1.9rem,4.5vw,2.4rem);font-weight:700;letter-spacing:-.02em}
+.price-sticker__unit{font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-top:.15rem;color:rgba(61,40,23,.7)}
+
+/* acentos manuscritos (solo desktop, anclados a la imagen) */
+.hero__accent{
+  position:absolute;z-index:3;
+  font-family:var(--font-hand);font-weight:700;
+  color:var(--dorado-dark);font-size:1.5rem;opacity:.9;
+  pointer-events:none;user-select:none;
+  text-shadow:0 1px 0 var(--crema);
+}
+.hero__accent.a1{top:-1.6rem;left:2%;transform:rotate(-6deg)}
+.hero__accent.a2{bottom:-2rem;right:34%;transform:rotate(4deg);color:var(--rojo)}
+@media(max-width:899px){.hero__accent{display:none}}
+
+/* ============ TICKER ============ */
+.ticker{
+  background:var(--espresso);color:var(--crema);overflow:hidden;
+  padding-block:.95rem;
+  border-top:1px solid rgba(232,168,56,.22);
+  border-bottom:1px solid rgba(232,168,56,.22);
+  position:relative;z-index:2;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.ticker__track{display:flex;width:max-content;animation:ticker 32s linear infinite}
+.ticker__group{display:flex;flex-shrink:0;align-items:center}
+.ticker__item{
+  display:inline-flex;align-items:center;gap:.95rem;padding-inline:1.15rem;
+  font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(255,248,231,.85);white-space:nowrap;
+}
+.ticker__dot{width:5px;height:5px;border-radius:50%;background:var(--dorado);flex-shrink:0;box-shadow:0 0 6px rgba(232,168,56,.8)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ============ PROBLEM ============ */
+.problem{
+  background:var(--crema-soft);
+  border-bottom:1px solid var(--line-soft);
+}
+.problem__head{max-width:62ch;margin:0 auto 3.5rem;text-align:center}
+.problem__head .eyebrow{justify-content:center;margin-bottom:1.2rem}
+.problem__head h2{margin-bottom:1rem}
+.problem__grid{display:grid;grid-template-columns:1fr;gap:clamp(2.2rem,5vw,3.5rem)}
+@media(min-width:920px){
+  .problem__grid{grid-template-columns:.92fr 1.08fr;align-items:center}
+}
+.problem__visual{position:relative}
+.problem__img-wrap{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  aspect-ratio:4/5;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#8a5a33,var(--espresso));
+}
+@media(max-width:919px){.problem__img-wrap{aspect-ratio:16/11}}
+.problem__img-wrap::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(61,40,23,.55));
+  pointer-events:none;
+}
+.problem__img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media(hover:hover){
+  .problem__visual:hover .problem__img-wrap img{transform:scale(1.05)}
+}
+.problem__caption{
+  position:absolute;left:1.1rem;right:1.1rem;bottom:1.1rem;z-index:2;
+  display:flex;align-items:flex-start;gap:.7rem;
+  background:rgba(255,248,231,.94);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:var(--r-md);padding:.9rem 1rem;
+  box-shadow:0 14px 34px -16px rgba(42,26,15,.6);
+  border:1px solid rgba(255,255,255,.5);
+}
+.problem__caption svg{flex-shrink:0;width:20px;height:20px;color:var(--rojo);margin-top:.1rem}
+.problem__caption p{font-size:.86rem;line-height:1.5;color:rgba(61,40,23,.85);font-weight:400;text-align:left}
+.problem__caption p b{color:var(--espresso);font-weight:700}
+.problem__cards{display:flex;flex-direction:column;gap:1.1rem}
+.pcard{
+  position:relative;background:var(--crema);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:1.75rem 1.7rem 1.6rem;
+  box-shadow:var(--shadow-soft);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
+  overflow:hidden;
+}
+.pcard::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--rojo),var(--crust));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-card);border-color:rgba(200,54,42,.25)}
+.pcard:hover::before{transform:scaleX(1)}
+.pcard__num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(200,54,42,.1);color:var(--rojo);
+  font-family:var(--font-display);font-weight:600;font-size:1.05rem;
+  margin-bottom:.9rem;
+}
+.pcard h3{font-size:1.26rem;font-weight:600;line-height:1.22;margin-bottom:.7rem}
+.pcard p{font-size:.95rem;line-height:1.65;color:rgba(61,40,23,.72);font-weight:300}
+
+/* ============ SOLUTION / NAMED SYSTEM ============ */
+.solution{background:var(--espresso);color:var(--crema);overflow:hidden}
+.solution::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(80% 60% at 90% 10%,rgba(232,168,56,.14),transparent 60%),
+    radial-gradient(70% 50% at 0% 90%,rgba(200,54,42,.08),transparent 60%);
+  pointer-events:none;
+}
+.solution__inner{position:relative;z-index:1}
+.solution__head{max-width:64ch;margin:0 auto 3.5rem;text-align:center}
+.solution__head .eyebrow{justify-content:center;margin-bottom:1.2rem}
+.solution__head h2{margin-bottom:1rem}
+.solution__head .lead{margin-inline:auto;color:rgba(255,248,231,.78)}
+.solution__system-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--dorado),var(--dorado-dark));
+  color:var(--espresso-deep);
+  padding:.5rem 1.1rem;border-radius:999px;
+  font-family:var(--font-display);font-weight:600;font-size:.92rem;letter-spacing:.04em;
+  margin-top:1.5rem;
+  box-shadow:0 10px 26px -10px rgba(232,168,56,.5);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.solution__system-tag:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(232,168,56,.6)}
+.solution__system-tag svg{width:18px;height:18px}
+.pillars{display:grid;grid-template-columns:1fr;gap:1.3rem}
+@media(min-width:760px){.pillars{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.pillars{grid-template-columns:repeat(4,1fr)}}
+.pillar{
+  position:relative;background:rgba(255,248,231,.04);
+  border:1px solid var(--line-dark);
+  border-radius:var(--r-lg);padding:1.8rem 1.6rem;
+  transition:transform .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+}
+.pillar:hover{transform:translateY(-5px);background:rgba(232,168,56,.08);border-color:rgba(232,168,56,.4)}
+.pillar__ico{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(232,168,56,.2),rgba(201,123,63,.15));
+  display:grid;place-items:center;margin-bottom:1.2rem;
+  border:1px solid rgba(232,168,56,.3);
+  transition:transform .4s var(--ease);
+}
+.pillar:hover .pillar__ico{transform:scale(1.06) rotate(-3deg)}
+.pillar__ico svg{width:28px;height:28px;color:var(--dorado)}
+.pillar h4{font-size:1.18rem;font-weight:600;margin-bottom:.55rem;color:var(--crema)}
+.pillar p{font-size:.92rem;line-height:1.6;color:rgba(255,248,231,.72);font-weight:300}
+.pillar__tag{display:inline-block;margin-top:.9rem;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado)}
+
+/* ============ VALUE STACK ============ */
+.stack{background:var(--crema)}
+.stack__grid{display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,6vw,4rem);align-items:center}
+@media(min-width:920px){.stack__grid{grid-template-columns:.95fr 1.05fr}}
+.stack__copy h2{margin-bottom:1.2rem}
+.stack__copy .lead{margin-bottom:1.6rem}
+.stack__list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.stack__item{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.2rem;border-radius:var(--r-md);
+  background:var(--crema-soft);border:1px solid var(--line-soft);
+  transition:background .3s ease,border-color .3s ease,transform .3s var(--ease);
+}
+.stack__item:hover{background:#FFFEF7;border-color:rgba(232,168,56,.3);transform:translateX(4px)}
+.stack__item .left{display:flex;align-items:center;gap:.85rem;min-width:0}
+.stack__item .check{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:rgba(232,168,56,.18);display:grid;place-items:center;
+}
+.stack__item .check svg{width:15px;height:15px;color:var(--dorado-dark)}
+.stack__item .label{font-size:.96rem;font-weight:500;color:var(--espresso)}
+.stack__item .label small{display:block;font-size:.78rem;color:rgba(61,40,23,.55);font-weight:400}
+.stack__item .val{font-family:var(--font-display);font-weight:600;color:var(--espresso);font-size:1.05rem;white-space:nowrap}
+.stack__total{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.3rem 1.4rem;border-radius:var(--r-md);
+  background:linear-gradient(135deg,var(--espresso),var(--espresso-deep));
+  color:var(--crema);margin-top:1rem;
+  border:1px solid rgba(232,168,56,.25);
+}
+.stack__total .label{font-family:var(--font-display);font-size:1.05rem;font-weight:500}
+.stack__total .label small{display:block;font-family:var(--font-body);font-size:.76rem;color:rgba(255,248,231,.6);font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-top:.15rem}
+.stack__total .strike{font-size:.9rem;color:rgba(255,248,231,.5);text-decoration:line-through;margin-right:.6rem}
+.stack__total .val{font-family:var(--font-display);font-size:1.7rem;font-weight:700;color:var(--dorado)}
+.stack__note{margin-top:1.1rem;display:flex;align-items:center;gap:.5rem}
+.stack__note svg{width:22px;height:22px;color:var(--dorado-dark);flex-shrink:0}
+.stack__visual{position:relative}
+.stack__img-wrap{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  aspect-ratio:1/1;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#8a5a33,var(--espresso));
+}
+.stack__img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media(hover:hover){
+  .stack__visual:hover .stack__img-wrap img{transform:scale(1.05)}
+}
+.stack__seal{
+  position:absolute;top:1.2rem;right:1.2rem;z-index:3;
+  background:rgba(255,248,231,.95);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-radius:var(--r-md);padding:.85rem 1.1rem;
+  display:flex;align-items:center;gap:.7rem;
+  box-shadow:0 12px 30px -14px rgba(61,40,23,.5);
+  border:1px solid rgba(255,255,255,.5);
+}
+.stack__seal .ico{width:34px;height:34px;border-radius:50%;background:rgba(200,54,42,.12);display:grid;place-items:center;flex-shrink:0}
+.stack__seal .ico svg{width:20px;height:20px;color:var(--rojo)}
+.stack__seal .txt{font-size:.78rem;font-weight:600;color:var(--espresso);line-height:1.3}
+.stack__seal .txt small{display:block;font-size:.68rem;font-weight:500;color:rgba(61,40,23,.6)}
+
+/* ============ PLANS ============ */
+.plans{background:var(--crema-soft);border-top:1px solid var(--line-soft)}
+.plans__head{max-width:60ch;margin:0 auto 3.5rem;text-align:center}
+.plans__head .eyebrow{justify-content:center;margin-bottom:1.2rem}
+.plans__head h2{margin-bottom:1rem}
+.plans__head .lead{margin-inline:auto}
+.plans__grid{display:grid;grid-template-columns:1fr;gap:1.6rem;align-items:stretch}
+@media(min-width:760px){.plans__grid{grid-template-columns:repeat(3,1fr)}}
+.plan{
+  position:relative;background:var(--crema);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:2.2rem 1.8rem;
+  display:flex;flex-direction:column;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+  box-shadow:var(--shadow-soft);
+}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-card)}
+.plan.featured{
+  background:linear-gradient(165deg,var(--espresso),var(--espresso-deep));
+  color:var(--crema);border:1px solid rgba(232,168,56,.4);
+  transform:scale(1.02);box-shadow:0 30px 60px -28px rgba(61,40,23,.55);
+}
+@media(min-width:760px){.plan.featured{transform:scale(1.045)}}
+.plan.featured:hover{transform:translateY(-6px) scale(1.045)}
+.plan__ribbon{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,var(--rojo),var(--rojo-deep));
+  color:var(--crema);padding:.45rem 1.05rem;border-radius:999px;
+  font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  box-shadow:0 10px 24px -10px rgba(200,54,42,.6);
+  white-space:nowrap;
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.plan__ribbon svg{width:12px;height:12px}
+.plan__name{font-family:var(--font-display);font-size:1.4rem;font-weight:600;margin-bottom:.4rem}
+.plan.featured .plan__name{color:var(--dorado)}
+.plan__desc{font-size:.86rem;color:rgba(61,40,23,.6);font-weight:400;margin-bottom:1.4rem;min-height:2.4em}
+.plan.featured .plan__desc{color:rgba(255,248,231,.65)}
+.plan__price{display:flex;align-items:baseline;gap:.4rem;margin-bottom:.4rem}
+.plan__price .cur{font-size:1.1rem;font-weight:600;color:rgba(61,40,23,.5)}
+.plan.featured .plan__price .cur{color:rgba(255,248,231,.55)}
+.plan__price .amt{font-family:var(--font-display);font-size:2.8rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.plan.featured .plan__price .amt{color:var(--crema)}
+.plan__save{
+  margin-left:auto;align-self:center;
+  font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dorado-dark);background:rgba(232,168,56,.16);
+  padding:.34rem .62rem;border-radius:999px;white-space:nowrap;
+}
+.plan.featured .plan__save{color:var(--dorado);background:rgba(232,168,56,.24)}
+.plan__unit{font-size:.82rem;color:rgba(61,40,23,.55);margin-bottom:1.1rem}
+.plan.featured .plan__unit{color:rgba(255,248,231,.6)}
+.plan__feats{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.8rem;flex:1}
+.plan__feats li{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;line-height:1.5}
+.plan__feats li svg{width:17px;height:17px;color:var(--dorado-dark);flex-shrink:0;margin-top:.15rem}
+.plan.featured .plan__feats li svg{color:var(--dorado)}
+.plan.featured .plan__feats li{color:rgba(255,248,231,.85)}
+.plan__ship{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.82rem;font-weight:600;padding:.5rem .85rem;border-radius:var(--r-sm);
+  background:rgba(200,54,42,.1);color:var(--rojo);margin-bottom:1.3rem;
+  align-self:flex-start;
+}
+.plan.featured .plan__ship{background:rgba(232,168,56,.18);color:var(--dorado)}
+.plan__ship svg{width:16px;height:16px}
+.plan__cta{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  width:100%;padding:.95rem 1.2rem;border-radius:999px;
+  font-size:.92rem;font-weight:600;letter-spacing:.02em;
+  background:var(--espresso);color:var(--crema);
+  transition:background .3s ease,transform .3s ease,box-shadow .3s ease;
+  box-shadow:0 10px 24px -12px rgba(61,40,23,.5);
+}
+.plan__cta:hover{background:var(--espresso-deep);transform:translateY(-2px)}
+.plan__cta svg{width:17px;height:17px;transition:transform .3s ease}
+.plan__cta:hover svg{transform:translateX(3px)}
+.plan.featured .plan__cta{
+  background:linear-gradient(135deg,var(--dorado),var(--dorado-dark));
+  color:var(--espresso-deep);
+  box-shadow:0 14px 30px -10px rgba(232,168,56,.55);
+}
+.plan.featured .plan__cta:hover{background:linear-gradient(135deg,var(--dorado-dark),var(--crust));transform:translateY(-2px)}
+
+/* ============ GUARANTEE ============ */
+.guarantee{
+  background:linear-gradient(135deg,var(--espresso),var(--espresso-deep));
+  color:var(--crema);position:relative;overflow:hidden;
+}
+.guarantee::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(70% 80% at 20% 50%,rgba(232,168,56,.12),transparent 60%);
+  pointer-events:none;
+}
+.guarantee__inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,3.5rem);align-items:center;max-width:920px;margin-inline:auto}
+@media(min-width:820px){.guarantee__inner{grid-template-columns:auto 1fr}}
+.guarantee__seal{
+  width:clamp(140px,22vw,180px);height:clamp(140px,22vw,180px);
+  border-radius:50%;flex-shrink:0;margin-inline:auto;
+  background:radial-gradient(circle at 35% 30%,#F4BC4A,var(--dorado) 50%,var(--dorado-dark));
+  display:grid;place-items:center;text-align:center;
+  box-shadow:0 24px 50px -18px rgba(232,168,56,.55),inset 0 -6px 14px rgba(61,40,23,.3),inset 0 4px 12px rgba(255,255,255,.3);
+  border:3px dashed rgba(255,248,231,.4);
+  position:relative;
+  transition:transform .5s var(--ease);
+}
+@media(hover:hover){
+  .guarantee__seal:hover{transform:rotate(-4deg) scale(1.03)}
+}
+.guarantee__seal svg{width:44px;height:44px;color:var(--espresso-deep);margin-bottom:.3rem}
+.guarantee__seal .top{font-family:var(--font-hand);font-size:1.1rem;font-weight:700;color:var(--rojo);line-height:1}
+.guarantee__seal .big{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--espresso-deep);line-height:1.1;margin-top:.2rem}
+.guarantee__seal .small{font-size:.58rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(61,40,23,.7);margin-top:.25rem}
+.guarantee__seal .content{display:flex;flex-direction:column;align-items:center}
+.guarantee__copy .eyebrow{color:var(--dorado);margin-bottom:1rem}
+.guarantee__copy .eyebrow::before{background:var(--dorado)}
+.guarantee__copy h2{margin-bottom:1rem;font-size:clamp(1.8rem,4vw,2.6rem)}
+.guarantee__copy p{font-size:1.04rem;line-height:1.7;color:rgba(255,248,231,.78);font-weight:300}
+
+/* ============ COUNTDOWN ============ */
+.countdown{background:var(--crema);border-top:1px solid var(--line-soft)}
+.countdown__inner{
+  max-width:880px;margin-inline:auto;text-align:center;
+  background:linear-gradient(160deg,#FFFEF7,var(--crema-soft));
+  border:1px solid var(--line);border-radius:var(--r-xl);
+  padding:clamp(2rem,5vw,3.2rem);
+  box-shadow:var(--shadow-soft);
+  position:relative;overflow:hidden;
+}
+.countdown__inner::before{
+  content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+  background:radial-gradient(circle,rgba(232,168,56,.18),transparent 70%);
+  pointer-events:none;
+}
+.countdown .eyebrow{justify-content:center;margin-bottom:1rem}
+.countdown h2{margin-bottom:.6rem;font-size:clamp(1.8rem,4.5vw,2.8rem)}
+.countdown__sub{font-size:1rem;color:rgba(61,40,23,.7);margin-bottom:2rem;font-weight:300;max-width:48ch;margin-inline:auto}
+.cd__grid{display:flex;justify-content:center;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
+.cd__cell{
+  background:var(--espresso);color:var(--crema);
+  border-radius:var(--r-md);padding:1rem 1.2rem;min-width:78px;
+  display:flex;flex-direction:column;align-items:center;
+  box-shadow:0 14px 30px -16px rgba(61,40,23,.5);
+  border:1px solid rgba(232,168,56,.18);
+}
+.cd__num{font-family:var(--font-display);font-size:2rem;font-weight:700;line-height:1;color:var(--dorado);font-variant-numeric:tabular-nums}
+.cd__lbl{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,231,.65);margin-top:.4rem}
+.cd__note{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.86rem;color:var(--rojo);font-weight:600;
+  background:rgba(200,54,42,.08);padding:.6rem 1rem;border-radius:999px;
+}
+.cd__note svg{width:16px;height:16px;flex-shrink:0}
+
+/* ============ FAQ ============ */
+.faq{background:var(--crema-soft);border-top:1px solid var(--line-soft)}
+.faq__head{max-width:60ch;margin:0 auto 3rem;text-align:center}
+.faq__head .eyebrow{justify-content:center;margin-bottom:1.2rem}
+.faq__list{max-width:780px;margin-inline:auto;display:flex;flex-direction:column;gap:.9rem}
+.faq__item{
+  background:var(--crema);border:1px solid var(--line);
+  border-radius:var(--r-md);overflow:hidden;
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+.faq__item[open]{border-color:rgba(232,168,56,.4);box-shadow:var(--shadow-soft)}
+.faq__item[open] .faq__a{animation:fadeDown .4s var(--ease)}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq__q{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.2rem 1.4rem;cursor:pointer;list-style:none;
+  font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--espresso);
+}
+.faq__q::-webkit-details-marker{display:none}
+.faq__q:hover{color:var(--rojo-deep)}
+.faq__q .ico{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:rgba(232,168,56,.16);display:grid;place-items:center;
+  transition:transform .4s var(--ease),background .3s ease;
+}
+.faq__q .ico svg{width:16px;height:16px;color:var(--dorado-dark);transition:transform .4s var(--ease)}
+.faq__item[open] .faq__q .ico{background:var(--dorado)}
+.faq__item[open] .faq__q .ico svg{color:var(--espresso-deep);transform:rotate(45deg)}
+.faq__a{padding:0 1.4rem 1.3rem;font-size:.96rem;line-height:1.7;color:rgba(61,40,23,.74);font-weight:300}
+
+/* ============ FORM ============ */
+.form-sec{
+  background:linear-gradient(165deg,var(--espresso),var(--espresso-deep));
+  color:var(--crema);position:relative;overflow:hidden;
+}
+.form-sec::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(70% 60% at 90% 10%,rgba(232,168,56,.14),transparent 60%),
+    radial-gradient(60% 50% at 0% 90%,rgba(200,54,42,.08),transparent 60%);
+  pointer-events:none;
+}
+.form-sec__inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:clamp(2.5rem,6vw,4rem);align-items:center}
+@media(min-width:920px){.form-sec__inner{grid-template-columns:1fr 1.05fr}}
+.form-sec__copy .eyebrow{color:var(--dorado);margin-bottom:1.2rem}
+.form-sec__copy .eyebrow::before{background:var(--dorado)}
+.form-sec__copy h2{margin-bottom:1.2rem}
+.form-sec__copy .lead{color:rgba(255,248,231,.78);margin-bottom:1.8rem}
+.form-sec__perks{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+.form-sec__perks li{display:flex;align-items:center;gap:.8rem;font-size:.98rem;color:rgba(255,248,231,.88)}
+.form-sec__perks li .check{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:rgba(232,168,56,.2);display:grid;place-items:center;
+}
+.form-sec__perks li .check svg{width:15px;height:15px;color:var(--dorado)}
+.form-card{
+  background:var(--crema);color:var(--espresso);
+  border-radius:var(--r-xl);padding:clamp(1.6rem,4vw,2.4rem);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.55);
+  border:1px solid rgba(232,168,56,.25);
+}
+.form-card__head{margin-bottom:1.6rem}
+.form-card__head h3{font-size:1.5rem;margin-bottom:.4rem}
+.form-card__head p{font-size:.92rem;color:rgba(61,40,23,.65)}
+.form-card__head .micro{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.8rem;
+  font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--rojo);background:rgba(200,54,42,.08);padding:.4rem .8rem;border-radius:999px;
+}
+.form-card__head .micro svg{width:14px;height:14px;flex-shrink:0}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--espresso);margin-bottom:.45rem}
+.field label .req{color:var(--rojo)}
+.field input,.field select,.field textarea{
+  width:100%;padding:.85rem 1rem;border-radius:var(--r-sm);
+  border:1.5px solid var(--line);background:var(--crema-soft);
+  font-family:var(--font-body);font-size:.95rem;color:var(--espresso);
+  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--dorado);background:#FFFEF7;
+  box-shadow:0 0 0 4px rgba(232,168,56,.18);
+}
+.field.invalid input,.field.invalid select,.field.invalid textarea{
+  border-color:var(--rojo);box-shadow:0 0 0 4px rgba(200,54,42,.14);
+}
+.field textarea{resize:vertical;min-height:84px}
+.field select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4942A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 1rem center;background-size:18px;padding-right:2.6rem;cursor:pointer}
+.field__row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:560px){.field__row{grid-template-columns:1fr 1fr;gap:1rem}}
+.submit-btn{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  width:100%;padding:1.05rem 1.4rem;border-radius:999px;
+  background:linear-gradient(135deg,var(--dorado),var(--dorado-dark));
+  color:var(--espresso-deep);
+  font-family:var(--font-body);font-size:1rem;font-weight:700;letter-spacing:.02em;
+  transition:transform .3s ease,box-shadow .3s ease,background .3s ease;
+  box-shadow:0 16px 34px -12px rgba(232,168,56,.55);
+  margin-top:.4rem;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 22px 40px -12px rgba(232,168,56,.65);background:linear-gradient(135deg,var(--dorado-dark),var(--crust))}
+.submit-btn:active{transform:translateY(0)}
+.submit-btn svg{width:20px;height:20px}
+.form-card__microcopy{
+  margin-top:1rem;text-align:center;
+  font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--rojo);
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  background:var(--espresso-deep);color:rgba(255,248,231,.7);
+  padding-block:clamp(3rem,6vw,4rem) 2rem;
+  border-top:1px solid rgba(232,168,56,.15);
+}
+.footer__top{
+  display:grid;grid-template-columns:1fr;gap:2.2rem;
+  padding-bottom:2rem;border-bottom:1px solid rgba(255,248,231,.1);
+}
+@media(min-width:720px){.footer__top{grid-template-columns:1.4fr 1fr 1fr}}
+.footer__brand{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.footer__brand .brand__mark{width:42px;height:42px}
+.footer__brand .name{font-family:var(--font-display);font-weight:600;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema)}
+.footer__brand .name small{display:block;font-family:var(--font-body);font-size:.6rem;letter-spacing:.22em;color:var(--dorado);font-weight:500;margin-top:.1rem}
+.footer__tag{font-size:.9rem;line-height:1.6;color:rgba(255,248,231,.6);font-weight:300;max-width:34ch}
+.footer h4{color:var(--crema);font-size:.82rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer ul li{font-size:.9rem;color:rgba(255,248,231,.65);display:flex;align-items:center;gap:.55rem}
+.footer ul li svg{width:16px;height:16px;color:var(--dorado);flex-shrink:0}
+.footer__bottom{
+  padding-top:1.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+  font-size:.8rem;color:rgba(255,248,231,.5);
+}
+
+/* ============ REVEAL ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}
+.reveal.d2{transition-delay:.16s}
+.reveal.d3{transition-delay:.24s}
+.reveal.d4{transition-delay:.32s}
+.reveal.d5{transition-delay:.4s}
+.reveal.d6{transition-delay:.48s}
+
+/* fallback: si no hay JS / IntersectionObserver no soportado */
+html:not(.js) .reveal{opacity:1;transform:none}
+.no-io .reveal{opacity:1;transform:none}
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .price-sticker{animation:none}
+  .ticker__track{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ MOBILE TWEAKS ============ */
+@media(max-width:560px){
+  .hero{padding-top:6.5rem}
+  .price-sticker{bottom:-.9rem;right:-.35rem;width:112px;height:112px}
+  .price-sticker__price{font-size:1.7rem}
+  .hero__hook{padding:.85rem 1.1rem}
+  .hero__hook .txt{font-size:.88rem}
+  .plan.featured{transform:scale(1)}
+  .plan.featured:hover{transform:translateY(-6px)}
+  .cd__cell{min-width:64px;padding:.85rem .9rem}
+  .cd__num{font-size:1.6rem}
+  .problem__caption{left:.8rem;right:.8rem;bottom:.8rem;padding:.75rem .85rem}
+  .problem__caption p{font-size:.8rem}
+  .plan__price .amt{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Navegación principal">
+  <div class="nav__inner">
+    <a href="#top" class="brand" aria-label="Tequeños La Esquina — Inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c0-3 2-6 8-6s8 3 8 6-2 5-8 5-8-2-8-5Z" fill="#3D2817" fill-opacity=".25"/><path d="M5 13c2-1 4-1 7-1s5 0 7 1"/><path d="M5 15c2-1 4-1 7-1s5 0 7 1"/><path d="M12 8V5"/></svg>
+      </span>
+      <span>Tequeños La Esquina<small>Hechos a mano</small></span>
+    </a>
+    <a href="#pedir" class="nav__cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+      <span class="long">Pedir por WhatsApp</span>
+      <span class="short">Pedir</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow hero__eyebrow reveal">Tequeños artesanales · Hechos a mano</span>
+        <h1 class="display reveal d1">El tequeño que se roba <span class="italic underline-hand">la fiesta</span>.</h1>
+        <p class="hero__sub reveal d2">
+          Queso duro envuelto en masa hojaldrada, frito al punto exacto. <strong>Crujiente por fuera, hilo de queso interminable por dentro.</strong> El que pruebas una vez y no paras. Pide 3 packs y el envío va por nuestra cuenta.
+        </p>
+        <div class="hero__hook reveal d3">
+          <span class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </span>
+          <span class="txt">Pide <b>3 packs</b> y te llevas <b>envío gratis</b> a tu puerta.</span>
+        </div>
+        <div class="hero__meta reveal d4">
+          <span class="hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14c0-3 2-6 8-6s8 3 8 6-2 5-8 5-8-2-8-5Z" fill="currentColor" fill-opacity=".15"/><path d="M5 13c2-1 4-1 7-1s5 0 7 1"/><path d="M5 15c2-1 4-1 7-1s5 0 7 1"/><path d="M12 8V5"/></svg>
+            <span><b>50 tequeños</b> por pack</span>
+          </span>
+          <span class="hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span><b>100% queso</b> duro</span>
+          </span>
+          <span class="hero__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Envío <b>gratis</b> al pedir 3</span>
+          </span>
+        </div>
+      </div>
+      <div class="hero__visual reveal d2">
+        <span class="hero__accent a1" aria-hidden="true">crujiente</span>
+        <span class="hero__accent a2" aria-hidden="true">¡hilo de queso!</span>
+        <div class="hero__img-wrap">
+          <span class="hero__badge-corner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor" fill-opacity=".18"/></svg>
+            Hechos a mano hoy
+          </span>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7d8466f9f2c0.jpg"
+               alt="Tequeños artesanales venezolanos dorados y crujientes con hilo de queso derretido y salsas para mojar"
+               loading="eager" fetchpriority="high" decoding="async"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1562967914-608f82629710?w=900&h=1100&fit=crop&q=80'">
+        </div>
+        <div class="price-sticker" aria-hidden="true">
+          <div class="price-sticker__inner">
+            <span class="price-sticker__top">Pack Familiar</span>
+            <span class="price-sticker__price">$15</span>
+            <span class="price-sticker__unit">50 tequeños</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__group">
+      <span class="ticker__item"><i class="ticker__dot"></i>Queso duro real</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Masa hojaldrada</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Crujiente garantizado</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Hechos a mano hoy</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Sin conservantes</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Paga al recibir</span>
+    </div>
+    <div class="ticker__group">
+      <span class="ticker__item"><i class="ticker__dot"></i>Queso duro real</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Masa hojaldrada</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Crujiente garantizado</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Hechos a mano hoy</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Sin conservantes</span>
+      <span class="ticker__item"><i class="ticker__dot"></i>Paga al recibir</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section problem" id="problema">
+  <div class="wrap">
+    <div class="problem__head">
+      <span class="eyebrow rojo center reveal">¿Te suena familiar?</span>
+      <h2 class="display-2 reveal d1">El problema con los tequeños de siempre.</h2>
+      <p class="lead reveal d2" style="margin-inline:auto">Quieres tequeños de verdad. Los que crujen. Los que hacen hilo. Pero casi nunca los encuentras. Esto es lo que pasa.</p>
+    </div>
+    <div class="problem__grid">
+      <div class="problem__visual reveal d1">
+        <div class="problem__img-wrap">
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/48f4570dc9ef.jpg"
+               alt="Tequeños dorados artesanales apilados en un plato, como deberían salir siempre"
+               loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&h=1100&fit=crop&q=80'">
+          <div class="problem__caption">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p><b>Así se ve un tequeño de verdad.</b> Dorado, crujiente, con hilo. Casi nunca lo consigues.</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem__cards">
+        <article class="pcard reveal d2">
+          <span class="pcard__num">1</span>
+          <h3>Los tequeños congelados del supermercado no saben a tequeños.</h3>
+          <p>Masa gomosa, queso barato, sin crujiente. No son tequeños, son imitaciones tristes que te decepcionan en cada mordida.</p>
+        </article>
+        <article class="pcard reveal d3">
+          <span class="pcard__num">2</span>
+          <h3>Cuando quieres tequeños buenos, no sabes dónde pedirlos.</h3>
+          <p>Quieres tequeños de los buenos, de los que hacen hilo, de los que crujen. Pero no conoces a nadie que los haga artesanalmente. Te conformas con los del supermercado.</p>
+        </article>
+        <article class="pcard reveal d4">
+          <span class="pcard__num">3</span>
+          <h3>Hacer tequeños en casa tarda horas y no quedan igual.</h3>
+          <p>Comprar la masa, el queso, armarlos, freírlos. Tres horas de trabajo y no quedan como los de la abuela. Demasiado esfuerzo para un resultado mediocre.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION / NAMED SYSTEM ============ -->
+<section class="section solution on-dark" id="solucion">
+  <div class="wrap solution__inner">
+    <div class="solution__head">
+      <span class="eyebrow center reveal">La solución</span>
+      <h2 class="display-2 reveal d1">El <em class="gold">Pack Familiar</em> de Tequeños La Esquina.</h2>
+      <p class="lead reveal d2">50 tequeños de queso duro, hechos a mano, listos para freír. Directo del congelador al aceite. Tres minutos y tienes la fiesta en la mesa.</p>
+      <div class="solution__system-tag reveal d3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Sistema: Pack Familiar · 50 tequeños
+      </div>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal d1">
+        <div class="pillar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c0-3 2-6 8-6s8 3 8 6-2 5-8 5-8-2-8-5Z" fill="currentColor" fill-opacity=".2"/><path d="M5 13c2-1 4-1 7-1s5 0 7 1"/><path d="M5 15c2-1 4-1 7-1s5 0 7 1"/><path d="M12 8V5"/></svg>
+        </div>
+        <h4>50 tequeños por pack</h4>
+        <p>Suficiente para 6 a 8 personas. La cantidad justa para una reunión, un cumpleaños o para tener en el congelador y no quedarte sin nada.</p>
+        <span class="pillar__tag">Cantidad real</span>
+      </article>
+      <article class="pillar reveal d2">
+        <div class="pillar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l2 5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9l2-5Z"/><path d="M9 4v3h6V4"/><path d="M9 13h6"/><path d="M9 16h4"/></svg>
+        </div>
+        <h4>Queso duro real</h4>
+        <p>No queso procesado, no imitación. Queso duro de verdad, el que hace hilo cuando lo muerdes. El que sabe a queso, no a plástico.</p>
+        <span class="pillar__tag">Sin imitaciones</span>
+      </article>
+      <article class="pillar reveal d3">
+        <div class="pillar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M12 7v6"/><path d="m9.5 10 2.5 3 2.5-3"/></svg>
+        </div>
+        <h4>Listos para freír</h4>
+        <p>Directo del congelador al aceite caliente. Tres minutos y listo. Sin descongelar, sin armar, sin lío. Como tener una fritura en casa sin trabajo.</p>
+        <span class="pillar__tag">3 minutos</span>
+      </article>
+      <article class="pillar reveal d4">
+        <div class="pillar__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+        </div>
+        <h4>Sin conservantes</h4>
+        <p>Hechos el día que te los llevas. Masa, queso, sal y nada más. Lo que comerías en casa de tu abuela, sin químicos raros ni sabores extraños.</p>
+        <span class="pillar__tag">Natural</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE STACK ============ -->
+<section class="section stack" id="valor">
+  <div class="wrap">
+    <div class="stack__grid">
+      <div class="stack__copy">
+        <span class="eyebrow reveal">Lo que realmente recibes</span>
+        <h2 class="display-2 reveal d1">El pack que <em class="red">vale $28</em> por $15.</h2>
+        <p class="lead reveal d2">Cuando pides un Pack Familiar no te llevas solo 50 tequeños. Te llevas todo esto:</p>
+        <ul class="stack__list reveal d3">
+          <li class="stack__item">
+            <div class="left">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="label">Pack Familiar — 50 tequeños<small>Queso duro envuelto en masa hojaldrada</small></span>
+            </div>
+            <span class="val">$15</span>
+          </li>
+          <li class="stack__item">
+            <div class="left">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="label">Queso duro importado<small>El que hace hilo, no imitación</small></span>
+            </div>
+            <span class="val">$5</span>
+          </li>
+          <li class="stack__item">
+            <div class="left">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="label">Masa hojaldrada hecha a mano<small>Receta artesanal, capa sobre capa</small></span>
+            </div>
+            <span class="val">$3</span>
+          </li>
+          <li class="stack__item">
+            <div class="left">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="label">Sin conservantes<small>Frescos, hechos el mismo día</small></span>
+            </div>
+            <span class="val">$2</span>
+          </li>
+          <li class="stack__item">
+            <div class="left">
+              <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+              <span class="label">Envío gratis al pedir 3 packs<small>A tu puerta, sin costo extra</small></span>
+            </div>
+            <span class="val">$3</span>
+          </li>
+          <li class="stack__total">
+            <span class="label">Total real<small>Lo que vale todo junto</small></span>
+            <span><span class="strike">$28</span><span class="val">$15</span></span>
+          </li>
+        </ul>
+        <p class="stack__note reveal d4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span class="hand-gold">o $45 por 3 packs con envío gratis</span>
+        </p>
+      </div>
+      <div class="stack__visual reveal d2">
+        <div class="stack__img-wrap">
+          <div class="stack__seal">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="txt">100% queso duro<small>Sin imitaciones</small></span>
+          </div>
+          <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/93b80e54cb16.jpg"
+               alt="Tequeño artesanal abierto mostrando el queso duro derretido en su interior"
+               loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1562967914-608f82629710?w=900&h=900&fit=crop&q=80'">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANS ============ -->
+<section class="section plans" id="planes">
+  <div class="wrap">
+    <div class="plans__head">
+      <span class="eyebrow center reveal">Elige tu pack</span>
+      <h2 class="display-2 reveal d1">Tres formas de pedir. <em class="red">La tercera es la que convence.</em></h2>
+      <p class="lead reveal d2" style="margin-inline:auto">Mientras más packs, más ahorro. Y al pedir 3, el envío va por nuestra cuenta.</p>
+    </div>
+    <div class="plans__grid">
+      <!-- Plan 1 -->
+      <article class="plan reveal d1">
+        <h3 class="plan__name">El individual</h3>
+        <p class="plan__desc">Para probar o para una merienda en casa.</p>
+        <div class="plan__price">
+          <span class="cur">$</span>
+          <span class="amt">15</span>
+        </div>
+        <p class="plan__unit">1 pack · 50 tequeños</p>
+        <span class="plan__ship">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Envío $3
+        </span>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 50 tequeños de queso duro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Hechos a mano el mismo día</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Listos para freír</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Paga al recibir</li>
+        </ul>
+        <a href="#pedir" class="plan__cta" data-plan="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          Pedir 1 pack
+        </a>
+      </article>
+
+      <!-- Plan 2 -->
+      <article class="plan reveal d2">
+        <h3 class="plan__name">El de a dos</h3>
+        <p class="plan__desc">Para tener siempre en el congelador.</p>
+        <div class="plan__price">
+          <span class="cur">$</span>
+          <span class="amt">30</span>
+          <span class="plan__save">Ahorras $3</span>
+        </div>
+        <p class="plan__unit">2 packs · 100 tequeños</p>
+        <span class="plan__ship">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Envío $3
+        </span>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 100 tequeños de queso duro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Para 12 a 16 personas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Listos para freír</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Paga al recibir</li>
+        </ul>
+        <a href="#pedir" class="plan__cta" data-plan="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          Pedir 2 packs
+        </a>
+      </article>
+
+      <!-- Plan 3 — DESTACADO -->
+      <article class="plan featured reveal d3">
+        <span class="plan__ribbon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Más pedido
+        </span>
+        <h3 class="plan__name">El de la fiesta</h3>
+        <p class="plan__desc">Para reuniones, eventos y no quedarte corto.</p>
+        <div class="plan__price">
+          <span class="cur">$</span>
+          <span class="amt">45</span>
+          <span class="plan__save">Ahorras $9</span>
+        </div>
+        <p class="plan__unit">3 packs · 150 tequeños</p>
+        <span class="plan__ship">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Envío GRATIS
+        </span>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> 150 tequeños de queso duro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Para 18 a 24 personas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Envío gratis a tu puerta</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Paga al recibir</li>
+        </ul>
+        <a href="#pedir" class="plan__cta" data-plan="3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          Pedir 3 packs · Envío gratis
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section class="section guarantee on-dark" id="garantia">
+  <div class="wrap">
+    <div class="guarantee__inner">
+      <div class="guarantee__seal reveal" aria-hidden="true">
+        <div class="content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="top">Garantía</span>
+          <span class="big">Crujiente</span>
+          <span class="small">o reemplazo</span>
+        </div>
+      </div>
+      <div class="guarantee__copy">
+        <span class="eyebrow reveal">Garantía Crujiente</span>
+        <h2 class="reveal d1">Si los primeros tequeños no crujen como prometemos, te reemplazamos el pack completo. Sin preguntas.</h2>
+        <p class="reveal d2">Es así de simple. Freí el primer lote. Si no crujen como te prometimos, si la masa no está hojaldrada, si el queso no hace hilo: nos escribes y te mandamos un pack nuevo. Sin reclamos, sin peleas, sin letra pequeña.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section class="section countdown" id="oferta">
+  <div class="wrap">
+    <div class="countdown__inner reveal">
+      <span class="eyebrow rojo center">Oferta de la semana</span>
+      <h2>Pide 3 packs y el envío va por nuestra cuenta.</h2>
+      <p class="countdown__sub">El envío gratis en el Pack Familiar de 3 dura solo unos días más. Después vuelve al precio normal.</p>
+      <div class="cd__grid" id="cd" role="timer" aria-live="polite" aria-label="Cuenta regresiva de la oferta">
+        <div class="cd__cell"><span class="cd__num" id="cd-d">0</span><span class="cd__lbl">Días</span></div>
+        <div class="cd__cell"><span class="cd__num" id="cd-h">00</span><span class="cd__lbl">Horas</span></div>
+        <div class="cd__cell"><span class="cd__num" id="cd-m">00</span><span class="cd__lbl">Min</span></div>
+        <div class="cd__cell"><span class="cd__num" id="cd-s">00</span><span class="cd__lbl">Seg</span></div>
+      </div>
+      <span class="cd__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        La oferta se reinicia cada 7 días — no esperes
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="faq__head">
+      <span class="eyebrow center reveal">Antes de pedir</span>
+      <h2 class="display-2 reveal d1">Las preguntas que todos hacen.</h2>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item reveal d1" open>
+        <summary class="faq__q">
+          <span>¿Cómo los preparo?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">Súper fácil. Saca los tequeños directo del congelador (sin descongelar), calienta aceite a fuego medio-alto, y fríelos 3 minutos hasta que estén dorados. Escurre en papel absorbente y listo. También los puedes hacer al horno a 200°C por 12-15 minutos si prefieres menos aceite.</div>
+      </details>
+      <details class="faq__item reveal d2">
+        <summary class="faq__q">
+          <span>¿Cuánto duran en el congelador?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">Hasta 3 meses en el congelador a -18°C, sin perder ni el crujiente ni el sabor. Como no llevan conservantes, mientras estén congelados se mantienen perfectos. Una vez fritos, te recomendamos comerlos en el momento — así es como más se disfrutan.</div>
+      </details>
+      <details class="faq__item reveal d3">
+        <summary class="faq__q">
+          <span>¿Cuánto tarda el envío?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">Entre 24 y 72 horas según tu zona. Los enviamos congelados con packaging térmico para que lleguen listos para tu congelador. Te avisamos por WhatsApp el día de la entrega para que estés al tanto.</div>
+      </details>
+      <details class="faq__item reveal d4">
+        <summary class="faq__q">
+          <span>¿Hacen envíos a todo el país?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">Sí, enviamos a todo el país. En ciudades principales la entrega es más rápida; en zonas remotas puede tardar hasta 72 horas. Si dudas sobre tu zona, escríbenos por WhatsApp y te confirmamos al instante.</div>
+      </details>
+      <details class="faq__item reveal d5">
+        <summary class="faq__q">
+          <span>¿Qué sabores tienen?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">El Pack Familiar clásico es de queso duro — el favorito de toda la vida. También tenemos tequeños de queso con tocino y tequeños dulces de guayaba y queso. Puedes pedir la mezcla que quieras escribiéndonos por WhatsApp después de hacer tu pedido.</div>
+      </details>
+      <details class="faq__item reveal d6">
+        <summary class="faq__q">
+          <span>¿Puedo pedir para evento?</span>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </summary>
+        <div class="faq__a">¡Claro! Hacemos pedidos grandes para cumpleaños, reuniones, oficinas y eventos. Si necesitas más de 3 packs, escríbenos por WhatsApp con la fecha y la cantidad, y te armamos un precio especial con envío incluido.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section class="section form-sec on-dark" id="pedir">
+  <div class="wrap form-sec__inner">
+    <div class="form-sec__copy">
+      <span class="eyebrow reveal">Pide ahora</span>
+      <h2 class="display-2 reveal d1">Mándanos tu pedido por WhatsApp.</h2>
+      <p class="lead reveal d2">Llena el formulario, te abrimos el chat con tu pedido listo para confirmar. Sin pagar por adelantado: <strong style="color:var(--dorado)">pagas al recibir.</strong></p>
+      <ul class="form-sec__perks reveal d3">
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Pago contra entrega — pagas cuando llega</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Envío gratis al pedir 3 packs o más</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Respuesta en menos de 15 minutos</li>
+        <li><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Garantía crujiente o reemplazo</li>
+      </ul>
+    </div>
+    <form class="form-card reveal d2" id="orderForm" novalidate>
+      <div class="form-card__head">
+        <h3>Arma tu pedido</h3>
+        <p>Datos para coordinar la entrega. Te contactamos por WhatsApp.</p>
+        <span class="micro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Paga al recibir · envío gratis al pedir 3
+        </span>
+      </div>
+      <div class="field">
+        <label for="f-name">Nombre <span class="req">*</span></label>
+        <input type="text" id="f-name" name="name" placeholder="¿Cómo te llamas?" required autocomplete="name">
+      </div>
+      <div class="field__row">
+        <div class="field">
+          <label for="f-phone">WhatsApp <span class="req">*</span></label>
+          <input type="tel" id="f-phone" name="phone" placeholder="Ej: +58 412 1234567" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="f-packs">¿Cuántos packs? <span class="req">*</span></label>
+          <select id="f-packs" name="packs" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="1 pack">1 pack — $15 (envío $3)</option>
+            <option value="2 packs">2 packs — $30 (envío $3)</option>
+            <option value="3 packs — ENVÍO GRATIS">3 packs — $45 (envío gratis)</option>
+            <option value="Más de 3 packs">Más de 3 packs</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-address">Dirección de entrega <span class="req">*</span></label>
+        <textarea id="f-address" name="address" placeholder="Calle, número, ciudad, referencias…" required autocomplete="street-address"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+      <p class="form-card__microcopy">PAGAS AL RECIBIR · SI PIDES 3 PACKS EL ENVÍO ES GRATIS</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14c0-3 2-6 8-6s8 3 8 6-2 5-8 5-8-2-8-5Z" fill="#3D2817" fill-opacity=".25"/><path d="M5 13c2-1 4-1 7-1s5 0 7 1"/><path d="M5 15c2-1 4-1 7-1s5 0 7 1"/><path d="M12 8V5"/></svg>
+          </span>
+          <span class="name">Tequeños La Esquina<small>Hechos a mano</small></span>
+        </div>
+        <p class="footer__tag">Tequeños artesanales venezolanos. Queso duro, masa hojaldrada, hechos el día que te los llevas. El sabor de la abuela, directo a tu congelador.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg> WhatsApp: +58 412 1234567</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> pedidos@tequenoslaesquina.com</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg> Envíos a todo el país</li>
+        </ul>
+      </div>
+      <div>
+        <h4>El pack</h4>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14c0-3 2-6 8-6s8 3 8 6-2 5-8 5-8-2-8-5Z" fill="currentColor" fill-opacity=".2"/><path d="M5 13c2-1 4-1 7-1s5 0 7 1"/><path d="M5 15c2-1 4-1 7-1s5 0 7 1"/><path d="M12 8V5"/></svg> 50 tequeños por pack</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg> Garantía crujiente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8Z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Envío gratis al pedir 3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2025</span> Tequeños La Esquina · Hechos a mano con queso duro de verdad.</span>
+      <span>Paga al recibir · Sin pagar por adelantado</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Año footer ---------- */
+  var y = document.getElementById('year'); if(y){ y.textContent = new Date().getFullYear(); }
+
+  /* ---------- localStorage seguro (modo privado / storage deshabilitado) ---------- */
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  /* ---------- Scroll progress + nav (con rAF throttle) ---------- */
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var ticking = false;
+  function onFrame(){
+    var h = document.documentElement;
+    var st = window.scrollY || h.scrollTop || document.body.scrollTop || 0;
+    var sh = (h.scrollHeight || document.body.scrollHeight) - h.clientHeight;
+    var pct = sh > 0 ? Math.min(100, (st / sh) * 100) : 0;
+    if(progress){ progress.style.width = pct + '%'; }
+    if(nav){ if(st > 30){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); } }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onFrame); }
+  }, {passive:true});
+  window.addEventListener('resize', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onFrame); }
+  }, {passive:true});
+  onFrame();
+
+  /* ---------- Reveal on scroll (IntersectionObserver + fallback) ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    document.documentElement.classList.add('no-io');
+    for(var i=0;i<reveals.length;i++){ reveals[i].classList.add('in'); }
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    for(var j=0;j<reveals.length;j++){ io.observe(reveals[j]); }
+  }
+
+  /* ---------- Countdown 7 días (localStorage persistente) ---------- */
+  var KEY = 'tequenos_cd_end_v1';
+  var SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+  var end = parseInt(lsGet(KEY) || '0', 10);
+  var now = Date.now();
+  if(!end || isNaN(end) || end < now){
+    end = now + SEVEN_DAYS;
+    lsSet(KEY, String(end));
+  }
+  var cdD = document.getElementById('cd-d');
+  var cdH = document.getElementById('cd-h');
+  var cdM = document.getElementById('cd-m');
+  var cdS = document.getElementById('cd-s');
+  function pad(n){ return n < 10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff = end - Date.now();
+    if(diff < 0){ diff = 0; }
+    var d = Math.floor(diff / (24*3600*1000));
+    var h = Math.floor((diff % (24*3600*1000)) / (3600*1000));
+    var m = Math.floor((diff % (3600*1000)) / (60*1000));
+    var s = Math.floor((diff % (60*1000)) / 1000);
+    if(cdD) cdD.textContent = d;
+    if(cdH) cdH.textContent = pad(h);
+    if(cdM) cdM.textContent = pad(m);
+    if(cdS) cdS.textContent = pad(s);
+    if(diff <= 0){
+      end = Date.now() + SEVEN_DAYS;
+      lsSet(KEY, String(end));
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- Preselección de plan en el formulario ---------- */
+  var PLAN_PREFIX = { '1':'1 pack', '2':'2 packs', '3':'3 packs' };
+  var fPacks = document.getElementById('f-packs');
+  document.querySelectorAll('[data-plan]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(!fPacks) return;
+      var want = PLAN_PREFIX[a.getAttribute('data-plan')];
+      if(!want) return;
+      for(var i=0;i<fPacks.options.length;i++){
+        if(fPacks.options[i].value.indexOf(want) === 0){
+          fPacks.selectedIndex = i;
+          fPacks.dispatchEvent(new Event('change'));
+          break;
+        }
+      }
+    });
+  });
+
+  /* ---------- Formulario → WhatsApp ---------- */
+  var form = document.getElementById('orderForm');
+  var WHATS = '584121234567'; // número de WhatsApp de la marca
+  var REQUIRED = ['f-name','f-phone','f-packs','f-address'];
+
+  function fieldOf(el){ return el ? el.closest('.field') : null; }
+  function clearInvalid(el){
+    var f = fieldOf(el);
+    if(f){ f.classList.remove('invalid'); }
+  }
+
+  if(form){
+    REQUIRED.forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener('input', function(){ clearInvalid(el); });
+      el.addEventListener('change', function(){ clearInvalid(el); });
+    });
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var firstInvalid = null;
+      REQUIRED.forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el) return;
+        var empty = !el.value || !el.value.trim();
+        var f = fieldOf(el);
+        if(empty){
+          if(f){ f.classList.add('invalid'); }
+          if(!firstInvalid){ firstInvalid = el; }
+        } else if(f){
+          f.classList.remove('invalid');
+        }
+      });
+
+      if(firstInvalid){
+        firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+        firstInvalid.focus({preventScroll:true});
+        return;
+      }
+
+      var name = (document.getElementById('f-name')||{}).value || '';
+      var phone = (document.getElementById('f-phone')||{}).value || '';
+      var packs = (document.getElementById('f-packs')||{}).value || '';
+      var address = (document.getElementById('f-address')||{}).value || '';
+
+      var lines = [
+        '¡Hola Tequeños La Esquina! Quiero hacer un pedido.',
+        '',
+        'Nombre: ' + name.trim(),
+        'WhatsApp: ' + phone.trim(),
+        'Packs: ' + packs,
+        'Dirección: ' + address.trim(),
+        '',
+        'Lo vi en la página. Quiero coordinar la entrega (pago al recibir).'
+      ];
+      var url = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  /* ---------- Smooth scroll para anclas internas ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var href = a.getAttribute('href');
+      if(href && href.length > 1){
+        var target = document.querySelector(href);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

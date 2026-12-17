@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOTOR FINO — Taller Mecánico | Diagnóstico Computarizado + Cambio de Aceite $49</title>
+<meta name="description" content="Diagnóstico computarizado + cambio de aceite premium por $49. Te decimos exactamente qué tiene tu auto antes de tocar nada. Paga al recibir." />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23FF6B1A'/%3E%3Cpath d='M15.4 6.6a3.7 3.7 0 0 0-5 5L5 17l2 2 5.4-5.4a3.7 3.7 0 0 0 5-5l-2.3 2.3-2-2 2.3-2.3z' fill='%230a0a0a'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --carbon:#1a1a1a;
+  --carbon-2:#222222;
+  --carbon-3:#2a2a2a;
+  --orange:#FF6B1A;
+  --orange-2:#ff8540;
+  --orange-dim:rgba(255,107,26,0.12);
+  --orange-line:rgba(255,107,26,0.35);
+  --white:#f5f5f5;
+  --steel:#6B7280;
+  --steel-2:#9ca3af;
+  --steel-line:rgba(107,114,128,0.25);
+  --border:rgba(245,245,245,0.08);
+  --border-2:rgba(245,245,245,0.16);
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--black);
+  color:var(--white);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  font-weight:400;
+}
+::selection{background:var(--orange);color:var(--black)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.os{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:0.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;width:100%}
+@media(min-width:768px){.wrap{padding:0 40px}}
+section[id],header[id]{scroll-margin-top:86px}
+
+/* ============ FILM GRAIN ============ */
+.grain{
+  position:fixed;inset:0;z-index:500;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:600;pointer-events:none;background:rgba(255,255,255,0.04)}
+.scroll-progress__bar{height:100%;background:linear-gradient(90deg,var(--orange) 0%,var(--orange-2) 100%);width:0%;transition:width 0.08s linear;box-shadow:0 0 14px rgba(255,107,26,0.7),0 0 30px rgba(255,107,26,0.35)}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(10,10,10,0);
+  backdrop-filter:blur(0px);
+  -webkit-backdrop-filter:blur(0px);
+  border-bottom:1px solid transparent;
+  transition:background 0.45s var(--ease),backdrop-filter 0.45s var(--ease),border-color 0.45s var(--ease),padding 0.45s var(--ease);
+  padding:18px 0;
+}
+.nav.scrolled{
+  background:rgba(10,10,10,0.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:12px 0;
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand__mark{
+  width:38px;height:38px;
+  background:var(--orange);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  box-shadow:0 6px 20px rgba(255,107,26,0.4);
+}
+.brand__mark svg{width:22px;height:22px;color:var(--black);transition:transform 0.5s var(--ease)}
+.brand:hover .brand__mark svg{transform:rotate(-24deg)}
+.brand__txt{display:flex;flex-direction:column;line-height:1}
+.brand__name{font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:0.04em;color:var(--white)}
+.brand__sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.22em;color:var(--steel);margin-top:3px;text-transform:uppercase}
+.nav__countdown{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 14px;
+  background:rgba(255,107,26,0.08);
+  border:1px solid var(--orange-line);
+  border-radius:10px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--white);
+  letter-spacing:0.04em;
+  white-space:nowrap;
+}
+.nav__countdown-pulse{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,107,26,0.6);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,26,0.6)}70%{box-shadow:0 0 0 8px rgba(255,107,26,0)}100%{box-shadow:0 0 0 0 rgba(255,107,26,0)}}
+.nav__countdown-label{color:var(--steel-2);text-transform:uppercase;letter-spacing:0.14em}
+.nav__countdown-time{color:var(--orange);font-weight:700}
+.nav__countdown-time b{color:var(--white);font-weight:700}
+@media(max-width:640px){
+  .nav__countdown-label{display:none}
+  .brand__sub{display:none}
+}
+@media(max-width:400px){
+  .nav__countdown{padding:7px 10px;font-size:10px;gap:7px}
+}
+
+/* ============ SECTION SHELL ============ */
+.section{position:relative;padding:88px 0}
+@media(min-width:768px){.section{padding:120px 0}}
+.section--tight{padding:64px 0}
+@media(min-width:768px){.section--tight{padding:88px 0}}
+.label{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:24px;
+}
+.label__num{color:var(--steel);font-weight:500}
+.label__line{width:36px;height:1px;background:var(--orange-line)}
+.h2{
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  font-size:clamp(32px,5.2vw,60px);
+  line-height:1.02;
+  letter-spacing:0.005em;
+  color:var(--white);
+  text-transform:none;
+}
+.h2 em{font-style:normal;color:var(--orange)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--steel-2);line-height:1.6;max-width:620px;font-weight:400}
+.lead strong{color:var(--white);font-weight:600}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
+.hero__bg{position:absolute;inset:0;z-index:0}
+.hero__bg img{width:100%;height:100%;object-fit:cover;opacity:0.34}
+.hero__bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(10,10,10,0.55) 0%,rgba(10,10,10,0.75) 50%,rgba(10,10,10,1) 100%),
+    linear-gradient(90deg,rgba(10,10,10,0.88) 0%,rgba(10,10,10,0.45) 55%,rgba(10,10,10,0.62) 100%);
+}
+.hero__grid{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 30% 50%,black 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 30% 50%,black 20%,transparent 80%)}
+.hero__inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media(min-width:1024px){.hero__inner{grid-template-columns:1.15fr 0.85fr;gap:64px}}
+.hero__copy{max-width:680px}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--orange);
+  padding:9px 16px;border:1px solid var(--orange-line);
+  border-radius:999px;background:rgba(10,10,10,0.55);backdrop-filter:blur(6px);
+  margin-bottom:32px;
+}
+.hero__eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.hero__title{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:clamp(40px,7vw,80px);
+  line-height:0.98;letter-spacing:0.005em;
+  color:var(--white);
+  margin-bottom:28px;
+  text-wrap:balance;
+}
+.hero__title em{font-style:normal;color:var(--orange);position:relative}
+.hero__title em::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--orange);opacity:0.14;z-index:-1}
+.hero__sub{
+  font-size:clamp(16px,1.7vw,19px);color:var(--steel-2);line-height:1.6;
+  max-width:560px;margin-bottom:40px;font-weight:400;
+}
+.hero__sub strong{color:var(--white);font-weight:600}
+.hero__sub .accent{color:var(--orange);font-weight:600}
+.hero__meta{
+  display:flex;flex-wrap:wrap;gap:0;
+  padding:24px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:44px;
+}
+.hero__meta-item{
+  flex:1;min-width:140px;
+  display:flex;flex-direction:column;gap:4px;
+  padding-right:20px;
+  position:relative;
+}
+.hero__meta-item:not(:last-child)::after{content:'';position:absolute;right:0;top:4px;bottom:4px;width:1px;background:var(--border)}
+@media(max-width:560px){.hero__meta-item{min-width:100%;padding:12px 0}.hero__meta-item:not(:last-child){border-bottom:1px solid var(--border)}.hero__meta-item::after{display:none!important}}
+.hero__meta-num{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:var(--white);line-height:1}
+.hero__meta-num span{color:var(--orange)}
+.hero__meta-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel)}
+
+.hero__scroll{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--steel-2);
+}
+.hero__scroll-line{position:relative;width:48px;height:1px;background:var(--steel-line);overflow:hidden}
+.hero__scroll-line::after{content:'';position:absolute;left:-48px;top:0;width:48px;height:100%;background:var(--orange);animation:slideLine 2.2s var(--ease) infinite}
+@keyframes slideLine{0%{left:-48px}60%{left:48px}100%{left:48px}}
+.hero__scroll-arrow{display:flex;flex-direction:column;gap:2px;color:var(--orange)}
+.hero__scroll-arrow svg{width:14px;height:14px;animation:bounceDown 2s var(--ease) infinite}
+@keyframes bounceDown{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* Hero visual panel */
+.hero__panel{
+  position:relative;border:1px solid var(--border-2);border-radius:16px;overflow:hidden;
+  background:var(--carbon);
+  aspect-ratio:4/5;
+  max-width:520px;width:100%;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+@media(min-width:1024px){.hero__panel{max-width:none}}
+.hero__panel img{width:100%;height:100%;object-fit:cover;opacity:0.9}
+.hero__panel::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.15) 0%,transparent 35%,rgba(10,10,10,0.85) 100%);z-index:1}
+.hero__panel-tag{
+  position:absolute;left:20px;top:20px;z-index:2;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:rgba(10,10,10,0.7);backdrop-filter:blur(10px);
+  border:1px solid var(--border-2);border-radius:10px;
+}
+.hero__panel-tag-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.hero__panel-tag-t{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--white)}
+.hero__panel-card{
+  position:absolute;left:20px;right:20px;bottom:20px;z-index:2;
+  background:rgba(10,10,10,0.82);backdrop-filter:blur(16px);
+  border:1px solid var(--border-2);border-radius:14px;
+  padding:20px;
+}
+.hero__panel-card-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--steel-2);margin-bottom:8px}
+.hero__panel-card-price{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.hero__panel-card-price .cur{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--white);line-height:1}
+.hero__panel-card-price .cur span{color:var(--orange)}
+.hero__panel-card-old{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--steel);text-decoration:line-through}
+.hero__panel-card-note{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--orange);margin-top:8px;display:flex;align-items:center;gap:6px}
+
+/* corner brackets */
+.bracket{position:absolute;width:22px;height:22px;border-color:var(--orange);pointer-events:none;z-index:2}
+.bracket--tl{top:-1px;left:-1px;border-top:2px solid;border-left:2px solid}
+.bracket--tr{top:-1px;right:-1px;border-top:2px solid;border-right:2px solid}
+.bracket--bl{bottom:-1px;left:-1px;border-bottom:2px solid;border-left:2px solid}
+.bracket--br{bottom:-1px;right:-1px;border-bottom:2px solid;border-right:2px solid}
+
+/* ============ PROBLEM ============ */
+.problem{background:var(--black);position:relative}
+.problem__head{max-width:760px;margin-bottom:56px}
+.pain-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:760px){.pain-grid{grid-template-columns:repeat(3,1fr);gap:24px}}
+.pain{
+  position:relative;
+  background:var(--carbon);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:32px 28px;
+  transition:transform 0.5s var(--ease),border-color 0.5s var(--ease),background 0.5s var(--ease);
+  overflow:hidden;
+}
+.pain::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform 0.5s var(--ease)}
+.pain:hover{transform:translateY(-4px);border-color:var(--border-2);background:var(--carbon-2)}
+.pain:hover::before{transform:scaleY(1)}
+.pain__num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--steel);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.pain__num::after{content:'';flex:1;height:1px;background:var(--steel-line)}
+.pain__icon{
+  width:54px;height:54px;border-radius:12px;
+  background:var(--orange-dim);border:1px solid var(--orange-line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);margin-bottom:22px;
+  transition:transform 0.4s var(--ease);
+}
+.pain:hover .pain__icon{transform:rotate(-6deg) scale(1.04)}
+.pain__icon svg{width:28px;height:28px}
+.pain__title{font-family:'Oswald',sans-serif;font-weight:600;font-size:21px;line-height:1.18;color:var(--white);margin-bottom:14px}
+.pain__body{font-size:15px;color:var(--steel-2);line-height:1.6}
+.pain__body strong{color:var(--white);font-weight:500}
+
+/* ============ SOLUTION ============ */
+.solution{background:var(--carbon);position:relative;overflow:hidden}
+.solution__bg{position:absolute;inset:0;z-index:0}
+.solution__bg img{width:100%;height:100%;object-fit:cover;opacity:0.10}
+.solution__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--carbon) 0%,rgba(26,26,26,0.7) 100%)}
+.solution__inner{position:relative;z-index:2}
+.solution__head{max-width:760px;margin-bottom:56px}
+.solution__named{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:10px 18px;
+  border:1px solid var(--orange-line);background:var(--orange-dim);
+  border-radius:999px;margin-bottom:24px;
+}
+.solution__named svg{width:15px;height:15px;color:var(--orange)}
+.solution__named-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--steel-2)}
+.solution__named-name{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:0.04em;color:var(--orange);text-transform:uppercase}
+
+.pillars{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:840px){.pillars{grid-template-columns:repeat(3,1fr);gap:24px}}
+.pillar{
+  position:relative;
+  background:rgba(10,10,10,0.6);backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:34px 28px 28px;
+  transition:border-color 0.5s var(--ease),transform 0.5s var(--ease),box-shadow 0.5s var(--ease);
+  overflow:hidden;
+}
+.pillar::after{
+  content:'+';position:absolute;top:12px;right:14px;
+  font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--steel-line);
+}
+.pillar:hover{border-color:var(--orange-line);transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,0.45)}
+.pillar__num{font-family:'Oswald',sans-serif;font-weight:700;font-size:48px;color:var(--orange);opacity:0.16;line-height:1;position:absolute;right:20px;top:30px;pointer-events:none}
+.pillar__icon{width:58px;height:58px;border-radius:12px;background:var(--carbon-2);border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;color:var(--orange);margin-bottom:22px;position:relative;transition:background 0.4s var(--ease),border-color 0.4s var(--ease)}
+.pillar:hover .pillar__icon{background:var(--orange-dim);border-color:var(--orange-line)}
+.pillar__icon svg{width:30px;height:30px}
+.pillar__title{font-family:'Oswald',sans-serif;font-weight:600;font-size:21px;color:var(--white);margin-bottom:12px;line-height:1.2}
+.pillar__body{font-size:15px;color:var(--steel-2);line-height:1.6}
+.pillar__body strong{color:var(--white);font-weight:500}
+.pillar__spec{
+  margin-top:22px;padding-top:16px;border-top:1px dashed var(--steel-line);
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.pillar__spec b{color:var(--orange);font-weight:500}
+
+/* ============ BAND (divider industrial) ============ */
+.band{position:relative;background:var(--black);overflow:hidden}
+.band::before,.band::after{
+  content:'';position:absolute;left:0;right:0;height:5px;z-index:3;
+  background:repeating-linear-gradient(-45deg,var(--orange) 0 10px,transparent 10px 20px);
+  opacity:0.35;
+}
+.band::before{top:0}
+.band::after{bottom:0}
+.band__img{position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(45deg,rgba(245,245,245,0.015) 0 2px,transparent 2px 12px),var(--carbon)}
+.band__img img{width:100%;height:100%;object-fit:cover;opacity:0.2;filter:grayscale(0.25) contrast(1.05)}
+.band__img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--black) 0%,rgba(10,10,10,0.35) 30%,rgba(10,10,10,0.35) 70%,var(--black) 100%)}
+.band__inner{position:relative;z-index:2;padding:88px 0;text-align:center;max-width:780px;margin:0 auto}
+.ruler{
+  height:16px;margin:0 auto 30px;max-width:520px;opacity:0.9;
+  background:
+    repeating-linear-gradient(90deg,var(--steel-line) 0 1px,transparent 1px 10px) left bottom/100% 8px no-repeat,
+    repeating-linear-gradient(90deg,var(--orange-line) 0 1px,transparent 1px 50px) left bottom/100% 16px no-repeat;
+}
+.band__tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.26em;color:var(--orange);text-transform:uppercase;display:inline-flex;align-items:center;gap:14px;margin-bottom:20px}
+.band__tag::before,.band__tag::after{content:'';width:34px;height:1px;background:var(--orange-line)}
+.band__txt{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(24px,3.6vw,40px);line-height:1.15;color:var(--white);text-wrap:balance}
+.band__txt em{font-style:normal;color:var(--orange)}
+.band__specs{margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.band__specs span{
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--steel-2);padding:8px 14px;border:1px solid var(--border);
+  background:rgba(10,10,10,0.55);border-radius:8px;
+}
+
+/* ============ VALUE STACK ============ */
+.value{background:var(--black);position:relative}
+.value__head{max-width:760px;margin-bottom:48px}
+.value__layout{display:grid;grid-template-columns:1fr;gap:40px;align-items:start}
+@media(min-width:980px){.value__layout{grid-template-columns:1.12fr 0.88fr;gap:56px}}
+.stack{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--carbon)}
+.stack__item{display:flex;align-items:center;gap:20px;padding:22px 24px;border-bottom:1px solid var(--border);transition:background 0.4s var(--ease)}
+.stack__item:last-child{border-bottom:none}
+.stack__item:hover{background:var(--carbon-2)}
+.stack__icon{width:44px;height:44px;border-radius:10px;background:var(--orange-dim);display:flex;align-items:center;justify-content:center;color:var(--orange);flex-shrink:0}
+.stack__icon svg{width:24px;height:24px}
+.stack__txt{flex:1;min-width:0}
+.stack__name{font-size:15px;color:var(--white);font-weight:500;margin-bottom:2px}
+.stack__desc{font-size:13px;color:var(--steel)}
+.stack__val{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--steel-2);text-align:right;flex-shrink:0;white-space:nowrap}
+.stack__val b{color:var(--white);font-weight:500}
+.stack__total{display:flex;align-items:center;justify-content:space-between;padding:26px 24px;background:rgba(255,107,26,0.05);border-top:1px solid var(--orange-line)}
+.stack__total-lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel-2)}
+.stack__total-val{font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;color:var(--white)}
+.stack__total-val s{color:var(--steel);font-size:18px;margin-right:10px;text-decoration:line-through;text-decoration-color:var(--orange)}
+
+.pricecol{display:flex;flex-direction:column;gap:16px}
+@media(min-width:980px){.pricecol{position:sticky;top:96px}}
+.pricebox{
+  position:relative;
+  background:linear-gradient(160deg,var(--carbon) 0%,#151515 100%);
+  border:1px solid var(--orange-line);
+  border-radius:20px;
+  padding:36px 32px;
+  overflow:hidden;
+}
+.pricebox::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--orange-2))}
+.pricebox::after{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,0.12) 0%,transparent 70%);pointer-events:none}
+.pricebox__badge{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--black);background:var(--orange);
+  padding:6px 12px;border-radius:6px;margin-bottom:24px;font-weight:700;
+}
+.pricebox__price{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.pricebox__cur{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--steel-2);font-weight:500}
+.pricebox__num{font-family:'Oswald',sans-serif;font-size:clamp(72px,7vw,88px);font-weight:700;color:var(--white);line-height:0.9;letter-spacing:-0.02em}
+.pricebox__save{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--orange);margin-bottom:24px;letter-spacing:0.04em}
+.pricebox__save b{color:var(--white);font-weight:700}
+.pricebox__list{list-style:none;margin:0 0 28px;padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pricebox__list li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--steel-2);padding:7px 0}
+.pricebox__list li svg{width:16px;height:16px;color:var(--orange);flex-shrink:0}
+.pricebox__cta{
+  display:block;width:100%;
+  background:var(--orange);color:var(--black);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:18px;letter-spacing:0.04em;
+  padding:18px 24px;border-radius:12px;
+  text-align:center;text-transform:uppercase;
+  transition:transform 0.4s var(--ease),box-shadow 0.4s var(--ease),background 0.4s var(--ease);
+  box-shadow:0 10px 30px rgba(255,107,26,0.3);
+  position:relative;overflow:hidden;
+}
+.pricebox__cta::after{
+  content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0.35) 50%,transparent 100%);
+  transform:skewX(-20deg);transition:left 0.7s var(--ease);
+}
+.pricebox__cta:hover{background:var(--orange-2);transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,107,26,0.45)}
+.pricebox__cta:hover::after{left:130%}
+.pricebox__cta span{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.14em;opacity:0.75;margin-top:3px;text-transform:none}
+.pricebox__note{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--steel);text-align:center;
+}
+.pricebox__note svg{width:13px;height:13px;color:var(--orange);flex-shrink:0}
+
+/* ============ PROCESS ============ */
+.process{background:var(--carbon);position:relative}
+.process__head{max-width:720px;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:1fr;gap:20px;position:relative}
+@media(min-width:840px){.steps{grid-template-columns:repeat(3,1fr);gap:0}}
+@media(min-width:840px){.steps::before{content:'';position:absolute;top:36px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--orange-line),var(--orange-line),transparent);z-index:0}}
+.step{position:relative;background:var(--black);border:1px solid var(--border);border-radius:16px;padding:32px 28px;transition:border-color 0.4s var(--ease)}
+@media(min-width:840px){.step{background:transparent;border:none;padding:0 20px}}
+.step:hover{border-color:var(--orange-line)}
+@media(min-width:840px){.step:hover{background:transparent}}
+.step__num{
+  position:relative;z-index:2;
+  width:72px;height:72px;border-radius:50%;
+  background:var(--black);border:2px solid var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;color:var(--orange);
+  margin-bottom:24px;
+  box-shadow:0 0 0 6px var(--carbon);
+  transition:background 0.4s var(--ease),color 0.4s var(--ease),box-shadow 0.4s var(--ease);
+}
+.step:hover .step__num{background:var(--orange);color:var(--black);box-shadow:0 0 0 6px var(--carbon),0 0 28px rgba(255,107,26,0.35)}
+.step__title{font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;color:var(--white);margin-bottom:12px;line-height:1.2}
+.step__body{font-size:15px;color:var(--steel-2);line-height:1.6}
+.step__body strong{color:var(--white);font-weight:500}
+.step__meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--orange);margin-top:16px;display:flex;align-items:center;gap:8px}
+
+/* ============ GUARANTEE ============ */
+.guarantee{background:var(--black);position:relative}
+.guarantee__box{
+  position:relative;
+  background:linear-gradient(135deg,var(--carbon) 0%,var(--carbon-2) 100%);
+  border:1px solid var(--orange-line);
+  border-radius:24px;
+  padding:48px 32px;
+  overflow:hidden;
+  display:grid;grid-template-columns:1fr;gap:36px;align-items:center;
+}
+@media(min-width:840px){.guarantee__box{grid-template-columns:auto 1fr;gap:56px;padding:56px 56px}}
+.guarantee__seal{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--orange);color:var(--black);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex-shrink:0;margin:0 auto;
+  box-shadow:0 0 0 8px rgba(255,107,26,0.12),0 20px 50px rgba(255,107,26,0.3);
+  position:relative;
+}
+.guarantee__seal::before{content:'';position:absolute;inset:-18px;border:1px dashed var(--orange-line);border-radius:50%;animation:spin 36s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guarantee__seal svg{width:38px;height:38px;margin-bottom:4px}
+.guarantee__seal-txt{font-family:'Oswald',sans-serif;font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;line-height:1}
+.guarantee__title{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.1;color:var(--white);margin-bottom:18px;text-wrap:balance}
+.guarantee__title em{font-style:normal;color:var(--orange)}
+.guarantee__body{font-size:17px;color:var(--steel-2);line-height:1.6;max-width:640px}
+.guarantee__body strong{color:var(--white);font-weight:600}
+.guarantee__badge{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);padding:8px 14px;border:1px dashed var(--orange-line);border-radius:999px}
+
+/* ============ FAQ ============ */
+.faq{background:var(--carbon);position:relative}
+.faq__layout{display:grid;grid-template-columns:1fr;gap:48px;align-items:start}
+@media(min-width:980px){.faq__layout{grid-template-columns:1.22fr 0.78fr;gap:64px}}
+.faq__head{max-width:720px;margin-bottom:48px}
+.faq__list{border-top:1px solid var(--border)}
+.faq__item{border-bottom:1px solid var(--border)}
+.faq__q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:24px 4px;text-align:left;
+  font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(17px,1.8vw,21px);
+  color:var(--white);line-height:1.3;
+  transition:color 0.4s var(--ease);
+}
+.faq__q:hover{color:var(--orange)}
+.faq__q-icon{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  border:1px solid var(--border-2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);transition:transform 0.4s var(--ease),background 0.4s var(--ease);
+}
+.faq__item.open .faq__q-icon{transform:rotate(45deg);background:var(--orange);color:var(--black);border-color:var(--orange)}
+.faq__q-icon svg{width:16px;height:16px}
+.faq__a{max-height:0;overflow:hidden;transition:max-height 0.5s var(--ease)}
+.faq__a-inner{padding:0 4px 24px;font-size:16px;color:var(--steel-2);line-height:1.65;max-width:760px}
+.faq__a-inner strong{color:var(--white);font-weight:600}
+
+.faq__aside{display:flex;flex-direction:column;gap:22px}
+@media(min-width:980px){.faq__aside{position:sticky;top:96px}}
+.faq__aside-figure{position:relative;border:1px solid var(--border-2);border-radius:16px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(0,0,0,0.4);background:repeating-linear-gradient(45deg,rgba(245,245,245,0.02) 0 2px,transparent 2px 10px),var(--carbon-2)}
+.faq__aside-figure img{width:100%;height:100%;object-fit:cover;opacity:0.92}
+.faq__aside-figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0.05) 40%,rgba(10,10,10,0.8) 100%)}
+.faq__aside-cap{
+  position:absolute;bottom:14px;left:14px;right:14px;z-index:2;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--white);background:rgba(10,10,10,0.72);border:1px solid var(--border-2);
+  padding:9px 12px;border-radius:9px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;
+}
+.faq__aside-cap svg{width:14px;height:14px;color:var(--orange);flex-shrink:0}
+.faq__aside-card{background:var(--black);border:1px solid var(--border);border-radius:16px;padding:26px 24px}
+.faq__aside-card-t{font-family:'Oswald',sans-serif;font-weight:600;font-size:18px;color:var(--white);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.faq__aside-card-t svg{width:20px;height:20px;color:var(--orange);flex-shrink:0}
+.faq__aside-card ul{list-style:none}
+.faq__aside-card li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--steel-2);padding:9px 0;border-bottom:1px dashed var(--steel-line)}
+.faq__aside-card li:last-child{border-bottom:none}
+.faq__aside-card li svg{width:16px;height:16px;color:var(--orange);flex-shrink:0;margin-top:3px}
+
+/* ============ FORM / CTA ============ */
+.cta{background:var(--black);position:relative;overflow:hidden}
+.cta__bg{position:absolute;inset:0;z-index:0;opacity:0.16}
+.cta__bg img{width:100%;height:100%;object-fit:cover}
+.cta__bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--black) 0%,rgba(10,10,10,0.72) 50%,var(--black) 100%)}
+.cta__inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media(min-width:1024px){.cta__inner{grid-template-columns:0.9fr 1.1fr;gap:72px}}
+.cta__copy{max-width:520px}
+.cta__price{display:flex;align-items:baseline;gap:12px;margin:24px 0 28px}
+.cta__price-num{font-family:'Oswald',sans-serif;font-size:72px;font-weight:700;color:var(--white);line-height:1}
+.cta__price-num span{color:var(--orange)}
+.cta__price-old{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--steel);text-decoration:line-through;text-decoration-color:var(--orange)}
+.cta__note{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--orange-dim);border:1px solid var(--orange-line);border-radius:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;color:var(--white);margin-top:24px}
+.cta__note svg{width:18px;height:18px;color:var(--orange);flex-shrink:0}
+
+.form{
+  position:relative;background:var(--carbon);
+  border:1px solid var(--border-2);border-radius:20px;
+  padding:36px 28px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+@media(min-width:640px){.form{padding:44px 40px}}
+.form__head{margin-bottom:28px}
+.form__title{font-family:'Oswald',sans-serif;font-weight:600;font-size:24px;color:var(--white);margin-bottom:6px}
+.form__sub{font-size:14px;color:var(--steel-2)}
+.form__row{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+@media(min-width:560px){.form__row--2{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field__lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--steel-2)}
+.field__lbl b{color:var(--orange)}
+.field__input,.field__textarea,.field__select{
+  width:100%;
+  background:var(--black);
+  border:1px solid var(--border-2);
+  border-radius:10px;
+  padding:14px 16px;
+  font-size:15px;color:var(--white);
+  transition:border-color 0.3s var(--ease),background 0.3s var(--ease),box-shadow 0.3s var(--ease);
+  font-family:'Inter',sans-serif;
+}
+.field__input::placeholder,.field__textarea::placeholder{color:var(--steel)}
+.field__input:focus,.field__textarea:focus,.field__select:focus{outline:none;border-color:var(--orange);background:var(--carbon-2);box-shadow:0 0 0 3px var(--orange-dim)}
+.field__textarea{resize:vertical;min-height:96px;font-family:'Inter',sans-serif}
+.field__select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FF6B1A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer}
+.field__select option{background:var(--carbon);color:var(--white)}
+.form__submit{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:100%;margin-top:8px;
+  background:var(--orange);color:var(--black);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:18px;letter-spacing:0.04em;text-transform:uppercase;
+  padding:20px 24px;border-radius:12px;
+  transition:transform 0.4s var(--ease),box-shadow 0.4s var(--ease),background 0.4s var(--ease);
+  box-shadow:0 12px 34px rgba(255,107,26,0.32);
+}
+.form__submit:hover{background:var(--orange-2);transform:translateY(-2px);box-shadow:0 16px 44px rgba(255,107,26,0.48)}
+.form__submit svg{width:20px;height:20px}
+.form__micro{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.08em;color:var(--steel-2);text-align:center}
+.form__micro svg{width:14px;height:14px;color:#25D366;flex-shrink:0}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--carbon);border-top:1px solid var(--border);padding:48px 0 32px}
+.footer__inner{display:flex;flex-direction:column;gap:32px}
+@media(min-width:768px){.footer__inner{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+.footer__brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.footer__txt{font-size:13px;color:var(--steel);max-width:340px;line-height:1.6}
+.footer__contact{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--steel-2);line-height:1.9}
+.footer__contact b{color:var(--white);font-weight:500}
+.footer__bot{border-top:1px solid var(--border);padding-top:24px;display:flex;flex-direction:column;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--steel);letter-spacing:0.06em}
+@media(min-width:640px){.footer__bot{flex-direction:row;justify-content:space-between}}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.8s var(--ease),transform 0.8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.08s}
+.reveal-delay-2{transition-delay:0.16s}
+.reveal-delay-3{transition-delay:0.24s}
+.reveal-delay-4{transition-delay:0.32s}
+.reveal-delay-5{transition-delay:0.4s}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- FILM GRAIN -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- SCROLL PROGRESS -->
+<div class="scroll-progress"><div class="scroll-progress__bar" id="progressBar"></div></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="brand" aria-label="MOTOR FINO — Inicio">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg>
+      </span>
+      <span class="brand__txt">
+        <span class="brand__name">MOTOR FINO</span>
+        <span class="brand__sub">Taller Mecánico</span>
+      </span>
+    </a>
+    <div class="nav__countdown" id="navCountdown" aria-live="polite">
+      <span class="nav__countdown-pulse" aria-hidden="true"></span>
+      <span class="nav__countdown-label">Oferta termina en</span>
+      <span class="nav__countdown-time" id="countdownTime"><b>7</b>d <b>00</b>h <b>00</b>m <b>00</b>s</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero__bg">
+    <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=80" alt="Mecánico trabajando bajo el capó abierto de un auto en el taller" fetchpriority="high" decoding="async" />
+  </div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <div class="hero__copy reveal">
+      <span class="hero__eyebrow"><span class="hero__eyebrow-dot"></span>Taller mecánico · Servicio confiable</span>
+      <h1 class="hero__title">Tu auto merece <em>manos que saben</em> lo que hacen.</h1>
+      <p class="hero__sub"><strong>Diagnóstico computarizado + cambio de aceite premium por $49.</strong> Te decimos exactamente qué tiene tu auto, qué necesita, y cuánto cuesta —<span class="accent"> antes de tocar nada.</span> Paga al recibir.</p>
+      <div class="hero__meta">
+        <div class="hero__meta-item">
+          <span class="hero__meta-num"><span>15</span> años</span>
+          <span class="hero__meta-lbl">De experiencia</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">+<span>3,000</span></span>
+          <span class="hero__meta-lbl">Autos atendidos</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-num">Scanner<span> pro</span></span>
+          <span class="hero__meta-lbl">Diagnóstico computarizado</span>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true">
+        <span class="hero__scroll-line"></span>
+        <span>Desliza para ver</span>
+        <span class="hero__scroll-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </span>
+      </div>
+    </div>
+    <div class="hero__panel reveal reveal-delay-2">
+      <span class="bracket bracket--tl" aria-hidden="true"></span><span class="bracket bracket--tr" aria-hidden="true"></span><span class="bracket bracket--bl" aria-hidden="true"></span><span class="bracket bracket--br" aria-hidden="true"></span>
+      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80" alt="Manos de mecánico ajustando el motor con una llave" fetchpriority="high" decoding="async" />
+      <div class="hero__panel-tag">
+        <span class="hero__panel-tag-dot"></span>
+        <span class="hero__panel-tag-t">En taller ahora</span>
+      </div>
+      <div class="hero__panel-card">
+        <div class="hero__panel-card-lbl">Servicio del día</div>
+        <div class="hero__panel-card-price">
+          <span class="cur">$<span>49</span></span>
+          <span class="hero__panel-card-old">$170</span>
+        </div>
+        <div class="hero__panel-card-note">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Diagnóstico + Aceite premium
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section problem" id="problema">
+  <div class="wrap">
+    <div class="problem__head reveal">
+      <span class="label"><span class="label__num">// 01</span><span class="label__line"></span> El problema</span>
+      <h2 class="h2">Ser dueño de auto no debería sentirse como <em>jugarte la lotería</em> cada vez que lo llevas al taller.</h2>
+    </div>
+    <div class="pain-grid">
+      <article class="pain reveal">
+        <div class="pain__num">DOLOR 01</div>
+        <div class="pain__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.4"/><path d="M12 17.5h.01"/></svg>
+        </div>
+        <h3 class="pain__title">No sabes qué tiene tu auto y le tienes miedo al mecánico.</h3>
+        <p class="pain__body">Te cobran de más, te <strong>inventan problemas</strong> que no existen, y cuando llega la factura no entiendes ni la mitad de lo que te cobraron. Sales del taller con más dudas de las que entraste.</p>
+      </article>
+      <article class="pain reveal reveal-delay-1">
+        <div class="pain__num">DOLOR 02</div>
+        <div class="pain__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </div>
+        <h3 class="pain__title">Cada taller te dice algo diferente.</h3>
+        <p class="pain__body">Llevas tu auto a tres lugares y te dan <strong>tres diagnósticos distintos</strong>, con tres precios distintos y tres urgencias distintas. Al final no sabes en quién confiar, ni quién te está diciendo la verdad.</p>
+      </article>
+      <article class="pain reveal reveal-delay-2">
+        <div class="pain__num">DOLOR 03</div>
+        <div class="pain__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <h3 class="pain__title">Tu auto hace un ruido raro y lo estás ignorando.</h3>
+        <p class="pain__body">Ese sonido que aparece a veces, en ciertas curvas, al frenar. Lo ignoras porque no sabes qué es y le tienes miedo al presupuesto. Pero <strong>cada día que esperas, el problema se hace más caro</strong> — y más peligroso.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section class="section solution" id="solucion">
+  <div class="solution__bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1600&q=70" alt="" decoding="async" />
+  </div>
+  <div class="wrap solution__inner">
+    <div class="solution__head reveal">
+      <div class="solution__named">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg>
+        <span class="solution__named-tag">Named System</span>
+        <span class="solution__named-name">Servicio Motor Fino</span>
+      </div>
+      <span class="label"><span class="label__num">// 02</span><span class="label__line"></span> La solución</span>
+      <h2 class="h2">Un servicio completo que te dice <em>la verdad</em> sobre tu auto.</h2>
+      <p class="lead" style="margin-top:20px">No adivinamos. No inventamos. Conectamos tu auto, te mostramos lo que dice, y tú decides qué hacer con esa información.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="pillar__num" aria-hidden="true">01</span>
+        <div class="pillar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 12.5l2.5-3 2 2.5 2-3.5 2.5 4"/><path d="M9 20h6"/><path d="M12 17v3"/></svg>
+        </div>
+        <h3 class="pillar__title">Diagnóstico computarizado real</h3>
+        <p class="pillar__body">Conectamos tu auto al <strong>scanner profesional OBD2</strong> y leemos cada sensor: motor, transmisión, frenos, batería. Te mostramos en pantalla exactamente qué dice. Sin inventar, sin asustar.</p>
+        <div class="pillar__spec"><b>Scanner OBD2</b> · resultado en 15 min</div>
+      </article>
+      <article class="pillar reveal reveal-delay-1">
+        <span class="pillar__num" aria-hidden="true">02</span>
+        <div class="pillar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <h3 class="pillar__title">Cambio de aceite premium</h3>
+        <p class="pillar__body">Aceite <strong>sintético de alta gama</strong> (5W-30 o el que pide tu auto), filtro de aceite nuevo, y todo incluido en el precio. Lo que ves en el anuncio, es lo que pagas. Sin sorpresas.</p>
+        <div class="pillar__spec"><b>Sintético alta gama</b> · hasta 5 litros</div>
+      </article>
+      <article class="pillar reveal reveal-delay-2">
+        <span class="pillar__num" aria-hidden="true">03</span>
+        <div class="pillar__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+        </div>
+        <h3 class="pillar__title">Presupuesto honesto antes de tocar nada</h3>
+        <p class="pillar__body">Te decimos <strong>qué necesita, qué cuesta cada cosa, y qué puede esperar</strong>. Tú decides qué se hace hoy, qué puede esperar, y qué no hace falta tocar. Cero presión.</p>
+        <div class="pillar__spec"><b>Por escrito</b> · tú decides qué se hace</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND INDUSTRIAL ============ -->
+<section class="band" aria-label="Precisión de taller">
+  <div class="band__img" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=70" alt="" decoding="async" />
+  </div>
+  <div class="wrap band__inner">
+    <div class="ruler" aria-hidden="true"></div>
+    <span class="band__tag">Banco de trabajo</span>
+    <p class="band__txt">Cada tuerca a su torque.<br><em>Cada medida verificada dos veces.</em></p>
+    <div class="band__specs">
+      <span>Scanner OBD2</span>
+      <span>Aceite sintético</span>
+      <span>Filtro nuevo</span>
+      <span>Reporte escrito</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUE STACK ============ -->
+<section class="section value" id="incluye">
+  <div class="wrap">
+    <div class="value__head reveal">
+      <span class="label"><span class="label__num">// 03</span><span class="label__line"></span> Qué incluye</span>
+      <h2 class="h2">Todo esto por <em>$49</em>. No es un precio con letra chica.</h2>
+      <p class="lead" style="margin-top:18px">El valor real de este servicio, pieza por pieza, es de $170. Te lo cobramos $49 porque queremos que pruebes el taller. Si vuelves, ganamos juntos. Si no, perdimos $121 — y lo asumimos.</p>
+    </div>
+    <div class="value__layout">
+      <div class="stack reveal">
+        <div class="stack__item">
+          <div class="stack__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 12.5l2.5-3 2 2.5 2-3.5 2.5 4"/><path d="M9 20h6"/><path d="M12 17v3"/></svg>
+          </div>
+          <div class="stack__txt">
+            <div class="stack__name">Diagnóstico computarizado completo</div>
+            <div class="stack__desc">Scanner OBD2 profesional · todos los sistemas</div>
+          </div>
+          <div class="stack__val">Valor <b>$60</b></div>
+        </div>
+        <div class="stack__item">
+          <div class="stack__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9 13a3 3 0 0 0 3 3"/></svg>
+          </div>
+          <div class="stack__txt">
+            <div class="stack__name">Cambio de aceite sintético premium</div>
+            <div class="stack__desc">Hasta 5 litros · sintético alta gama</div>
+          </div>
+          <div class="stack__val">Valor <b>$45</b></div>
+        </div>
+        <div class="stack__item">
+          <div class="stack__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5"/><path d="M2 3h20"/></svg>
+          </div>
+          <div class="stack__txt">
+            <div class="stack__name">Filtro de aceite nuevo</div>
+            <div class="stack__desc">Instalado y sellado</div>
+          </div>
+          <div class="stack__val">Valor <b>$15</b></div>
+        </div>
+        <div class="stack__item">
+          <div class="stack__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          </div>
+          <div class="stack__txt">
+            <div class="stack__name">Revisión de frenos, suspensión y líquidos</div>
+            <div class="stack__desc">Inspección visual completa de seguridad</div>
+          </div>
+          <div class="stack__val">Valor <b>$30</b></div>
+        </div>
+        <div class="stack__item">
+          <div class="stack__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          </div>
+          <div class="stack__txt">
+            <div class="stack__name">Reporte escrito del estado de tu auto</div>
+            <div class="stack__desc">Te lo llevas · qué está bien, qué vigilar, qué urgente</div>
+          </div>
+          <div class="stack__val">Valor <b>$20</b></div>
+        </div>
+        <div class="stack__total">
+          <span class="stack__total-lbl">Total declarado</span>
+          <span class="stack__total-val"><s>$170</s></span>
+        </div>
+      </div>
+
+      <div class="pricecol reveal reveal-delay-1">
+        <div class="pricebox">
+          <span class="bracket bracket--tl" aria-hidden="true"></span><span class="bracket bracket--tr" aria-hidden="true"></span><span class="bracket bracket--bl" aria-hidden="true"></span><span class="bracket bracket--br" aria-hidden="true"></span>
+          <span class="pricebox__badge">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Oferta de lanzamiento
+          </span>
+          <div class="pricebox__price">
+            <span class="pricebox__cur">$</span>
+            <span class="pricebox__num">49</span>
+          </div>
+          <div class="pricebox__save">Ahorras <b>$121</b> del precio real · Paga al recibir</div>
+          <ul class="pricebox__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Diagnóstico computarizado + cambio de aceite</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Aceite sintético premium + filtro nuevo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Revisión completa de seguridad</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Reporte escrito para que te lo lleves</li>
+          </ul>
+          <a href="#agendar" class="pricebox__cta">Agendar mi servicio<span>Confirmamos por WhatsApp en minutos</span></a>
+          <div class="pricebox__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+            Sin anticipo · Efectivo o tarjeta al recibir
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section process" id="proceso">
+  <div class="wrap">
+    <div class="process__head reveal">
+      <span class="label"><span class="label__num">// 04</span><span class="label__line"></span> Cómo funciona</span>
+      <h2 class="h2">Tres pasos. Sin vueltas, sin sorpresas, sin pagos por adelantado.</h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step__num">1</div>
+        <h3 class="step__title">Agendas por WhatsApp</h3>
+        <p class="step__body">Nos escribes con la marca, modelo y año de tu auto. Te <strong>confirmamos hora en minutos</strong> y te decimos qué traer. Nada de formularios eternos.</p>
+        <div class="step__meta">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          Respuesta en minutos
+        </div>
+      </article>
+      <article class="step reveal reveal-delay-1">
+        <div class="step__num">2</div>
+        <h3 class="step__title">Diagnosticamos frente a ti</h3>
+        <p class="step__body">Conectamos el scanner, hacemos el cambio de aceite, revisamos frenos y líquidos. <strong>Te explicamos todo en el momento</strong> — lo urgente, lo que puede esperar, y lo que está perfecto.</p>
+        <div class="step__meta">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          45 a 60 minutos
+        </div>
+      </article>
+      <article class="step reveal reveal-delay-2">
+        <div class="step__num">3</div>
+        <h3 class="step__title">Pagas al recibir el servicio</h3>
+        <p class="step__body">Solo cuando terminamos y te entregamos el <strong>reporte escrito</strong> con el estado real de tu auto, pagas los $49. Efectivo o tarjeta. Si algo no coincide con lo que te dijimos, no pagas.</p>
+        <div class="step__meta">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Paga al recibir
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section class="section guarantee" id="garantia">
+  <div class="wrap">
+    <div class="guarantee__box reveal">
+      <span class="bracket bracket--tl" aria-hidden="true"></span><span class="bracket bracket--tr" aria-hidden="true"></span><span class="bracket bracket--bl" aria-hidden="true"></span><span class="bracket bracket--br" aria-hidden="true"></span>
+      <div class="guarantee__seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span class="guarantee__seal-txt">Garantía</span>
+      </div>
+      <div>
+        <span class="label"><span class="label__num">// 05</span><span class="label__line"></span> Garantía</span>
+        <h2 class="guarantee__title">Si el diagnóstico no coincide con el problema real de tu auto, <em>no pagas el diagnóstico.</em></h2>
+        <p class="guarantee__body">Suena simple porque lo es. Si después de llevar tu auto a otro taller (o a la agencia) descubres que el problema real no tiene nada que ver con lo que te dijimos en el scanner — <strong>te devolvemos el dinero del diagnóstico y te pedimos disculpas</strong>. Sin formularios, sin peleas, sin preguntas incómodas.</p>
+        <span class="guarantee__badge">
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Válida 7 días después del servicio
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="wrap faq__layout">
+    <div>
+      <div class="faq__head reveal">
+        <span class="label"><span class="label__num">// 06</span><span class="label__line"></span> Preguntas frecuentes</span>
+        <h2 class="h2">Lo que casi todos preguntan <em>antes de agendar</em>.</h2>
+      </div>
+      <div class="faq__list reveal">
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Necesito cita previa?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">Sí, pero la sacas en minutos por WhatsApp. Trabajamos con <strong>horas fijas por auto</strong> para que no te quedes esperando 3 horas en una silla. Nos escribes, te damos la hora más cercana, y llegas a esa hora. Punto.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Cuánto tarda el servicio?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">Entre <strong>45 y 60 minutos</strong> desde que entra tu auto al taller. El diagnóstico computarizado toma 15 minutos, el cambio de aceite otros 20, y la revisión de frenos/líquidos el resto. Te quedas viendo, o vas por un café y vuelves.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Qué marcas de auto atienden?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">Todas las marcas con inyección electrónica (1996 en adelante): <strong>Toyota, Honda, Chevrolet, Ford, Nissan, Hyundai, Kia, Mazda, Volkswagen, Suzuki, Renault</strong> y más. Si tu auto es más antiguo, escríbenos y te decimos si podemos scannerizarlo.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Usan piezas originales?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">En el servicio de $49 usamos <strong>aceite sintético de alta gama y filtros de marca premium</strong> (no originales de agencia, pero sí certificados). Si después del diagnóstico decides hacer una reparación, te damos dos opciones de precio: repuesto original de agencia, o repuesto alternativo de calidad. Tú eliges.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Y si encuentran un problema grave?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">Te lo decimos <strong>claro, con números y sin drama</strong>. Te explicamos qué es, qué pasa si lo dejas, cuánto cuesta arreglarlo, y cuánto puedes esperar. Nadie te va a presionar a arreglarlo ahí mismo. Si prefieres pensarlo, te vas con tu reporte y decides con calma. Y si es urgente para tu seguridad, te lo decimos frente a ti, sin asustarte de más.</div></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>¿Aceptan pago con tarjeta?</span>
+            <span class="faq__q-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+          </button>
+          <div class="faq__a"><div class="faq__a-inner">Sí. Aceptamos <strong>efectivo, tarjetas de débito y crédito</strong> (Visa, Mastercard, Maestro), y transferencias móviles. El pago es <strong>al recibir el servicio</strong> — nunca antes. No te pedimos anticipo ni reserva con tarjeta.</div></div>
+        </div>
+      </div>
+    </div>
+    <aside class="faq__aside reveal reveal-delay-2">
+      <figure class="faq__aside-figure">
+        <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=70" alt="Herramientas de taller ordenadas sobre el banco de trabajo" loading="eager" decoding="async" />
+        <figcaption class="faq__aside-cap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg>
+          Banco de herramientas
+        </figcaption>
+      </figure>
+      <div class="faq__aside-card">
+        <div class="faq__aside-card-t">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><polyline points="9 12 11 14 15 10"/></svg>
+          En el taller, siempre:
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Presupuesto por escrito antes de tocar nada</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Repuestos premium instalados y sellados</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Paga al recibir el servicio</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FORM / CTA ============ -->
+<section class="section cta" id="agendar">
+  <div class="cta__bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=70" alt="" decoding="async" />
+  </div>
+  <div class="wrap cta__inner">
+    <div class="cta__copy reveal">
+      <span class="label"><span class="label__num">// 07</span><span class="label__line"></span> Agenda ahora</span>
+      <h2 class="h2">Tu auto te está esperando. <em>Nosotros también.</em></h2>
+      <p class="lead" style="margin-top:18px">Llena el formulario y te escribimos por WhatsApp en minutos para confirmar tu hora. Sin compromiso, sin anticipo. <strong>Pagas los $49 cuando recibas el servicio.</strong></p>
+      <div class="cta__price">
+        <span class="cta__price-num">$<span>49</span></span>
+        <span class="cta__price-old">$170</span>
+      </div>
+      <div class="cta__note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        Paga al recibir · Sin anticipo · Sin compromiso
+      </div>
+    </div>
+
+    <form class="form reveal reveal-delay-1" id="agendaForm" novalidate>
+      <span class="bracket bracket--tl" aria-hidden="true"></span><span class="bracket bracket--tr" aria-hidden="true"></span><span class="bracket bracket--bl" aria-hidden="true"></span><span class="bracket bracket--br" aria-hidden="true"></span>
+      <div class="form__head">
+        <div class="form__title">Agendar mi servicio de $49</div>
+        <div class="form__sub">Te confirmamos por WhatsApp en minutos.</div>
+      </div>
+      <div class="form__row">
+        <div class="field">
+          <label class="field__lbl" for="f-name">Nombre <b>*</b></label>
+          <input class="field__input" id="f-name" name="nombre" type="text" placeholder="¿Cómo te llamas?" required autocomplete="name" />
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="field">
+          <label class="field__lbl" for="f-wa">WhatsApp <b>*</b></label>
+          <input class="field__input" id="f-wa" name="whatsapp" type="tel" placeholder="Ej: 412 000 0000" required autocomplete="tel" />
+        </div>
+      </div>
+      <div class="form__row form__row--2">
+        <div class="field">
+          <label class="field__lbl" for="f-car">Marca / modelo <b>*</b></label>
+          <input class="field__input" id="f-car" name="auto" type="text" placeholder="Ej: Toyota Corolla" required />
+        </div>
+        <div class="field">
+          <label class="field__lbl" for="f-year">Año del auto</label>
+          <input class="field__input" id="f-year" name="anio" type="number" min="1990" max="2026" placeholder="Ej: 2018" />
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="field">
+          <label class="field__lbl" for="f-note">¿Qué le notaste a tu auto?</label>
+          <textarea class="field__textarea" id="f-note" name="nota" placeholder="Ej: Hace un ruido al frenar, se siente pesado, luz del tablero encendida..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="form__submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Agendar mi servicio
+      </button>
+      <div class="form__micro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Te confirmamos por WhatsApp en minutos · Paga al recibir
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg>
+        </span>
+        <span class="brand__txt">
+          <span class="brand__name">MOTOR FINO</span>
+          <span class="brand__sub">Taller Mecánico</span>
+        </span>
+      </div>
+      <p class="footer__txt">Taller mecánico con diagnóstico computarizado y mantenimiento honesto. 15 años diciéndote la verdad sobre tu auto.</p>
+    </div>
+    <div class="footer__contact">
+      <div><b>WhatsApp:</b> +58 000 000 0000</div>
+      <div><b>Dirección:</b> Av. Principal, Local 9</div>
+      <div><b>Horario:</b> Lun–Sáb · 8:00am – 6:00pm</div>
+      <div><b>Pago:</b> Efectivo · Tarjeta · Transferencia</div>
+    </div>
+  </div>
+  <div class="wrap footer__bot">
+    <span>© 2025 MOTOR FINO — Taller Mecánico. Todos los derechos reservados.</span>
+    <span>Paga al recibir · Diagnóstico + Aceite premium · $49</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== SCROLL PROGRESS + NAV (rAF throttled) ===== */
+  var bar = document.getElementById('progressBar');
+  var nav = document.getElementById('nav');
+  var ticking = false;
+  function onScroll(){
+    var h = document.documentElement;
+    var st = h.scrollTop || document.body.scrollTop || 0;
+    var sh = (h.scrollHeight - h.clientHeight) || 1;
+    var pct = Math.max(0, Math.min(100, (st / sh) * 100));
+    if(bar){ bar.style.width = pct + '%'; }
+    if(nav){ if(st > 40){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); } }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  /* ===== REVEAL ON SCROLL + FALLBACK ===== */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+  /* fallback: force-reveal after 4s */
+  setTimeout(function(){
+    reveals.forEach(function(el){ if(!el.classList.contains('in')) el.classList.add('in'); });
+  }, 4000);
+
+  /* ===== FAQ ACCORDION ===== */
+  var faqItems = document.querySelectorAll('.faq__item');
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq__q');
+    var ans = item.querySelector('.faq__a');
+    if(!btn || !ans){ return; }
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(o){
+        o.classList.remove('open');
+        var b = o.querySelector('.faq__q');
+        var a = o.querySelector('.faq__a');
+        if(b){ b.setAttribute('aria-expanded','false'); }
+        if(a){ a.style.maxHeight = null; }
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      }
+    });
+  });
+  /* keep open answer measured on resize */
+  window.addEventListener('resize', function(){
+    var open = document.querySelector('.faq__item.open .faq__a');
+    if(open){ open.style.maxHeight = open.scrollHeight + 'px'; }
+  });
+
+  /* ===== COUNTDOWN 7 DAYS — PERSISTENT localStorage (safe) ===== */
+  var KEY = 'motorfino_deadline_v1';
+  var DAYS = 7;
+  var cdEl = document.getElementById('countdownTime');
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function getDeadline(){
+    var now = Date.now();
+    var dl = parseInt(lsGet(KEY), 10);
+    if(!dl || isNaN(dl) || dl < now){
+      dl = now + DAYS * 24 * 60 * 60 * 1000;
+      lsSet(KEY, String(dl));
+    }
+    return dl;
+  }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var dl = getDeadline();
+    var diff = dl - Date.now();
+    if(diff < 0){ diff = 0; }
+    var d = Math.floor(diff / (1000*60*60*24));
+    var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    var m = Math.floor((diff % (1000*60*60)) / (1000*60));
+    var s = Math.floor((diff % (1000*60)) / 1000);
+    if(cdEl){
+      cdEl.innerHTML = '<b>'+d+'</b>d <b>'+pad(h)+'</b>h <b>'+pad(m)+'</b>m <b>'+pad(s)+'</b>s';
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ===== FORM TO WHATSAPP (inline validation) ===== */
+  var form = document.getElementById('agendaForm');
+  var WA_NUMBER = '580000000000'; // wa.me/580000000000
+  if(form){
+    var reqFields = ['f-name','f-wa','f-car'];
+    function clearErr(el){ el.style.borderColor = ''; el.style.boxShadow = ''; }
+    reqFields.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){
+        el.addEventListener('input', function(){ clearErr(el); });
+      }
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nombre = (document.getElementById('f-name').value || '').trim();
+      var wa = (document.getElementById('f-wa').value || '').trim();
+      var car = (document.getElementById('f-car').value || '').trim();
+      var year = (document.getElementById('f-year').value || '').trim();
+      var note = (document.getElementById('f-note').value || '').trim();
+
+      var firstMissing = null;
+      [['f-name',nombre],['f-wa',wa],['f-car',car]].forEach(function(p){
+        var el = document.getElementById(p[0]);
+        if(el){
+          if(!p[1]){
+            el.style.borderColor = '#ff3b3b';
+            el.style.boxShadow = '0 0 0 3px rgba(255,59,59,0.12)';
+            if(!firstMissing){ firstMissing = el; }
+          } else {
+            clearErr(el);
+          }
+        }
+      });
+      if(firstMissing){ firstMissing.focus(); return; }
+
+      var lines = [];
+      lines.push('Hola MOTOR FINO, quiero agendar el servicio de $49 (Diagnóstico + Cambio de aceite).');
+      lines.push('');
+      lines.push('• Nombre: ' + nombre);
+      lines.push('• WhatsApp: ' + wa);
+      lines.push('• Auto: ' + car + (year ? ' (' + year + ')' : ''));
+      if(note){ lines.push('• Qué le noté: ' + note); }
+      lines.push('');
+      lines.push('¿Qué horas tienen disponibles? — Pago al recibir.');
+
+      var msg = lines.join('\n');
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  /* ===== SMOOTH ANCHORS ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id && id.length > 1){
+        var t = document.querySelector(id);
+        if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

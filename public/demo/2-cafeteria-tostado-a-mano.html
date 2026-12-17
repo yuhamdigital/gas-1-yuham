@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOSTADO A MANO · Cold Brew de 18 horas</title>
+<meta name="description" content="Café de especialidad con tueste propio. Cold Brew de 18 horas: suave, achocolatado, sin amargor. Pide por WhatsApp y paga al recibir.">
+<meta name="theme-color" content="#2A1A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1A0F'/%3E%3Cellipse cx='32' cy='32' rx='13' ry='20' transform='rotate(24 32 32)' fill='none' stroke='%23D2691E' stroke-width='4'/%3E%3Cpath d='M28 14c8 6 8 30-2 36' transform='rotate(6 32 32)' fill='none' stroke='%23A0522D' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --espresso:#3D2817;
+  --espresso-deep:#2A1A0F;
+  --crema:#F5F1E8;
+  --crema-soft:#FBF8F1;
+  --caramelo:#A0522D;
+  --latte:#8B6F47;
+  --terracota:#D2691E;
+  --line:rgba(61,40,23,.14);
+  --line-dark:rgba(245,241,232,.16);
+  --shadow:0 24px 60px -28px rgba(61,40,23,.45);
+  --shadow-soft:0 14px 40px -24px rgba(61,40,23,.4);
+  --font-display:'Cormorant Garamond', Georgia, serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-hand:'Caveat', cursive;
+  --maxw:1200px;
+  --gut:clamp(1.25rem,5vw,3rem);
+}
+
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--crema);
+  color:var(--espresso);
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--terracota);color:var(--crema)}
+
+/* Film grain sutil (SVG noise, data URI) */
+body::after{
+  content:"";position:fixed;inset:-40px;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--crema)}
+::-webkit-scrollbar-thumb{background:var(--latte);border-radius:10px;border:3px solid var(--crema)}
+::-webkit-scrollbar-thumb:hover{background:var(--caramelo)}
+
+:focus-visible{outline:2px solid var(--terracota);outline-offset:3px;border-radius:4px}
+
+/* Anclas: no quedan bajo el nav fijo */
+section[id],header[id]{scroll-margin-top:90px}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+section{position:relative}
+.section{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.eyebrow{
+  font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--terracota);display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--terracota);opacity:.7}
+.eyebrow.center{justify-content:center}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.04;letter-spacing:-.01em;color:var(--espresso)}
+.display{font-size:clamp(2.5rem,7.5vw,5.5rem);font-weight:600}
+.lead{font-size:clamp(1.06rem,2.2vw,1.3rem);line-height:1.7;color:var(--latte);font-weight:300;max-width:54ch}
+.hand{font-family:var(--font-hand);font-weight:600;color:var(--caramelo);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1}
+
+/* dark section text helpers */
+.on-dark{color:var(--crema)}
+.on-dark h1,.on-dark h2,.on-dark h3,.on-dark h4{color:var(--crema)}
+.on-dark .lead{color:rgba(245,241,232,.74)}
+.on-dark .eyebrow{color:var(--terracota)}
+
+/* ============ SCROLL PROGRESS ============ */
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--caramelo),var(--terracota));
+  box-shadow:0 0 14px rgba(210,105,30,.65),0 1px 4px rgba(210,105,30,.5);
+  transition:width .08s linear;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .4s ease,backdrop-filter .4s ease,box-shadow .4s ease,border-color .4s ease;
+  border-bottom:1px solid transparent;
+}
+.nav__inner{
+  max-width:var(--maxw);margin-inline:auto;padding-block:1.1rem;padding-inline:var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:var(--font-display);font-weight:600;font-size:1.15rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--crema);
+  transition:color .4s ease;
+}
+.brand svg{width:22px;height:22px;color:var(--terracota);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.brand:hover svg{transform:rotate(-14deg) scale(1.1)}
+.nav__cta{
+  font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.7rem 1.3rem;border-radius:999px;
+  background:var(--espresso);color:var(--crema);
+  border:1px solid var(--espresso);
+  transition:opacity .45s ease,transform .3s ease,background .3s ease,letter-spacing .3s,box-shadow .3s;
+  opacity:0;transform:translateY(-6px);pointer-events:none;
+}
+.nav__cta:hover{background:var(--caramelo);border-color:var(--caramelo);letter-spacing:.1em;box-shadow:0 12px 28px -12px rgba(160,82,45,.6)}
+/* nav scrolled state */
+.nav.scrolled{
+  background:rgba(245,241,232,.88);
+  backdrop-filter:blur(14px) saturate(1.15);
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  box-shadow:0 10px 30px -22px rgba(61,40,23,.5);
+  border-bottom-color:var(--line);
+}
+.nav.scrolled .nav__cta{opacity:1;transform:none;pointer-events:auto}
+.nav.scrolled .brand{color:var(--espresso)}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100svh;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(210,105,30,.10), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(160,82,45,.10), transparent 55%),
+    linear-gradient(180deg,#2A1A0F 0%, var(--espresso) 60%, #321F12 100%);
+  color:var(--crema);
+  padding-top:7rem;
+  padding-bottom:3.5rem;
+  overflow:hidden;
+}
+.hero::after{
+  /* subtle vignette */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.35) 100%);
+}
+.hero__grid{
+  display:grid;gap:clamp(2.5rem,6vw,4rem);align-items:center;
+  grid-template-columns:1fr;position:relative;z-index:2;
+}
+@media(min-width:960px){
+  .hero__grid{grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem)}
+}
+.hero__eyebrow{color:var(--terracota)}
+.hero__eyebrow::before{background:var(--terracota)}
+.hero h1{
+  color:var(--crema);
+  font-size:clamp(3rem,9vw,6.4rem);
+  font-weight:600;line-height:.98;margin-block:.7rem .4rem;
+  letter-spacing:-.015em;
+}
+.hero h1 em{font-style:italic;color:#E9C9A3;font-weight:500}
+.hero__accent{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.4rem;
+  transform:rotate(-2deg);
+}
+.hero__accent .hand{color:#E9C9A3}
+.hero__accent .line{width:46px;height:2px;background:var(--terracota);border-radius:2px}
+.hero__sub{
+  margin-top:1.7rem;max-width:46ch;
+  font-size:clamp(1.02rem,2vw,1.18rem);line-height:1.75;
+  color:rgba(245,241,232,.82);font-weight:300;
+}
+.hero__sub strong{color:var(--crema);font-weight:500}
+.hero__meta{
+  margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1.4rem 2rem;
+  padding-top:1.6rem;border-top:1px solid var(--line-dark);
+}
+.meta-item{display:flex;align-items:center;gap:.7rem}
+.meta-item svg{width:22px;height:22px;color:var(--terracota);flex:none}
+.meta-item b{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--crema);display:block;line-height:1}
+.meta-item span{font-size:.78rem;letter-spacing:.04em;color:rgba(245,241,232,.6);text-transform:uppercase}
+
+/* hero visual */
+.hero__visual{position:relative;justify-self:center;width:100%;max-width:460px}
+@media(min-width:960px){.hero__visual{max-width:520px}}
+.hero__img-frame{
+  position:relative;border-radius:28px;overflow:hidden;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.7);
+  border:1px solid rgba(245,241,232,.14);
+  aspect-ratio:9/11;background:var(--espresso-deep);
+}
+.hero__img-frame img{width:100%;height:100%;object-fit:cover}
+.hero__img-frame::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(42,26,15,.05),rgba(42,26,15,.55));
+}
+/* vapor: suave, sin bordes duros, nunca recortado por el marco */
+.steam{
+  position:absolute;top:11%;width:12px;height:60px;border-radius:999px;
+  background:linear-gradient(to top,rgba(245,241,232,0),rgba(245,241,232,.55) 55%,rgba(245,241,232,0));
+  filter:blur(10px);opacity:0;z-index:3;pointer-events:none;mix-blend-mode:screen;
+}
+.steam:nth-of-type(1){left:37%;animation:steam 4.6s ease-in-out infinite}
+.steam:nth-of-type(2){left:46%;animation:steam 5s ease-in-out infinite 1s;height:78px}
+.steam:nth-of-type(3){left:55%;animation:steam 4.4s ease-in-out infinite 2s;height:54px}
+@keyframes steam{
+  0%{opacity:0;transform:translateY(14px) translateX(0) scaleY(.45) scaleX(1)}
+  22%{opacity:.6}
+  55%{opacity:.32;transform:translateY(-24px) translateX(5px) scaleY(1.15) scaleX(.72)}
+  100%{opacity:0;transform:translateY(-46px) translateX(-4px) scaleY(1.55) scaleX(.5)}
+}
+
+/* brew clock badge */
+.brew-clock{
+  position:absolute;left:-6%;bottom:9%;z-index:4;
+  width:clamp(120px,22vw,150px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(145deg,#FBF8F1,#EFE6D2);
+  color:var(--espresso);
+  display:grid;place-items:center;text-align:center;
+  box-shadow:0 22px 50px -20px rgba(0,0,0,.55);
+  border:1px solid rgba(245,241,232,.4);
+  animation:floaty 7s ease-in-out infinite;
+}
+.brew-clock::before{
+  content:"";position:absolute;inset:7px;border-radius:50%;
+  border:1px dashed rgba(160,82,45,.4);
+}
+.brew-clock__inner{display:grid;gap:.1rem;padding:.6rem}
+.brew-clock__label{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramelo);font-weight:600}
+.brew-clock__time{font-family:var(--font-display);font-size:clamp(1.3rem,4vw,1.7rem);font-weight:600;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+.brew-clock__sub{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--latte)}
+.brew-clock__dot{width:6px;height:6px;border-radius:50%;background:var(--terracota);margin-inline:auto;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* hero scroll cue */
+.hero__cue{
+  position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);
+  z-index:3;display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  color:rgba(245,241,232,.6);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+}
+.hero__cue .bar{width:1px;height:42px;background:linear-gradient(var(--terracota),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.5}50%{transform:scaleY(1);opacity:1}}
+
+/* ============ REVEAL ============ */
+html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.is-in{opacity:1;transform:none}
+html.js .reveal.d1{transition-delay:.08s}
+html.js .reveal.d2{transition-delay:.16s}
+html.js .reveal.d3{transition-delay:.24s}
+html.js .reveal.d4{transition-delay:.32s}
+html.js .reveal.d5{transition-delay:.4s}
+
+/* ============ SECTION HEAD ============ */
+.shead{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.shead.center{margin-inline:auto;text-align:center}
+.shead h2{font-size:clamp(2rem,5vw,3.4rem);margin-top:1rem;font-weight:600;text-wrap:balance}
+.shead .lead{margin-top:1.2rem}
+.shead.center .lead{margin-inline:auto}
+
+/* ============ PROBLEM ============ */
+.problem{background:var(--espresso-deep);color:var(--crema)}
+.problem::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(245,241,232,.014) 0 1px,transparent 1px 34px);
+}
+.problem .wrap{position:relative;z-index:2}
+.problem__grid{display:grid;gap:1.4rem;grid-template-columns:1fr}
+@media(min-width:760px){.problem__grid{grid-template-columns:repeat(3,1fr);gap:1.6rem}}
+.pcard{
+  position:relative;padding:clamp(1.6rem,3vw,2.4rem);
+  border:1px solid var(--line-dark);border-radius:18px;
+  background:linear-gradient(160deg,rgba(245,241,232,.045),rgba(245,241,232,.015));
+  overflow:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .4s ease,background .4s ease,box-shadow .45s;
+}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(210,105,30,.5);background:linear-gradient(160deg,rgba(210,105,30,.08),rgba(245,241,232,.02));box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.pcard__num{
+  font-family:var(--font-display);font-size:2.6rem;font-weight:600;line-height:1;
+  color:var(--terracota);opacity:.85;
+}
+.pcard h3{font-size:1.5rem;margin-top:1rem;color:var(--crema);font-weight:600;line-height:1.15}
+.pcard p{margin-top:.9rem;color:rgba(245,241,232,.72);font-size:.98rem;line-height:1.7;font-weight:300}
+.pcard__x{
+  position:absolute;top:1.3rem;right:1.4rem;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(210,105,30,.5);display:grid;place-items:center;color:var(--terracota);
+  transition:transform .4s ease,background .3s ease;
+}
+.pcard:hover .pcard__x{transform:rotate(90deg);background:rgba(210,105,30,.14)}
+.pcard__x svg{width:16px;height:16px}
+
+/* ============ SOLUTION ============ */
+.solution{background:var(--crema)}
+.solution__top{display:grid;gap:clamp(2rem,5vw,3.5rem);align-items:center;grid-template-columns:1fr}
+@media(min-width:920px){.solution__top{grid-template-columns:.95fr 1.05fr}}
+.solution__seal{
+  position:relative;width:clamp(120px,16vw,150px);height:clamp(120px,16vw,150px);
+  border-radius:50%;display:grid;place-items:center;margin-bottom:1.6rem;
+  background:radial-gradient(circle at 30% 25%,#fff,var(--crema) 70%);
+  border:1px solid var(--line);box-shadow:var(--shadow-soft);
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.solution__seal:hover{transform:rotate(-8deg) scale(1.04)}
+.solution__seal svg{width:46px;height:46px;color:var(--caramelo)}
+.solution__seal::after{
+  content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(160,82,45,.4);
+}
+.solution h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:.6rem;text-wrap:balance}
+.solution__intro{
+  font-family:var(--font-display);font-style:italic;font-size:clamp(1.4rem,3vw,2rem);
+  color:var(--caramelo);margin-top:1rem;line-height:1.3;
+}
+.solution__intro span{color:var(--espresso);font-style:normal;font-weight:600;font-size:.6em;letter-spacing:.2em;display:block;text-transform:uppercase;margin-bottom:.4rem;font-family:var(--font-body)}
+.pillars{display:grid;gap:1.2rem;margin-top:2.4rem}
+.pillar{
+  display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem 1.5rem;
+  border:1px solid var(--line);border-radius:16px;background:var(--crema-soft);
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .35s ease,border-color .35s ease;
+}
+.pillar:hover{transform:translateX(6px);box-shadow:var(--shadow-soft);border-color:var(--caramelo)}
+.pillar__ico{
+  flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--espresso),#4d331f);color:#E9C9A3;
+}
+.pillar__ico svg{width:26px;height:26px}
+.pillar h4{font-size:1.25rem;font-weight:600;color:var(--espresso)}
+.pillar p{margin-top:.35rem;font-size:.95rem;color:var(--latte);line-height:1.65}
+
+.solution__media{position:relative;justify-self:center;width:100%;max-width:440px}
+.solution__media .frame{
+  border-radius:24px;overflow:hidden;aspect-ratio:1;
+  box-shadow:var(--shadow);border:1px solid var(--line);background:var(--espresso);
+}
+.solution__media .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.solution__media:hover .frame img{transform:scale(1.05)}
+.solution__media .tag{
+  position:absolute;bottom:-18px;right:-10px;max-width:64%;
+  background:var(--crema-soft);border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.2rem;box-shadow:var(--shadow-soft);
+  animation:floaty 7s ease-in-out infinite;
+}
+.solution__media .tag .hand{display:block;color:var(--caramelo);font-size:1.5rem;line-height:1.1}
+.solution__media .tag small{display:block;font-size:.74rem;color:var(--latte);letter-spacing:.04em;margin-top:.2rem}
+
+/* ============ ESPACIO / AMBIENTE ============ */
+.space{
+  background:
+    radial-gradient(70% 50% at 85% 10%, rgba(210,105,30,.12), transparent 60%),
+    linear-gradient(180deg,#2A1A0F 0%,var(--espresso-deep) 70%);
+  color:var(--crema);
+  overflow:hidden;
+}
+.space::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(245,241,232,.014) 0 1px,transparent 1px 34px);
+}
+.space .wrap{position:relative;z-index:2}
+.space__head{max-width:62ch}
+.space__head h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:1rem;color:var(--crema);text-wrap:balance}
+.space__head h2 em{font-style:italic;color:#E9C9A3}
+.space__head .lead{margin-top:1.2rem}
+.space__grid{display:grid;grid-template-columns:1.45fr 1fr;gap:1rem;margin-top:clamp(2.2rem,4vw,3.2rem)}
+.space__tile{
+  position:relative;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line-dark);background:#241708;
+  transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s,border-color .4s;
+}
+.space__tile:hover{transform:translateY(-5px);box-shadow:0 30px 60px -30px rgba(0,0,0,.65);border-color:rgba(210,105,30,.45)}
+.space__tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.space__tile:hover img{transform:scale(1.06)}
+.space__tile--big{grid-row:1/3;min-height:420px}
+.space__tile--a{aspect-ratio:4/3}
+.space__tile--b{aspect-ratio:4/3}
+.space__tile--wide{grid-column:1/-1;aspect-ratio:21/6}
+.space__tile::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(42,26,15,.78));
+  pointer-events:none;
+}
+.space__cap{
+  position:absolute;left:14px;bottom:14px;z-index:2;
+  font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--crema);background:rgba(42,26,15,.6);border:1px solid rgba(245,241,232,.18);
+  padding:.42rem .75rem;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.space__facts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.space__fact{
+  font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,241,232,.72);
+  border:1px solid var(--line-dark);border-radius:999px;padding:.5rem 1rem;
+  background:rgba(245,241,232,.04);
+  transition:color .3s,border-color .3s,transform .3s;
+}
+.space__fact:hover{color:var(--crema);border-color:var(--terracota);transform:translateY(-2px)}
+
+/* ============ MENU STRIP ============ */
+.menu{
+  background-color:var(--crema-soft);
+  background-image:radial-gradient(rgba(61,40,23,.05) 1px,transparent 1.2px);
+  background-size:24px 24px;
+  border-block:1px solid var(--line);
+}
+.menu__grid{display:grid;gap:1.2rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:680px){.menu__grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.menu__grid{grid-template-columns:repeat(6,1fr)}}
+.mcard{
+  position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;
+  background:var(--espresso);border:1px solid var(--line);
+  transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;
+}
+.mcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.mcard img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1),opacity .4s ease}
+.mcard:hover img{transform:scale(1.07)}
+.mcard__shad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(42,26,15,.85) 100%)}
+.mcard__body{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1rem;color:var(--crema)}
+.mcard__body h4{font-family:var(--font-display);font-size:1.15rem;font-weight:600;color:var(--crema);line-height:1.1}
+.mcard__body .price{font-size:.82rem;color:#E9C9A3;font-weight:600;letter-spacing:.02em}
+.mcard--star{outline:2px solid var(--terracota);outline-offset:-7px;box-shadow:0 18px 44px -22px rgba(210,105,30,.55)}
+.mcard--star .star{
+  position:absolute;top:10px;right:10px;z-index:3;
+  background:var(--terracota);color:var(--crema);font-size:.62rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;padding:.32rem .55rem;border-radius:999px;
+  animation:floaty 5s ease-in-out infinite;
+}
+
+/* ============ OFFER / VALUE STACK ============ */
+.offer{
+  background:
+    radial-gradient(80% 60% at 80% 0%, rgba(210,105,30,.16), transparent 60%),
+    linear-gradient(180deg,#2A1A0F,var(--espresso-deep));
+  color:var(--crema);
+}
+.offer__grid{display:grid;gap:clamp(2rem,5vw,3.5rem);align-items:center;grid-template-columns:1fr}
+@media(min-width:960px){.offer__grid{grid-template-columns:.9fr 1.1fr}}
+.countdown{margin-top:1.8rem;display:flex;gap:.7rem;flex-wrap:wrap}
+.cd-box{
+  background:rgba(245,241,232,.06);border:1px solid var(--line-dark);border-radius:14px;
+  padding:.7rem 1rem;min-width:76px;text-align:center;
+  transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s,background .35s;
+}
+.cd-box:hover{transform:translateY(-4px);border-color:rgba(210,105,30,.5);background:rgba(210,105,30,.08)}
+.cd-box b{font-family:var(--font-display);font-size:2rem;font-weight:600;line-height:1;color:var(--crema);font-variant-numeric:tabular-nums;display:block}
+.cd-box span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,241,232,.55);margin-top:.3rem;display:block}
+.offer h2{font-size:clamp(2.1rem,5vw,3.4rem);text-wrap:balance}
+.offer h2 .price-tag{color:var(--terracota)}
+
+.stack{list-style:none;display:grid;gap:.5rem;margin-top:.4rem}
+.stack li{
+  display:flex;align-items:center;gap:1rem;padding:1.05rem 1.2rem;
+  border:1px solid var(--line-dark);border-radius:14px;
+  background:rgba(245,241,232,.04);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,background .35s;
+}
+.stack li:hover{transform:translateX(6px);border-color:rgba(210,105,30,.45);background:rgba(210,105,30,.06)}
+.stack li .ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(210,105,30,.16);color:#E9C9A3}
+.stack li .ico svg{width:20px;height:20px}
+.stack li .txt{flex:1}
+.stack li .txt b{display:block;color:var(--crema);font-weight:500;font-size:.98rem}
+.stack li .txt small{color:rgba(245,241,232,.55);font-size:.8rem}
+.stack li .val{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:rgba(245,241,232,.7);white-space:nowrap}
+.stack li .val.free{color:#E9C9A3}
+.stack li.strike .val{text-decoration:line-through;text-decoration-color:var(--terracota)}
+.stack__total{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  margin-top:1.4rem;padding-top:1.4rem;border-top:1px dashed var(--line-dark);
+}
+.stack__total .lab{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,232,.6)}
+.stack__total .old{font-family:var(--font-display);font-size:1.3rem;color:rgba(245,241,232,.45);text-decoration:line-through;margin-right:.5rem}
+.stack__total .new{font-family:var(--font-display);font-size:2.6rem;font-weight:600;color:var(--terracota);line-height:1}
+.pay-badge{
+  margin-top:1.6rem;display:inline-flex;align-items:center;gap:.6rem;
+  padding:.7rem 1.1rem;border-radius:999px;
+  background:rgba(210,105,30,.14);border:1px solid rgba(210,105,30,.5);color:#F0D9BE;
+  font-size:.85rem;font-weight:500;
+}
+.pay-badge svg{width:18px;height:18px;color:var(--terracota)}
+.offer__cta{
+  display:inline-flex;align-items:center;gap:.6rem;margin-top:1.8rem;
+  background:var(--terracota);color:#2A1A0F;
+  font-weight:600;font-size:1rem;letter-spacing:.02em;
+  padding:1.05rem 2rem;border-radius:999px;border:none;
+  box-shadow:0 18px 40px -18px rgba(210,105,30,.7);
+  transition:transform .3s cubic-bezier(.16,1,.3,1),background .25s ease,letter-spacing .3s,box-shadow .3s;
+}
+.offer__cta:hover{transform:translateY(-3px);background:#E07B2A;letter-spacing:.05em;box-shadow:0 24px 50px -20px rgba(210,105,30,.8)}
+.offer__cta svg{width:20px;height:20px}
+
+/* ============ GUARANTEE ============ */
+.guarantee{background:var(--crema)}
+.guarantee__box{
+  position:relative;display:grid;gap:clamp(1.6rem,4vw,2.8rem);align-items:center;
+  grid-template-columns:1fr;max-width:1000px;margin-inline:auto;
+  padding:clamp(2rem,5vw,3.4rem);border-radius:24px;
+  background:linear-gradient(160deg,#FBF8F1,#F1E9D8);
+  border:1px solid var(--line);box-shadow:var(--shadow-soft);overflow:hidden;
+  transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;
+}
+.guarantee__box:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.guarantee__box::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(50% 80% at 95% 5%,rgba(210,105,30,.07),transparent 60%);
+}
+@media(min-width:820px){.guarantee__box{grid-template-columns:auto 1fr}}
+.guarantee__seal{
+  width:clamp(110px,14vw,140px);aspect-ratio:1;border-radius:50%;flex:none;justify-self:center;
+  display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 35% 25%,#fff,#F1E9D8 75%);
+  border:1px solid rgba(160,82,45,.4);box-shadow:var(--shadow-soft);position:relative;
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.guarantee__seal:hover{transform:rotate(-6deg) scale(1.04)}
+.guarantee__seal::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(160,82,45,.4)}
+.guarantee__seal svg{width:42px;height:42px;color:var(--caramelo)}
+.guarantee__seal small{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--latte);margin-top:.2rem}
+.guarantee h3{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:600;line-height:1.2;text-wrap:balance}
+.guarantee p{margin-top:.8rem;color:var(--latte);font-size:1.02rem;line-height:1.7}
+
+/* ============ FAQ ============ */
+.faq{
+  background-color:var(--crema-soft);
+  background-image:radial-gradient(rgba(61,40,23,.05) 1px,transparent 1.2px);
+  background-size:24px 24px;
+  border-top:1px solid var(--line);
+}
+.faq__list{max-width:820px;margin-inline:auto;display:grid;gap:.8rem}
+.faq__item{
+  border:1px solid var(--line);border-radius:14px;background:var(--crema);
+  overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease;
+}
+.faq__item[open]{border-color:var(--caramelo);box-shadow:var(--shadow-soft)}
+.faq__item summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.2rem 1.4rem;font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--espresso);
+  transition:color .25s ease;
+}
+.faq__item summary:hover{color:var(--caramelo)}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary .pm{
+  flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--caramelo);
+  display:grid;place-items:center;color:var(--caramelo);position:relative;transition:transform .35s ease,background .3s;
+}
+.faq__item summary .pm::before,.faq__item summary .pm::after{
+  content:"";position:absolute;background:var(--caramelo);border-radius:2px;transition:transform .3s ease;
+}
+.faq__item summary .pm::before{width:12px;height:2px}
+.faq__item summary .pm::after{width:2px;height:12px}
+.faq__item[open] summary .pm{background:var(--caramelo);transform:rotate(180deg)}
+.faq__item[open] summary .pm::before,.faq__item[open] summary .pm::after{background:var(--crema)}
+.faq__item[open] summary .pm::after{transform:scaleY(0)}
+.faq__item p{padding:0 1.4rem 1.3rem;color:var(--latte);font-size:.98rem;line-height:1.7;font-weight:300}
+.faq__item[open] p{animation:fadeUp .4s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ============ FORM ============ */
+.cta{background:var(--espresso-deep);color:var(--crema)}
+.cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(245,241,232,.014) 0 1px,transparent 1px 34px);
+}
+.cta .wrap{position:relative;z-index:2}
+.cta__grid{display:grid;gap:clamp(2rem,5vw,3.5rem);align-items:center;grid-template-columns:1fr}
+@media(min-width:960px){.cta__grid{grid-template-columns:.9fr 1.1fr}}
+.cta__copy h2{font-size:clamp(2.1rem,5vw,3.3rem);color:var(--crema);text-wrap:balance}
+.cta__copy .lead{color:rgba(245,241,232,.74);margin-top:1.2rem}
+.cta__perks{margin-top:2rem;display:grid;gap:1rem}
+.cta__perk{display:flex;gap:.85rem;align-items:flex-start;color:rgba(245,241,232,.85)}
+.cta__perk svg{width:22px;height:22px;color:var(--terracota);flex:none;margin-top:2px}
+.cta__perk b{color:var(--crema);font-weight:500}
+.cta__perk span{display:block;color:rgba(245,241,232,.6);font-size:.9rem}
+
+.form-card{
+  background:var(--crema);color:var(--espresso);
+  border-radius:24px;padding:clamp(1.6rem,4vw,2.6rem);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.6);
+}
+.form-card__top{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}
+.form-card__top .ico{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--terracota),var(--caramelo));color:var(--crema);
+}
+.form-card__top .ico svg{width:24px;height:24px}
+.form-card__top h3{font-size:1.6rem;font-weight:600;line-height:1.1}
+.form-card__top small{color:var(--latte);font-size:.82rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--latte);margin-bottom:.45rem}
+.field input,.field select{
+  width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:11px;
+  background:var(--crema-soft);color:var(--espresso);font-size:1rem;font-family:inherit;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.field input::placeholder{color:rgba(139,111,71,.55)}
+.field input:focus,.field select:focus{outline:none;border-color:var(--caramelo);box-shadow:0 0 0 4px rgba(160,82,45,.12)}
+.field input.invalid{border-color:#C0392B;box-shadow:0 0 0 4px rgba(192,57,43,.12)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238B6F47' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.6rem}
+.field-row{display:grid;gap:1.1rem;grid-template-columns:1fr}
+@media(min-width:520px){.field-row{grid-template-columns:1fr 1fr}}
+.size-chips{display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
+.size-chips label{
+  flex:1;min-width:74px;text-align:center;cursor:pointer;
+  padding:.7rem .8rem;border:1px solid var(--line);border-radius:11px;background:var(--crema-soft);
+  font-size:.92rem;font-weight:500;color:var(--espresso);transition:all .25s ease;letter-spacing:0;text-transform:none;margin-bottom:0;
+}
+.size-chips label:hover{border-color:var(--caramelo);transform:translateY(-2px)}
+.size-chips input{position:absolute;opacity:0;pointer-events:none}
+.size-chips input:checked+label{background:var(--espresso);color:var(--crema);border-color:var(--espresso);box-shadow:0 10px 24px -12px rgba(61,40,23,.6)}
+.size-chips input:focus-visible+label{outline:2px solid var(--terracota);outline-offset:2px}
+.form-card__cta{
+  width:100%;margin-top:.6rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  background:var(--espresso);color:var(--crema);font-weight:600;font-size:1.02rem;letter-spacing:.02em;
+  padding:1.05rem 1.5rem;border-radius:999px;border:none;
+  transition:background .25s ease,transform .3s cubic-bezier(.16,1,.3,1),letter-spacing .3s,box-shadow .3s;
+}
+.form-card__cta:hover{background:var(--caramelo);transform:translateY(-2px);letter-spacing:.05em;box-shadow:0 18px 40px -18px rgba(160,82,45,.7)}
+.form-card__cta svg{width:20px;height:20px}
+.microcopy{text-align:center;margin-top:1rem;font-size:.84rem;color:var(--latte);display:flex;align-items:center;justify-content:center;gap:.4rem}
+.microcopy svg{width:15px;height:15px;color:var(--caramelo)}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--espresso-deep);color:rgba(245,241,232,.7);padding-block:clamp(2.5rem,5vw,3.5rem) 2rem}
+.footer__grid{display:grid;gap:2rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:760px){.footer__grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
+.footer__brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema);margin-bottom:.7rem}
+.footer__brand svg{width:22px;height:22px;color:var(--terracota)}
+.footer p{font-size:.92rem;line-height:1.7;max-width:38ch}
+.footer h5{font-family:var(--font-body);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--terracota);font-weight:600;margin-bottom:.8rem}
+.footer li{list-style:none;font-size:.9rem;line-height:1.9}
+.footer li a{transition:color .25s,letter-spacing .25s}
+.footer li a:hover{color:var(--terracota);letter-spacing:.03em}
+.footer__bottom{margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;font-size:.78rem;color:rgba(245,241,232,.45)}
+.footer__bottom a:hover{color:var(--terracota)}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,140%);
+  background:var(--espresso);color:var(--crema);padding:.9rem 1.3rem;border-radius:12px;
+  box-shadow:var(--shadow);font-size:.92rem;z-index:300;display:flex;align-items:center;gap:.6rem;
+  border:1px solid rgba(245,241,232,.15);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:90vw;
+}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;color:var(--terracota)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:760px){
+  .space__grid{grid-template-columns:1fr}
+  .space__tile--big{grid-row:auto;min-height:320px}
+  .space__tile--wide{aspect-ratio:16/8}
+  .brew-clock{left:0;bottom:6%;width:108px}
+  .hero{padding-bottom:4.5rem}
+  .hero__cue{display:none}
+  .nav__cta{font-size:.72rem;padding:.6rem 1rem}
+  .mcard--star .star{animation:none}
+  .solution__media .tag{animation:none}
+  .brew-clock{animation:none}
+}
+@media (max-width:400px){
+  .brew-clock{width:96px;left:-6px}
+  .stack li{flex-wrap:wrap}
+}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .reveal{opacity:1!important;transform:none!important}
+  .steam,.brew-clock__dot,.hero__cue .bar,.mcard--star .star{animation:none!important}
+  .brew-clock,.solution__media .tag{animation:none!important}
+  .faq__item[open] p{animation:none!important}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Tostado a Mano, inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.5" ry="9" transform="rotate(45 12 12)"/><path d="M8 8c2.5 1 5.5 1 8 8"/></svg>
+      <span>Tostado a Mano</span>
+    </a>
+    <a class="nav__cta" href="#pedir">Pedir café</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow hero__eyebrow reveal">Café de especialidad · Tueste propio</span>
+      <h1 class="reveal d1">El café que se siente<br>en el <em>pecho.</em></h1>
+      <div class="hero__accent reveal d2">
+        <span class="line"></span>
+        <span class="hand">Cold Brew de 18 horas</span>
+      </div>
+      <p class="hero__sub reveal d3">
+        Cold Brew de 18 horas. <strong>Suave. Achocolatado. Sin amargor.</strong>
+        La paciencia hecha bebida — y tú la bebes en 8 minutos.
+        Pide por WhatsApp y <strong>paga al recibir.</strong>
+      </p>
+      <div class="hero__meta reveal d4">
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>18h</b><span>de extracción</span></div>
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M12 3v2"/></svg>
+          <div><b>+1,200</b><span>tazas / mes</span></div>
+        </div>
+        <div class="meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.5" ry="9" transform="rotate(45 12 12)"/><path d="M8 8c2.5 1 5.5 1 8 8"/></svg>
+          <div><b>Tueste</b><span>artesanal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal d2">
+      <div class="hero__img-frame">
+        <span class="steam" aria-hidden="true"></span>
+        <span class="steam" aria-hidden="true"></span>
+        <span class="steam" aria-hidden="true"></span>
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&h=1100&fit=crop&q=80"
+             alt="Vaso de Cold Brew de 18 horas con leche sobre mesa de madera"
+             loading="eager" fetchpriority="high" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=900&h=1100&fit=crop&q=80'">
+      </div>
+      <div class="brew-clock" aria-hidden="true">
+        <div class="brew-clock__inner">
+          <span class="brew-clock__label">Extracción</span>
+          <span class="brew-clock__time" id="brewClock">18:00:00</span>
+          <span class="brew-clock__dot"></span>
+          <span class="brew-clock__sub">en frío</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__cue" aria-hidden="true">
+    <span>Desliza</span>
+    <span class="bar"></span>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="section problem on-dark" id="problema">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Por qué tu café no te convence</span>
+      <h2>El café comercial te falla<br>en tres formas.</h2>
+      <p class="lead">No es tu cuerpo. No es la cafeína. Es la forma en que ese café fue tostado, molido y servido. Esto es lo que vives cada mañana.</p>
+    </div>
+    <div class="problem__grid">
+      <article class="pcard reveal d1">
+        <span class="pcard__x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="pcard__num">01</div>
+        <h3>El café comercial te da acidez y nervios.</h3>
+        <p>Tomas un café y te da taquicardia. Te da acidez. Te da un subidón y luego una caída. No es café, es cafeína mal procesada.</p>
+      </article>
+      <article class="pcard reveal d2">
+        <span class="pcard__x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="pcard__num">02</div>
+        <h3>Pides café y no sabe a café.</h3>
+        <p>Pides un café y sabe a agua marrón. Sin cuerpo, sin notas, sin alma. Te lo tomas por la cafeína, no por el placer.</p>
+      </article>
+      <article class="pcard reveal d3">
+        <span class="pcard__x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+        <div class="pcard__num">03</div>
+        <h3>No tienes un lugar donde el café sea consistente.</h3>
+        <p>Un día está bueno, al siguiente no. No sabes qué vas a obtener. La inconsistencia te tiene harto.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section class="section solution" id="sistema">
+  <div class="wrap">
+    <div class="solution__top">
+      <div class="solution__copy reveal">
+        <div class="solution__seal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C12 3 6 10 6 15 a6 6 0 0 0 12 0 C18 10 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <span class="eyebrow">El sistema</span>
+        <h2>Cold Brew 18h.<br>Un sistema, no una receta.</h2>
+        <p class="solution__intro"><span>Método de la casa</span>“18 horas de extracción en frío.”</p>
+
+        <div class="pillars">
+          <div class="pillar reveal d1">
+            <div class="pillar__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C12 3 6 10 6 15 a6 6 0 0 0 12 0 C18 10 12 3 12 3z"/></svg>
+            </div>
+            <div>
+              <h4>Extracción en frío</h4>
+              <p>Sin calor, sin oxidación, sin acidez. Solo el dulzor profundo del grano, liberado gota a gota durante 18 horas.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d2">
+            <div class="pillar__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.5" ry="9" transform="rotate(45 12 12)"/><path d="M8 8c2.5 1 5.5 1 8 8"/></svg>
+            </div>
+            <div>
+              <h4>Granos de altura, tueste en pequeño lote</h4>
+              <p>Single origin de 1,600 m. Tostamos cada martes en lotes de 6 kg para que llegue a tu taza con vida.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d3">
+            <div class="pillar__ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 C5 10 12 4 21 4 C21 13 14 19 5 19z"/><path d="M5 19 C8 15 12 11 17 8"/></svg>
+            </div>
+            <div>
+              <h4>Sin amargor, sin azúcar</h4>
+              <p>El dulzor natural del grano hace el trabajo. Notas a chocolate negro, caramelo y dátil — sin endulzantes añadidos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution__media reveal d2">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=900&h=900&fit=crop&q=80"
+               alt="Cold Brew de 18 horas servido con hielo"
+               loading="lazy" decoding="async"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&h=900&fit=crop&q=80'">
+        </div>
+        <div class="tag">
+          <span class="hand">tueste propio,<br>todos los martes</span>
+          <small>lote #042 · altura 1,600 m</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPACIO / AMBIENTE -->
+<section class="section space on-dark" id="espacio">
+  <div class="wrap">
+    <div class="space__head reveal">
+      <span class="eyebrow">El espacio</span>
+      <h2>Hecho para quedarse <em>un rato más.</em></h2>
+      <p class="lead">Mesas de madera, plantas por todas partes y el aroma del tueste del martes flotando en el aire. Ven por el Cold Brew; quédate por la calma.</p>
+    </div>
+
+    <div class="space__grid">
+      <figure class="space__tile space__tile--big reveal d1">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1000&h=1200&fit=crop&q=80"
+             alt="Interior de la cafetería con mesas de madera, sillas de ratán y plantas"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1000&h=1200&fit=crop&q=80'">
+        <figcaption class="space__cap">El salón · luz de mañana</figcaption>
+      </figure>
+      <figure class="space__tile space__tile--a reveal d2">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&h=560&fit=crop&q=80"
+             alt="Letrero de neón CAFÉ con lámparas verdes en la pared"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&h=560&fit=crop&q=80'">
+        <figcaption class="space__cap">El rincón del tueste</figcaption>
+      </figure>
+      <figure class="space__tile space__tile--b reveal d3">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&h=560&fit=crop&q=80"
+             alt="Mesas rústicas y barra de café en el interior"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&h=560&fit=crop&q=80'">
+        <figcaption class="space__cap">Mesas de madera</figcaption>
+      </figure>
+      <figure class="space__tile space__tile--wide reveal d3">
+        <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1400&h=420&fit=crop&q=80"
+             alt="Primer plano de granos de café tostados"
+             loading="lazy" decoding="async"
+             onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1400&h=420&fit=crop&q=80'">
+        <figcaption class="space__cap">Granos de altura · tueste de martes</figcaption>
+      </figure>
+    </div>
+
+    <div class="space__facts reveal d4">
+      <span class="space__fact">42 sillas</span>
+      <span class="space__fact">Entrega a 3 km</span>
+      <span class="space__fact">Tueste cada martes</span>
+      <span class="space__fact">Granos de 1,600 m</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU STRIP -->
+<section class="section menu" id="carta">
+  <div class="wrap">
+    <div class="shead center reveal">
+      <span class="eyebrow center">La carta</span>
+      <h2>También en la barra</h2>
+      <p class="lead">Seis bebidas, una sola obsesión: que cada taza sepa a lo que promete.</p>
+    </div>
+    <div class="menu__grid">
+      <article class="mcard mcard--star reveal d1">
+        <span class="star">Estrella</span>
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500&h=640&fit=crop&q=80" alt="Cold Brew de 18 horas en vaso alto con hielo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Cold Brew 18h</h4><span class="price">$4.50</span></div>
+      </article>
+      <article class="mcard reveal d1">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&h=640&fit=crop&q=80" alt="Flat White con arte de latte" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Flat White</h4><span class="price">$3.80</span></div>
+      </article>
+      <article class="mcard reveal d2">
+        <img src="https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=500&h=640&fit=crop&q=80" alt="Latte con arte de latte de corazón" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Latte</h4><span class="price">$3.80</span></div>
+      </article>
+      <article class="mcard reveal d2">
+        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&h=640&fit=crop&q=80" alt="Cappuccino clásico con arte de latte" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Cappuccino</h4><span class="price">$3.50</span></div>
+      </article>
+      <article class="mcard reveal d3">
+        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&h=640&fit=crop&q=80" alt="Americano negro con crema dorada" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Americano</h4><span class="price">$2.80</span></div>
+      </article>
+      <article class="mcard reveal d3">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=500&h=640&fit=crop&q=80" alt="Mocha con arte de latte sobre granos de café" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1534687941688-651ccaafbff8?w=500&h=640&fit=crop&q=80'">
+        <div class="mcard__shad"></div>
+        <div class="mcard__body"><h4>Mocha</h4><span class="price">$4.20</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER / VALUE STACK -->
+<section class="section offer on-dark" id="oferta">
+  <div class="wrap offer__grid">
+    <div class="offer__copy reveal">
+      <span class="eyebrow">Oferta de lanzamiento</span>
+      <h2>Tu primera taza,<br>hoy por <span class="price-tag">$4.50.</span></h2>
+      <p class="lead" style="color:rgba(245,241,232,.74)">Solo esta semana: el Cold Brew 18h a precio de introducción. Cuando el reloj llegue a cero, vuelve a su precio de carta.</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="polite">
+        <div class="cd-box"><b id="cd-d">07</b><span>días</span></div>
+        <div class="cd-box"><b id="cd-h">00</b><span>horas</span></div>
+        <div class="cd-box"><b id="cd-m">00</b><span>min</span></div>
+        <div class="cd-box"><b id="cd-s">00</b><span>seg</span></div>
+      </div>
+      <a href="#pedir" class="offer__cta">
+        Reservar mi Cold Brew
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="offer__stack reveal d2">
+      <ul class="stack">
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg></span>
+          <span class="txt"><b>Cold Brew 18h — vaso 16oz</b><small>Suave, achocolatado, sin amargor</small></span>
+          <span class="val">$4.50</span>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 C5 10 12 4 21 4 C21 13 14 19 5 19z"/><path d="M5 19 C8 15 12 11 17 8"/></svg></span>
+          <span class="txt"><b>Personalización incluida</b><small>Leche, tamaño y endulzante a tu gusto</small></span>
+          <span class="val">$0.50</span>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <span class="txt"><b>Listo en 8 min desde que confirmas</b><small>Lo preparamos al momento, no antes</small></span>
+          <span class="val free">$0</span>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="txt"><b>Pago al recibir</b><small>Sin anticipo, sin riesgo. Lo pagas cuando lo tienes.</small></span>
+          <span class="val free">$0</span>
+        </li>
+      </ul>
+      <div class="stack__total">
+        <span class="lab">Valor total</span>
+        <span>
+          <span class="old">$5.00</span>
+          <span class="new">$4.50</span>
+        </span>
+      </div>
+      <span class="pay-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/><path d="M7 15h4"/></svg>
+        Paga al recibir · sin anticipo
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<section class="section guarantee" id="garantia">
+  <div class="wrap">
+    <div class="guarantee__box reveal">
+      <div class="guarantee__seal">
+        <div style="text-align:center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <small>Garantía<br>taza 1</small>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Sin riesgo</span>
+        <h3>Si la primera taza no te convence, te la reemplazamos por cualquier otro café de la carta. Sin costo.</h3>
+        <p>No te pedimos que confíes en nosotros a ciegas. Te pedimos la primera taza. Si el Cold Brew 18h no es para ti, eliges otro y lo resolvemos en el momento. Tú no tienes nada que perder — solo una mañana mejor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="shead center reveal">
+      <span class="eyebrow center">Antes de pedir</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item reveal" open>
+        <summary>¿Qué es el Cold Brew?<span class="pm"></span></summary>
+        <p>Café extraído en agua fría durante 18 horas, sin calor. El resultado es una bebida suave, achocolatada y baja en acidez — con más cafeína que un café tradicional, pero sin el golpe nervioso.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Tiene mucha cafeína?<span class="pm"></span></summary>
+        <p>Sí, pero se libera lento. Por la extracción en frío, la cafeína actúa de forma progresiva: energía sostenida, sin taquicardia ni caída brusca a media mañana.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Puedo pedir para llevar?<span class="pm"></span></summary>
+        <p>Claro. Lo preparamos en 8 minutos desde que confirmas por WhatsApp y te lo entregamos listo para llevar en vaso de 16oz, con hielo incluido.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Tienen opciones sin lácteos?<span class="pm"></span></summary>
+        <p>Sí: leche de avena, de almendras y opción sin leche. Todas incluidas en el precio — sin recargo.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Hacen entrega a domicilio?<span class="pm"></span></summary>
+        <p>Sí, dentro de un radio de 3 km. La primera taza la pagas al recibir — sin anticipo, sin riesgo. Para pedidos recurrentes coordinamos contigo por WhatsApp.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Cuál es el horario?<span class="pm"></span></summary>
+        <p>Lun a Vie, 7:00 – 19:00. Sáb y Dom, 8:00 – 16:00. Pedidos por WhatsApp hasta 30 min antes de cerrar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="section cta on-dark" id="pedir">
+  <div class="wrap cta__grid">
+    <div class="cta__copy reveal">
+      <span class="eyebrow">Pide por WhatsApp</span>
+      <h2>Tu próximo café,<br>a un mensaje de distancia.</h2>
+      <p class="lead">Completa el pedido y te abrimos chat directamente. Lo preparamos en 8 minutos y lo pagas al recibir.</p>
+      <div class="cta__perks">
+        <div class="cta__perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          <div><b>Te respondemos en minutos</b><span>Horario de atención: 7:00 a 19:00</span></div>
+        </div>
+        <div class="cta__perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><path d="M3 11h18"/></svg>
+          <div><b>Pago al recibir</b><span>Sin anticipo. Lo pagas cuando lo tienes en la mano.</span></div>
+        </div>
+        <div class="cta__perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><b>Garantía taza 1</b><span>Si no te convence, lo cambiamos. Sin costo.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form-card reveal d2" id="orderForm" novalidate>
+      <div class="form-card__top">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C12 3 6 10 6 15 a6 6 0 0 0 12 0 C18 10 12 3 12 3z"/></svg></span>
+        <div>
+          <h3>Arma tu pedido</h3>
+          <small>Te llevamos al WhatsApp con todo listo</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-name">Nombre</label>
+        <input type="text" id="f-name" name="name" placeholder="¿Cómo te llamamos?" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="f-wa">WhatsApp</label>
+        <input type="tel" id="f-wa" name="whatsapp" placeholder="Ej. 55 1234 5678" required autocomplete="tel">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="f-drink">Bebida</label>
+          <select id="f-drink" name="drink" required>
+            <option value="Cold Brew 18h">Cold Brew 18h — $4.50</option>
+            <option value="Flat White">Flat White — $3.80</option>
+            <option value="Latte">Latte — $3.80</option>
+            <option value="Cappuccino">Cappuccino — $3.50</option>
+            <option value="Americano">Americano — $2.80</option>
+            <option value="Mocha">Mocha — $4.20</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-milk">Leche</label>
+          <select id="f-milk" name="milk" required>
+            <option value="Tradicional">Tradicional</option>
+            <option value="Avena">Avena</option>
+            <option value="Almendras">Almendras</option>
+            <option value="Sin leche">Sin leche</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tamaño</label>
+        <div class="size-chips">
+          <input type="radio" name="size" id="s8" value="8oz"><label for="s8">8 oz</label>
+          <input type="radio" name="size" id="s12" value="12oz"><label for="s12">12 oz</label>
+          <input type="radio" name="size" id="s16" value="16oz" checked><label for="s16">16 oz</label>
+        </div>
+      </div>
+
+      <button type="submit" class="form-card__cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.38 8.38 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/></svg>
+        Pedir mi café
+      </button>
+      <p class="microcopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        Te respondemos en minutos. Paga al recibir.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="5.5" ry="9" transform="rotate(45 12 12)"/><path d="M8 8c2.5 1 5.5 1 8 8"/></svg>
+          <span>Tostado a Mano</span>
+        </div>
+        <p>Cafetería de especialidad con tueste propio. Cold Brew de 18 horas, granos de altura y la convicción de que el café se siente en el pecho.</p>
+      </div>
+      <div>
+        <h5>Explora</h5>
+        <ul>
+          <li><a href="#sistema">El sistema 18h</a></li>
+          <li><a href="#espacio">El espacio</a></li>
+          <li><a href="#carta">La carta</a></li>
+          <li><a href="#pedir">Pedir café</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Horario</h5>
+        <ul>
+          <li>Lun – Vie · 7:00 – 19:00</li>
+          <li>Sáb – Dom · 8:00 – 16:00</li>
+          <li>Pedidos hasta 30 min antes de cerrar</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Visítanos</h5>
+        <ul>
+          <li>Calle del Tueste 42, Centro</li>
+          <li>Entrega a domicilio · 3 km</li>
+          <li>Pedidos por WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Tostado a Mano · Café de especialidad</span>
+      <span>Hecho con paciencia · 18 horas</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+  <span id="toastMsg">Listo, te llevamos al WhatsApp.</span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduceMotion = false;
+  try{
+    reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }catch(e){}
+
+  /* ---------- SCROLL PROGRESS + NAV (rAF throttled) ---------- */
+  var progress = document.getElementById('progress');
+  var nav = document.getElementById('nav');
+  var ticking = false;
+  function onScroll(){
+    var h = document.documentElement;
+    var scrollTop = h.scrollTop || document.body.scrollTop;
+    var scrollHeight = (h.scrollHeight - h.clientHeight);
+    var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    progress.style.width = pct + '%';
+    if(scrollTop > 60){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ window.requestAnimationFrame(onScroll); ticking = true; }
+  }, {passive:true});
+  onScroll();
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  function showEl(el){ el.classList.add('is-in'); }
+
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          showEl(e.target);
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+    // safety: revelar solo lo que ya esté cerca del viewport
+    setTimeout(function(){
+      document.querySelectorAll('.reveal:not(.is-in)').forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight + 200){ showEl(el); }
+      });
+    }, 1500);
+  } else {
+    reveals.forEach(showEl);
+  }
+
+  /* ---------- BREW CLOCK (00:00:00 -> 18:00:00, suave, con pausa) ---------- */
+  var clockEl = document.getElementById('brewClock');
+  var TOTAL_BREW_SECONDS = 64800; // 18h en segundos de extracción
+  if(reduceMotion){
+    clockEl.textContent = '18:00:00';
+  } else {
+    var CYCLE_MS = 72000;  // 18h de extracción representadas en 72s reales
+    var HOLD_MS  = 2600;   // pausa elegante al llegar a 18:00:00
+    var startTs = null;
+    var lastText = '';
+    function pad(n){ n = Math.floor(n); return n < 10 ? '0' + n : '' + n; }
+    function fmt(brewSeconds){
+      brewSeconds = Math.max(0, Math.min(TOTAL_BREW_SECONDS, brewSeconds));
+      var h = Math.floor(brewSeconds / 3600);
+      var m = Math.floor((brewSeconds % 3600) / 60);
+      var s = Math.floor(brewSeconds % 60);
+      return pad(h) + ':' + pad(m) + ':' + pad(s);
+    }
+    function tickClock(ts){
+      if(startTs === null) startTs = ts;
+      var elapsed = ts - startTs;
+      var cycle = elapsed % (CYCLE_MS + HOLD_MS);
+      var brewSeconds = (cycle < CYCLE_MS)
+        ? (cycle / CYCLE_MS) * TOTAL_BREW_SECONDS
+        : TOTAL_BREW_SECONDS;
+      var text = fmt(brewSeconds);
+      if(text !== lastText){ // solo tocar el DOM cuando cambia el segundo
+        clockEl.textContent = text;
+        lastText = text;
+      }
+      requestAnimationFrame(tickClock);
+    }
+    requestAnimationFrame(tickClock);
+  }
+
+  /* ---------- COUNTDOWN 7 DAYS (localStorage) ---------- */
+  var cdD = document.getElementById('cd-d');
+  var cdH = document.getElementById('cd-h');
+  var cdM = document.getElementById('cd-m');
+  var cdS = document.getElementById('cd-s');
+  var KEY = 'tam_deadline_v1';
+  var SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
+  function getDeadline(){
+    var now = Date.now();
+    var d = parseInt(localStorage.getItem(KEY), 10);
+    if(!d || isNaN(d) || d <= now){
+      d = now + SEVEN_DAYS;
+      try{ localStorage.setItem(KEY, String(d)); }catch(e){}
+    }
+    return d;
+  }
+  var deadline = getDeadline();
+  function padC(n){ n = Math.floor(n); return n < 10 ? '0' + n : '' + n; }
+  function tickCountdown(){
+    var now = Date.now();
+    var diff = deadline - now;
+    if(diff <= 0){
+      // reset para mantener urgencia real
+      deadline = now + SEVEN_DAYS;
+      try{ localStorage.setItem(KEY, String(deadline)); }catch(e){}
+      diff = SEVEN_DAYS;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    cdD.textContent = padC(d);
+    cdH.textContent = padC(h);
+    cdM.textContent = padC(m);
+    cdS.textContent = padC(s);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  /* ---------- TOAST ---------- */
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastTimer = null;
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
+  }
+
+  /* ---------- FORM -> WHATSAPP ---------- */
+  var form = document.getElementById('orderForm');
+  var WA_NUMBER = '5215512345678'; // placeholder WhatsApp Business
+  var fieldName = document.getElementById('f-name');
+  var fieldWa = document.getElementById('f-wa');
+
+  [fieldName, fieldWa].forEach(function(inp){
+    inp.addEventListener('input', function(){ inp.classList.remove('invalid'); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = (fieldName.value || '').trim();
+    var wa = (fieldWa.value || '').trim();
+    var drink = document.getElementById('f-drink').value;
+    var milk = document.getElementById('f-milk').value;
+    var sizeEl = form.querySelector('input[name="size"]:checked');
+    var size = sizeEl ? sizeEl.value : '16oz';
+
+    var firstInvalid = null;
+    if(!name){ fieldName.classList.add('invalid'); firstInvalid = firstInvalid || fieldName; }
+    if(!wa){ fieldWa.classList.add('invalid'); firstInvalid = firstInvalid || fieldWa; }
+
+    if(firstInvalid){
+      showToast('Completa tu nombre y WhatsApp para continuar.');
+      firstInvalid.focus();
+      return;
+    }
+
+    var lines = [];
+    lines.push('TOSTADO A MANO — Pedido');
+    lines.push('-------------------------------');
+    lines.push('Nombre: ' + name);
+    lines.push('WhatsApp: ' + wa);
+    lines.push('Bebida: ' + drink);
+    lines.push('Tamaño: ' + size);
+    lines.push('Leche: ' + milk);
+    lines.push('-------------------------------');
+    lines.push('Quiero mi café. Pago al recibir.');
+    lines.push('(Lo preparan en 8 min desde que confirmen.)');
+
+    var msg = lines.join('\n');
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+    showToast('Abriendo WhatsApp con tu pedido…');
+    setTimeout(function(){ window.open(url, '_blank', 'noopener'); }, 500);
+  });
+
+  /* ---------- YEAR ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
