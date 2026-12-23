@@ -15,6 +15,7 @@ import {
   RealCasesSection,
   RevealBlock,
 } from './shared/SectionEnhancements';
+import { SmartPopup } from './shared/SmartPopup';
 
 interface LandingSalesPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -427,8 +428,35 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
         </RevealBlock>
       </section>
 
+      {/* Enlace opcional al Sistema Completo $397 */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
+        <div className="rounded-2xl bg-[#161411] border border-[#C8A45C]/35 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFBD75] mb-1">
+              ¿Necesitas además estrategia, visuales y anuncios?
+            </p>
+            <p className="text-sm text-[#F5F0E8] font-display font-bold">
+              Conoce el Sistema Completo de Captación por ${OFFER_PRICING.sistema397Launch} USD (valor por separado ${OFFER_PRICING.sistema397Regular}).
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('sistema-captacion');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="shrink-0 min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1F1F1F] hover:bg-[#2A2418] border border-[#C8A45C]/50 text-xs font-display font-bold text-[#DFBD75] cursor-pointer transition"
+          >
+            Ver Sistema $397 →
+          </button>
+        </div>
+      </section>
+
       {/* Preguntas frecuentes */}
       <FaqSection pageKey="landing" />
+
+      {/* Popup inteligente: Mini-Auditoría de Fuga en 15s (nunca al llegar en móvil) */}
+      <SmartPopup variant="landing-199" onNavigate={onNavigate} />
     </main>
   );
 };

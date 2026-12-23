@@ -107,14 +107,21 @@ export const LegalPage: React.FC<LegalPageProps> = ({ mode, onNavigate }) => {
 
             <section>
               <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-2">
-                3. Cookies, Google Analytics 4 (GA4) y píxeles de medición y anuncios
+                3. Cookies, consentimiento RGPD (España / UE) y píxeles de medición
               </h2>
+              <p className="mb-2">
+                Este sitio utiliza cookies técnicas necesarias para recordar tus preferencias (por ejemplo, tu decisión de cookies o evitar que un aviso se repita durante 7 días). Únicamente si otorgas tu consentimiento expreso mediante el aviso de cookies activamos:
+              </p>
+              <ul className="list-disc pl-5 space-y-1 mb-2">
+                <li>
+                  <strong className="text-[#F5F0E8]">Analítica (Google Analytics 4):</strong> medición estadística agregada de visitas y atribución de origen.
+                </li>
+                <li>
+                  <strong className="text-[#F5F0E8]">Marketing (Píxel de Meta y Píxel de TikTok):</strong> atribución de conversiones y optimización de campañas.
+                </li>
+              </ul>
               <p>
-                Este sitio utiliza cookies y tecnologías de medición de{' '}
-                <strong className="text-[#F5F0E8]">Google Analytics 4 (GA4)</strong>,{' '}
-                <strong className="text-[#F5F0E8]">Píxel de Meta (Meta Ads)</strong> y{' '}
-                <strong className="text-[#F5F0E8]">Píxel de TikTok (TikTok Ads)</strong>{' '}
-                exclusivamente con fines estadísticos, atribución de origen (por ejemplo visitas desde enlaces QR o campañas) y optimización de anuncios digitales. Puedes gestionar o bloquear cookies en cualquier momento desde la configuración de tu navegador.
+                Puedes aceptar, rechazar las cookies no esenciales o retirar tu consentimiento en cualquier momento desde el enlace <strong className="text-[#F5F0E8]">«Cookies»</strong> ubicado en el pie de página de todo el sitio, sin perder acceso a la información principal.
               </p>
             </section>
 

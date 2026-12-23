@@ -114,6 +114,29 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["ownerId", "title", "industry", "presetId", "paletteId", "headline", "ctaText", "createdAt", "updatedAt"]
+    },
+    "PublicDiagnosis": {
+      "title": "PublicDiagnosis",
+      "description": "Write-only public submission from the 8-question Diagnóstico $47 form linked by ID to Hotmart checkout_referer.",
+      "type": "object",
+      "properties": {
+        "diagnosisId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "industry": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 100 },
+        "yearsActive": { "type": "string", "maxLength": 40 },
+        "channels": { "type": "string", "maxLength": 200 },
+        "sellsOnWhatsApp": { "type": "string", "maxLength": 40 },
+        "monthlyBudget": { "type": "string", "maxLength": 40 },
+        "painKey": { "type": "string", "maxLength": 40 },
+        "goalSixMonths": { "type": "string", "maxLength": 400 },
+        "offer": { "type": "string", "maxLength": 240 },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "contactWhatsApp": { "type": "string", "maxLength": 40 },
+        "bottleneck": { "type": "string", "enum": ["alcance", "conversion", "contenido", "orden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["diagnosisId", "businessName", "industry", "bottleneck", "createdAt"]
     }
   },
   "firestore": {
@@ -128,6 +151,10 @@
     "/analyticsEvents/{eventId}": {
       "schema": { "$ref": "#/entities/AnalyticsEvent" },
       "description": "Anonymous non-PII QR flyer attribution and CTA click events."
+    },
+    "/publicDiagnoses/{diagnosisId}": {
+      "schema": { "$ref": "#/entities/PublicDiagnosis" },
+      "description": "Write-only anonymous submissions from the 8-question diagnostic form."
     },
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },

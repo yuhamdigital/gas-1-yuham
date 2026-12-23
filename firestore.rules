@@ -133,6 +133,43 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidPublicDiagnosis(data, diagId) {
+      return data.keys().hasAll(['diagnosisId', 'businessName', 'industry', 'bottleneck', 'createdAt'])
+        && data.keys().hasOnly([
+          'diagnosisId',
+          'businessName',
+          'industry',
+          'city',
+          'yearsActive',
+          'channels',
+          'sellsOnWhatsApp',
+          'monthlyBudget',
+          'painKey',
+          'goalSixMonths',
+          'offer',
+          'contactEmail',
+          'contactWhatsApp',
+          'bottleneck',
+          'createdAt'
+        ])
+        && data.diagnosisId == diagId
+        && data.diagnosisId is string && data.diagnosisId.size() >= 1 && data.diagnosisId.size() <= 80
+        && data.businessName is string && data.businessName.size() >= 1 && data.businessName.size() <= 120
+        && data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 80
+        && (!('city' in data) || (data.city is string && data.city.size() <= 100))
+        && (!('yearsActive' in data) || (data.yearsActive is string && data.yearsActive.size() <= 40))
+        && (!('channels' in data) || (data.channels is string && data.channels.size() <= 200))
+        && (!('sellsOnWhatsApp' in data) || (data.sellsOnWhatsApp is string && data.sellsOnWhatsApp.size() <= 40))
+        && (!('monthlyBudget' in data) || (data.monthlyBudget is string && data.monthlyBudget.size() <= 40))
+        && (!('painKey' in data) || (data.painKey is string && data.painKey.size() <= 40))
+        && (!('goalSixMonths' in data) || (data.goalSixMonths is string && data.goalSixMonths.size() <= 400))
+        && (!('offer' in data) || (data.offer is string && data.offer.size() <= 240))
+        && (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 254))
+        && (!('contactWhatsApp' in data) || (data.contactWhatsApp is string && data.contactWhatsApp.size() <= 40))
+        && data.bottleneck in ['alcance', 'conversion', 'contenido', 'orden']
+        && data.createdAt is timestamp;
+    }
+
     // 4. Collection rules
     match /test/connection {
       allow get: if true;
@@ -160,6 +197,15 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(eventId)
         && isValidAnalyticsEvent(incoming())
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /publicDiagnoses/{diagnosisId} {
+      allow get: if isValidId(diagnosisId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(diagnosisId)
+        && isValidPublicDiagnosis(incoming(), diagnosisId)
         && incoming().createdAt == request.time;
       allow update, delete: if false;
     }

@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS: { route: AppRoute; label: string }[] = [
   { route: 'hub', label: 'Inicio' },
+  { route: 'sistema-captacion', label: 'Sistema $397' },
   { route: 'diagnostico', label: 'Diagnóstico' },
   { route: 'landing', label: 'Páginas' },
   { route: 'anuncios', label: 'Anuncios' },

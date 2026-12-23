@@ -2,15 +2,23 @@ export type AppRoute =
   | 'hub'
   | 'diagnostico'
   | 'landing'
+  | 'sistema-captacion'
   | 'anuncios'
   | 'sistemas'
   | 'demo'
+  | 'referidos'
   | 'panel'
   | 'privacidad'
   | 'terminos'
   | 'eliminacion-datos';
 
 export type BottleneckAxis = 'alcance' | 'conversion' | 'contenido' | 'orden';
+
+export type DiagnosisPainKey =
+  | 'nadie_encuentra'
+  | 'no_respondo'
+  | 'no_vende'
+  | 'quiero_anuncios';
 
 export type DifficultyLevel = 'principiante' | 'intermedio' | 'avanzado';
 
@@ -23,17 +31,42 @@ export interface QuizOption {
 }
 
 export interface DiagnosisQuestion {
-  id: 'tipo' | 'dolor' | 'presencia' | 'contenido' | 'anuncios' | 'estrella' | 'whatsapp';
+  id:
+    | 'rubro'
+    | 'ciudad'
+    | 'anos'
+    | 'redes'
+    | 'vendeWhatsApp'
+    | 'presupuestoMensual'
+    | 'dolorHoy'
+    | 'objetivo6Meses'
+    | 'tipo'
+    | 'dolor'
+    | 'presencia'
+    | 'contenido'
+    | 'anuncios'
+    | 'estrella'
+    | 'whatsapp';
   topic: string;
   label: string;
   title: string;
   subtitle: string;
-  type: 'choice' | 'text' | 'whatsapp';
+  type: 'choice' | 'text' | 'whatsapp' | 'channels' | 'final';
   placeholder?: string;
   options?: QuizOption[];
 }
 
 export interface DiagnosisAnswers {
+  // 8-question upgraded schema
+  rubro?: string;
+  ciudad?: string;
+  anos?: string;
+  redes?: string;
+  vendeWhatsApp?: string;
+  presupuestoMensual?: string;
+  dolorHoy?: DiagnosisPainKey;
+  objetivo6Meses?: string;
+  // Backwards-compatible & shared fields
   tipo?: string;
   dolor?: BottleneckAxis;
   presencia?: string;
@@ -45,17 +78,53 @@ export interface DiagnosisAnswers {
   negocio?: string;
 }
 
+export interface DiagnosisFinding {
+  id: string;
+  pillarNumber: number;
+  pillarTitle: string;
+  title: string;
+  finding: string;
+  recommendation: string;
+  diySteps: string;
+  aiTools: string[];
+  yuhamServiceLabel: string;
+  yuhamPriceLabel: string;
+  yuhamRoute: AppRoute;
+}
+
+export interface DiagnosisSuggestedRoute {
+  priorityLabel: string;
+  title: string;
+  reason: string;
+  firstStep: string;
+  targetRoute: AppRoute;
+  ctaLabel: string;
+  servicePriceLabel: string;
+}
+
 export interface DiagnosisPayload {
   version: '1.0';
+  diagnosisId?: string;
   businessName: string;
   industry: string;
   offer: string;
   audience: string;
+  city?: string;
+  yearsActive?: string;
+  channels?: string;
+  sellsOnWhatsApp?: string;
+  monthlyBudget?: string;
+  painKey?: DiagnosisPainKey;
+  goalSixMonths?: string;
+  contactEmail?: string;
+  contactWhatsApp?: string;
   bottleneck: BottleneckAxis;
   recommendedPalette: string;
   plan30Days: string[];
   tools: string[];
   visualRefs: string[];
+  findings?: DiagnosisFinding[];
+  suggestedRoute?: DiagnosisSuggestedRoute;
   generatedAt: string;
 }
 

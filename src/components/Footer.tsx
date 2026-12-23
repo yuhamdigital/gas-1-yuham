@@ -7,9 +7,10 @@ import { SocialFollowStrip } from './shared/SectionEnhancements';
 
 interface FooterProps {
   onNavigate: (route: AppRoute) => void;
+  onOpenCookieSettings?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenCookieSettings }) => {
   const go = (route: AppRoute) => {
     void trackAttributionEvent('route_nav', `footer_${route}`, route);
     onNavigate(route);
@@ -45,11 +46,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           <nav aria-label="Enlaces legales y de pie de página" className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs">
             <a
+              href="/sistema-captacion"
+              onClick={(e) => handleLinkClick(e, 'sistema-captacion')}
+              className="text-[#DFBD75] font-semibold hover:underline whitespace-nowrap"
+            >
+              Sistema $397
+            </a>
+            <a
+              href="/referidos"
+              onClick={(e) => handleLinkClick(e, 'referidos')}
+              className="hover:text-[#F5F0E8] transition whitespace-nowrap"
+            >
+              Referidos
+            </a>
+            <a
               href="/demo"
               onClick={(e) => handleLinkClick(e, 'demo')}
               className="hover:text-[#F5F0E8] transition whitespace-nowrap"
             >
-              Portafolio (12+ ejemplos)
+              Portafolio (12+)
             </a>
             <a
               href="/anuncios"
@@ -79,6 +94,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               Eliminación de datos
             </a>
+            {onOpenCookieSettings && (
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="hover:text-[#F5F0E8] transition whitespace-nowrap cursor-pointer"
+              >
+                Cookies
+              </button>
+            )}
             <a
               href={buildMailtoUrl('Consulta desde yuham.digital', 'Hola, quiero información sobre sus servicios.')}
               onClick={() => void trackAttributionEvent('cta_click', 'footer_email', 'footer')}

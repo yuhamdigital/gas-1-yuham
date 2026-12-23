@@ -4,105 +4,151 @@ import {
   ArrowRight,
   Check,
   Copy,
+  CreditCard,
   Download,
   FileText,
   LayoutDashboard,
+  Printer,
   ShieldCheck,
   Sparkles,
+  Wrench,
 } from 'lucide-react';
 import {
+  buildHotmartCheckoutUrl,
   buildWhatsAppUrl,
   DIAG_NAME,
+  HOTMART_47_URL,
   OFFER_PRICING,
   PANEL_NAME,
 } from '../constants/brand';
-import { trackAttributionEvent } from '../services/firebase';
-import type { BottleneckAxis, DiagnosisAnswers, DiagnosisPayload } from '../types/yuham';
+import { submitPublicDiagnosis, trackAttributionEvent } from '../services/firebase';
+import type {
+  AppRoute,
+  BottleneckAxis,
+  DiagnosisAnswers,
+  DiagnosisPayload,
+} from '../types/yuham';
 import {
   AXIS_DATA,
   buildStructuredDiagnosis,
   DIAGNOSIS_QUESTIONS,
+  formatDiagnosisSummaryText,
   getToolsForBusinessType,
 } from '../utils/diagnosisEngine';
+import { SmartPopup } from './shared/SmartPopup';
 
 interface DiagnosticoPageProps {
   onOpenPanelWithDiagnosis: (payload: DiagnosisPayload) => void;
+  onNavigate?: (route: AppRoute) => void;
 }
 
 type QuizPhase = 'intro' | 'quiz' | 'analyzing' | 'result';
 
-function formatDiagnosisSummaryText(payload: DiagnosisPayload, axisName: string): string {
-  return [
-    `DIAGNÓSTICO DIGITAL — ${payload.businessName}`,
-    `Rubro: ${payload.industry}`,
-    `Oferta estrella: ${payload.offer}`,
-    `Cuello de botella principal: ${axisName}`,
-    '',
-    'PLAN SUGERIDO (30 DÍAS):',
-    ...payload.plan30Days.map((step, i) => `${i + 1}. ${step}`),
-    '',
-    'HERRAMIENTAS RECOMENDADAS:',
-    ...payload.tools.map((t) => `- ${t}`),
-    '',
-    `Generado el ${new Date(payload.generatedAt).toLocaleDateString('es-ES')}`,
-  ].join('\n');
-}
+const QUICK_CHANNELS = [
+  'Instagram',
+  'TikTok',
+  'Facebook',
+  'WhatsApp Business',
+  'Página web',
+  'Ninguna todavía',
+];
 
 export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
   onOpenPanelWithDiagnosis,
+  onNavigate,
 }) => {
   const [phase, setPhase] = useState<QuizPhase>('intro');
   const [stepIndex, setStepIndex] = useState(0);
+  const [selectedChannels, setSelectedChannels] = useState<string[]>([]);
   const [answers, setAnswers] = useState<DiagnosisAnswers>({
-    tipo: 'servicios',
-    dolor: 'conversion',
-    presencia: 'redes',
-    contenido: 'aveces',
-    anuncios: 'nunca',
+    rubro: 'servicios',
+    ciudad: '',
+    anos: '1_a_3',
+    redes: '',
+    vendeWhatsApp: 'si_principal',
+    presupuestoMensual: '100_a_300',
+    dolorHoy: 'no_vende',
+    objetivo6Meses: '',
     estrella: '',
     whatsapp: '',
     email: '',
     negocio: '',
   });
   const [resultPayload, setResultPayload] = useState<DiagnosisPayload | null>(null);
+  const [diagnosisId, setDiagnosisId] = useState<string>('');
   const [copiedSummary, setCopiedSummary] = useState(false);
+  const [copiedId, setCopiedId] = useState(false);
+  const [hotmartPendingNotice, setHotmartPendingNotice] = useState(false);
 
   const currentQuestion = DIAGNOSIS_QUESTIONS[stepIndex];
   const progressPct = Math.round(((stepIndex + 1) / DIAGNOSIS_QUESTIONS.length) * 100);
 
-  const handleSelectChoice = (field: keyof DiagnosisAnswers, value: string) => {
-    setAnswers((prev) => ({ ...prev, [field]: value }));
+  const goToNext = () => {
     if (stepIndex < DIAGNOSIS_QUESTIONS.length - 1) {
       setStepIndex((prev) => prev + 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  const handleSelectChoice = (field: keyof DiagnosisAnswers, value: string) => {
+    setAnswers((prev) => ({ ...prev, [field]: value }));
+    goToNext();
+  };
+
+  const toggleChannelChip = (channel: string) => {
+    setSelectedChannels((prev) => {
+      const next = prev.includes(channel)
+        ? prev.filter((item) => item !== channel)
+        : channel === 'Ninguna todavía'
+          ? ['Ninguna todavía']
+          : [...prev.filter((item) => item !== 'Ninguna todavía'), channel];
+      setAnswers((a) => ({ ...a, redes: next.join(', ') }));
+      return next;
+    });
+  };
+
   const handleFinishQuiz = (e: React.FormEvent) => {
     e.preventDefault();
     setPhase('analyzing');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
     const built = buildStructuredDiagnosis(answers);
-    void trackAttributionEvent('cta_click', `diagnostico_completado_${built.bottleneck}`, 'diagnostico');
+    const createdId = built.diagnosisId || `diag_${Date.now().toString(36)}`;
+    built.diagnosisId = createdId;
+    setDiagnosisId(createdId);
+
+    void trackAttributionEvent(
+      'cta_click',
+      `diagnostico_completado_${built.bottleneck}`,
+      'diagnostico',
+    );
+    void submitPublicDiagnosis(built);
+
     setTimeout(() => {
       setResultPayload(built);
       setPhase('result');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 1000);
+    }, 1100);
   };
 
-  const activeAxisKey: BottleneckAxis = resultPayload?.bottleneck || answers.dolor || 'conversion';
+  const activeAxisKey: BottleneckAxis = resultPayload?.bottleneck || 'conversion';
   const activeAxis = AXIS_DATA[activeAxisKey];
-  const recommendedTools = getToolsForBusinessType(answers.tipo);
+  const recommendedTools = getToolsForBusinessType(answers.rubro);
+
+  const hotmart47Url = buildHotmartCheckoutUrl(HOTMART_47_URL, {
+    checkoutReferer: diagnosisId || resultPayload?.diagnosisId || undefined,
+    utmSource: 'diagnostico_form',
+    utmCampaign: 'diagnostico47',
+  });
 
   const handleDownloadReadable = () => {
     if (!resultPayload) return;
-    const text = formatDiagnosisSummaryText(resultPayload, activeAxis.name);
+    const text = formatDiagnosisSummaryText(resultPayload);
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `resumen-diagnostico-${resultPayload.bottleneck}.txt`;
+    a.download = `diagnostico-${resultPayload.diagnosisId || resultPayload.bottleneck}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -115,17 +161,20 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `diagnostico-${resultPayload.bottleneck}.json`;
+    a.download = `diagnostico-${resultPayload.diagnosisId || resultPayload.bottleneck}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handlePrintPdf = () => {
+    void trackAttributionEvent('cta_click', 'diagnostico_print_pdf', 'diagnostico');
+    window.print();
   };
 
   const handleCopySummary = async () => {
     if (!resultPayload) return;
     try {
-      await navigator.clipboard.writeText(
-        formatDiagnosisSummaryText(resultPayload, activeAxis.name),
-      );
+      await navigator.clipboard.writeText(formatDiagnosisSummaryText(resultPayload));
       setCopiedSummary(true);
       setTimeout(() => setCopiedSummary(false), 2000);
     } catch {
@@ -133,70 +182,138 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
     }
   };
 
+  const handleCopyId = async () => {
+    const idToCopy = diagnosisId || resultPayload?.diagnosisId;
+    if (!idToCopy) return;
+    try {
+      await navigator.clipboard.writeText(idToCopy);
+      setCopiedId(true);
+      setTimeout(() => setCopiedId(false), 2000);
+    } catch {
+      setCopiedId(false);
+    }
+  };
+
+  const startQuiz = () => {
+    void trackAttributionEvent('cta_click', 'diagnostico_inicio', 'diagnostico');
+    setStepIndex(0);
+    setPhase('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <main className="relative min-h-[calc(100vh-140px)] py-10 sm:py-16 overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(ellipse_at_top,rgba(200,164,92,0.14),transparent_70%)]"
+        className="no-print pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(ellipse_at_top,rgba(200,164,92,0.14),transparent_70%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
+        className="no-print pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
-          backgroundImage:
-            'radial-gradient(#C8A45C 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(#C8A45C 1px, transparent 1px)',
           backgroundSize: '28px 28px',
         }}
       />
 
-      <div className="relative max-w-3xl mx-auto px-4 sm:px-6">
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6">
         {/* FASE 0: PANTALLA DE CONTEXTO */}
         {phase === 'intro' && (
-          <section className="bg-[#161616]/95 border border-[#C8A45C]/35 rounded-[24px] p-7 sm:p-12 text-center shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8A45C] mb-3">
-              {DIAG_NAME} · Evaluación Gratuita
-            </p>
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#F5F0E8] leading-[1.12] mb-5">
-              Descubre exactamente qué frena las ventas de{' '}
-              <span className="font-serif-accent text-[#C8A45C]">tu</span> negocio
-            </h1>
-            <p className="text-base sm:text-lg text-[#B8B2A6] max-w-xl mx-auto mb-8">
-              6 preguntas. 2 minutos. Al terminar ves tu punto crítico real y tus primeras 3 acciones concretas para ejecutar esta semana. Sin tarjeta ni llamadas obligatorias.
-            </p>
+          <section className="max-w-3xl mx-auto space-y-8">
+            <div className="bg-[#161616]/95 border border-[#C8A45C]/35 rounded-[24px] p-7 sm:p-12 text-center shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C8A45C] mb-3">
+                {DIAG_NAME} · 8 Preguntas Concretas
+              </p>
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#F5F0E8] leading-[1.12] mb-5">
+                Descubre qué te falta en lo digital y qué{' '}
+                <span className="font-serif-accent text-[#C8A45C]">NO</span> debes gastar todavía
+              </h1>
+              <p className="text-base sm:text-lg text-[#B8B2A6] max-w-xl mx-auto mb-8">
+                8 preguntas. 2 minutos. Al terminar recibes 3 hallazgos adaptados a tu negocio, herramientas simples para ejecutarlo tú mismo (o delegarlo), tu ruta prioritaria y un informe listo para guardar en PDF.
+              </p>
 
-            <div className="grid grid-cols-3 gap-4 max-w-md mx-auto py-5 mb-8 border-y border-[#C8A45C]/20 text-center">
-              <div>
-                <p className="font-mono-num text-xl font-bold text-[#C8A45C]">6</p>
-                <p className="text-xs text-[#B8B2A6]">preguntas</p>
+              <div className="grid grid-cols-3 gap-4 max-w-md mx-auto py-5 mb-8 border-y border-[#C8A45C]/20 text-center">
+                <div>
+                  <p className="font-mono-num text-xl font-bold text-[#C8A45C]">8</p>
+                  <p className="text-xs text-[#B8B2A6]">preguntas</p>
+                </div>
+                <div>
+                  <p className="font-mono-num text-xl font-bold text-[#F5F0E8]">3</p>
+                  <p className="text-xs text-[#B8B2A6]">hallazgos reales</p>
+                </div>
+                <div>
+                  <p className="font-mono-num text-xl font-bold text-[#F5F0E8]">PDF</p>
+                  <p className="text-xs text-[#B8B2A6]">informe imprimible</p>
+                </div>
               </div>
-              <div>
-                <p className="font-mono-num text-xl font-bold text-[#F5F0E8]">2 min</p>
-                <p className="text-xs text-[#B8B2A6]">duración</p>
+
+              <button
+                type="button"
+                onClick={startQuiz}
+                className="btn-gold-shimmer inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-base cursor-pointer"
+              >
+                Empezar diagnóstico ahora
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Vista previa de qué recibe el usuario (permite scroll para activar trigger 60%) */}
+            <div className="grid sm:grid-cols-3 gap-4">
+              <div className="surface-card-luxe border border-[#C8A45C]/25 rounded-[20px] p-5">
+                <p className="font-mono-num text-xs font-bold text-[#DFBD75] mb-2">01 · HALLAZGOS</p>
+                <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-1.5">
+                  3 puntos críticos reales
+                </h2>
+                <p className="text-xs text-[#B8B2A6] leading-relaxed">
+                  Basados en tu rubro, ciudad, redes actuales, presupuesto y dolor principal — sin consejos genéricos.
+                </p>
               </div>
-              <div>
-                <p className="font-mono-num text-xl font-bold text-[#F5F0E8]">$0</p>
-                <p className="text-xs text-[#B8B2A6]">mini-plan hoy</p>
+              <div className="surface-card-luxe border border-[#C8A45C]/25 rounded-[20px] p-5">
+                <p className="font-mono-num text-xs font-bold text-[#DFBD75] mb-2">02 · DIY VS DELEGAR</p>
+                <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-1.5">
+                  Herramientas simples + opción hecha por ti
+                </h2>
+                <p className="text-xs text-[#B8B2A6] leading-relaxed">
+                  Cada hallazgo te muestra cómo resolverlo por tu cuenta (Canva, Carrd, CapCut) o cuánto cuesta que lo montemos nosotros.
+                </p>
+              </div>
+              <div className="surface-card-luxe border border-[#C8A45C]/25 rounded-[20px] p-5">
+                <p className="font-mono-num text-xs font-bold text-[#DFBD75] mb-2">03 · PRIORIDAD</p>
+                <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-1.5">
+                  1 ruta clara: qué va primero
+                </h2>
+                <p className="text-xs text-[#B8B2A6] leading-relaxed">
+                  Recibes un ID único de seguimiento vinculado a tu informe completo (${OFFER_PRICING.diagnosticoLaunch} USD) y descarga directa en PDF.
+                </p>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                void trackAttributionEvent('cta_click', 'diagnostico_inicio', 'diagnostico');
-                setStepIndex(0);
-                setPhase('quiz');
-              }}
-              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-base cursor-pointer"
-            >
-              Empezar diagnóstico gratis
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="surface-card-luxe border border-[#C8A45C]/30 rounded-[22px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div className="space-y-2 text-center sm:text-left">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFBD75]">
+                  Los 8 pilares que evaluamos
+                </p>
+                <h2 className="font-display font-bold text-xl text-[#F5F0E8]">
+                  Estrategia, branding, 2 redes, perfiles, contenido 70-20-10, página de ventas, píxel y anuncios a WhatsApp
+                </h2>
+                <p className="text-xs text-[#C4BEB2]">
+                  Todo alineado para que no pagues anuncios antes de tener una página y una ruta clara de cierre.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={startQuiz}
+                className="shrink-0 btn-gold-shimmer min-h-[46px] px-6 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm cursor-pointer"
+              >
+                Hacer mi diagnóstico →
+              </button>
+            </div>
           </section>
         )}
 
-        {/* FASE 1: QUIZ 6 PASOS */}
+        {/* FASE 1: QUIZ 8 PREGUNTAS */}
         {phase === 'quiz' && currentQuestion && (
-          <section className="bg-[#161616]/95 border border-[#C8A45C]/30 rounded-[24px] p-6 sm:p-10">
+          <section className="max-w-3xl mx-auto bg-[#161616]/95 border border-[#C8A45C]/30 rounded-[24px] p-6 sm:p-10">
             <div className="mb-8">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
                 <span className="font-mono-num font-bold text-[#C8A45C]">
@@ -217,6 +334,7 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
             </h2>
             <p className="text-sm text-[#B8B2A6] mb-7">{currentQuestion.subtitle}</p>
 
+            {/* Preguntas de selección */}
             {currentQuestion.type === 'choice' && currentQuestion.options && (
               <div className="space-y-3">
                 {currentQuestion.options.map((opt) => {
@@ -246,48 +364,131 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               </div>
             )}
 
-            {currentQuestion.type === 'text' && (
-              <form onSubmit={handleFinishQuiz} className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="diag-negocio"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-2"
-                  >
-                    Nombre de tu negocio (opcional)
-                  </label>
-                  <input
-                    id="diag-negocio"
-                    type="text"
-                    value={answers.negocio || ''}
-                    onChange={(e) => setAnswers((p) => ({ ...p, negocio: e.target.value }))}
-                    placeholder="Ej: Barbería El Corte Fino"
-                    className="w-full px-3.5 sm:px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
-                  />
-                </div>
+            {/* Pregunta 2: Ciudad (texto corto) */}
+            {currentQuestion.type === 'text' && currentQuestion.id === 'ciudad' && (
+              <div className="space-y-5">
+                <input
+                  id="diag-ciudad"
+                  type="text"
+                  value={answers.ciudad || ''}
+                  onChange={(e) => setAnswers((p) => ({ ...p, ciudad: e.target.value }))}
+                  placeholder={currentQuestion.placeholder}
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={goToNext}
+                  className="btn-gold-shimmer w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm sm:text-base cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  Continuar
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
 
+            {/* Pregunta 4: Web y redes (chips + detalle libre) */}
+            {currentQuestion.type === 'channels' && (
+              <div className="space-y-5">
+                <div className="flex flex-wrap gap-2">
+                  {QUICK_CHANNELS.map((ch) => {
+                    const active = selectedChannels.includes(ch);
+                    return (
+                      <button
+                        key={ch}
+                        type="button"
+                        onClick={() => toggleChannelChip(ch)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-display font-bold border transition cursor-pointer ${
+                          active
+                            ? 'bg-[#C8A45C] text-[#0D0D0D] border-[#C8A45C]'
+                            : 'bg-[#1F1F1F] text-[#F5F0E8] border-white/15 hover:border-[#C8A45C]/50'
+                        }`}
+                      >
+                        {ch}
+                      </button>
+                    );
+                  })}
+                </div>
+                <input
+                  id="diag-redes"
+                  type="text"
+                  value={answers.redes || ''}
+                  onChange={(e) => setAnswers((p) => ({ ...p, redes: e.target.value }))}
+                  placeholder={currentQuestion.placeholder}
+                  className="w-full px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={goToNext}
+                  className="btn-gold-shimmer w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm sm:text-base cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  Continuar
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {/* Pregunta 8: Objetivo 6 meses + oferta estrella + datos opcionales */}
+            {currentQuestion.type === 'final' && (
+              <form onSubmit={handleFinishQuiz} className="space-y-4">
                 <div>
                   <label
-                    htmlFor="diag-estrella"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-2"
+                    htmlFor="diag-objetivo"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-1.5"
                   >
-                    Tu producto o servicio estrella *
+                    Objetivo a 6 meses *
                   </label>
-                  <input
-                    id="diag-estrella"
-                    type="text"
+                  <textarea
+                    id="diag-objetivo"
                     required
-                    value={answers.estrella || ''}
-                    onChange={(e) => setAnswers((p) => ({ ...p, estrella: e.target.value }))}
+                    rows={2}
+                    value={answers.objetivo6Meses || ''}
+                    onChange={(e) => setAnswers((p) => ({ ...p, objetivo6Meses: e.target.value }))}
                     placeholder={currentQuestion.placeholder}
-                    className="w-full px-3.5 sm:px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                    className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm resize-none"
                   />
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label
+                      htmlFor="diag-negocio"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-1.5"
+                    >
+                      Nombre de tu negocio (opcional)
+                    </label>
+                    <input
+                      id="diag-negocio"
+                      type="text"
+                      value={answers.negocio || ''}
+                      onChange={(e) => setAnswers((p) => ({ ...p, negocio: e.target.value }))}
+                      placeholder="Ej: Clínica Dental Norte"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="diag-estrella"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-1.5"
+                    >
+                      Tu producto o servicio principal *
+                    </label>
+                    <input
+                      id="diag-estrella"
+                      type="text"
+                      required
+                      value={answers.estrella || ''}
+                      onChange={(e) => setAnswers((p) => ({ ...p, estrella: e.target.value }))}
+                      placeholder="Ej: Diseño de sonrisa / Calzado cuero"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
                       htmlFor="diag-email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-1.5"
                     >
                       Correo electrónico (opcional)
                     </label>
@@ -296,14 +497,14 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       type="email"
                       value={answers.email || ''}
                       onChange={(e) => setAnswers((p) => ({ ...p, email: e.target.value }))}
-                      placeholder="Ej: tu@correo.com"
-                      className="w-full px-3.5 sm:px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                      placeholder="tu@correo.com"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="diag-whatsapp"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-2"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#B8B2A6] mb-1.5"
                     >
                       WhatsApp (opcional)
                     </label>
@@ -312,17 +513,17 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       type="tel"
                       value={answers.whatsapp || ''}
                       onChange={(e) => setAnswers((p) => ({ ...p, whatsapp: e.target.value }))}
-                      placeholder="Ej: +57 300 000 0000"
-                      className="w-full px-3.5 sm:px-4 py-3.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                      placeholder="+57 300 000 0000"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="btn-gold-shimmer w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm sm:text-base text-center cursor-pointer inline-flex items-center justify-center gap-2"
+                  className="btn-gold-shimmer w-full min-h-[50px] py-3.5 px-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm sm:text-base cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <span>Ver mi diagnóstico</span>
+                  <span>Generar mi diagnóstico y ruta</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </form>
@@ -341,54 +542,82 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               ) : (
                 <span />
               )}
-              <span>Sin tarjeta · Respuesta inmediata</span>
+              <span>Sin tarjeta · Resultado al instante</span>
             </div>
           </section>
         )}
 
-        {/* FASE 2: PREPARANDO INFORME */}
+        {/* FASE 2: PANTALLA "Listo. Tu diagnóstico se está preparando" */}
         {phase === 'analyzing' && (
-          <section className="bg-[#161616] border border-[#C8A45C]/35 rounded-[24px] p-12 text-center">
-            <div className="w-16 h-16 rounded-full border-2 border-[#C8A45C] border-t-transparent animate-spin mx-auto mb-6" />
-            <h2 className="font-display font-extrabold text-2xl text-[#F5F0E8] mb-2">
-              Preparando tu informe…
+          <section className="max-w-2xl mx-auto bg-[#161616] border border-[#C8A45C]/35 rounded-[24px] p-10 sm:p-14 text-center space-y-4">
+            <div className="w-16 h-16 rounded-full border-2 border-[#C8A45C] border-t-transparent animate-spin mx-auto" />
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8]">
+              Listo. Tu diagnóstico se está preparando
             </h2>
             <p className="text-sm text-[#B8B2A6]">
-              Cruzando tu cuello de botella con las acciones de mayor impacto esta semana.
+              Generando tu ID único y cruzando tus 8 respuestas con los pilares de mayor impacto para tu negocio.
             </p>
+            {diagnosisId && (
+              <p className="font-mono-num text-xs text-[#DFBD75]">
+                ID asignado: {diagnosisId}
+              </p>
+            )}
           </section>
         )}
 
-        {/* FASE 3: ENTREGA REAL GRATIS + OFERTA $47 */}
+        {/* FASE 3: ENTREGA DE ALTO VALOR + PDF + HANDOFF HOTMART $47 */}
         {phase === 'result' && resultPayload && (
-          <div className="space-y-8">
-            <section className="bg-[#161616]/95 border border-[#C8A45C]/35 rounded-[24px] p-6 sm:p-9">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8A45C]">
-                  Tu Eje Crítico: {activeAxis.name}
-                </span>
+          <div className="space-y-8 print-report-root">
+            {/* Cabecera del informe con ID y acciones de descarga/PDF */}
+            <section className="bg-[#161616]/95 border border-[#C8A45C]/40 rounded-[24px] p-6 sm:p-9 print-card">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8A45C]">
+                    Listo · Eje Crítico: {activeAxis.name}
+                  </span>
+                  {diagnosisId && (
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyId()}
+                      title="Copiar ID de diagnóstico"
+                      className="no-print inline-flex items-center gap-1.5 text-[11px] font-mono-num bg-[#0D0D0D] border border-[#C8A45C]/40 text-[#DFBD75] px-2.5 py-1 rounded-lg cursor-pointer"
+                    >
+                      <span>ID: {diagnosisId}</span>
+                      {copiedId ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    </button>
+                  )}
+                </div>
+
+                <div className="no-print flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={handleCopySummary}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5F0E8] bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-white/15 px-3 py-1.5 rounded-lg transition cursor-pointer"
+                    onClick={handlePrintPdf}
+                    className="inline-flex items-center gap-1.5 text-xs font-display font-bold text-[#0D0D0D] bg-[#C8A45C] hover:brightness-105 px-3.5 py-2 rounded-lg transition cursor-pointer"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    Imprimir / Guardar PDF
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopySummary()}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5F0E8] bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-white/15 px-3 py-2 rounded-lg transition cursor-pointer"
                   >
                     {copiedSummary ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-[#C8A45C]" />}
-                    {copiedSummary ? 'Copiado' : 'Copiar resumen'}
+                    {copiedSummary ? 'Copiado' : 'Copiar'}
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadReadable}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5F0E8] bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-[#C8A45C]/30 px-3 py-1.5 rounded-lg transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F5F0E8] bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-[#C8A45C]/30 px-3 py-2 rounded-lg transition cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5 text-[#C8A45C]" />
-                    Descargar resumen (.txt)
+                    .TXT
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadJson}
-                    title="Formato técnico compatible para importar luego"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#B8B2A6] hover:text-[#F5F0E8] bg-[#161616] border border-white/10 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                    title="Formato técnico JSON"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#B8B2A6] hover:text-[#F5F0E8] bg-[#161616] border border-white/10 px-2.5 py-2 rounded-lg transition cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     .JSON
@@ -399,83 +628,167 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               <h1 className="font-display font-extrabold text-2xl sm:text-4xl text-[#F5F0E8] leading-tight mb-3">
                 {activeAxis.headline}
               </h1>
-              <p className="text-[#B8B2A6] leading-relaxed mb-3">
-                {activeAxis.diagnosisSummary}
+              <p className="text-sm sm:text-base text-[#C4BEB2] leading-relaxed mb-4">
+                {resultPayload.businessName} · {resultPayload.industry}
+                {resultPayload.city ? ` · ${resultPayload.city}` : ''} · Oferta principal:{' '}
+                <strong className="text-[#F5F0E8]">{resultPayload.offer}</strong>
               </p>
-              <p className="text-sm text-[#E85D3A] mb-7">
-                {activeAxis.costOfInaction}
-              </p>
+              <p className="text-sm text-[#FF7D5C] mb-6">{activeAxis.costOfInaction}</p>
 
-              <h2 className="font-display font-bold text-lg text-[#F5F0E8] mb-3">
-                Tus 3 primeras acciones concretas (para ejecutar esta semana)
-              </h2>
-              <div className="divide-y divide-white/10 border-t border-white/10 mb-7">
-                {activeAxis.topThreeActions.map((act, idx) => (
-                  <div key={idx} className="py-4 sm:py-5">
-                    <p className="font-mono-num text-xs font-bold text-[#C8A45C] mb-1">
-                      {act.order}
-                    </p>
-                    <h3 className="font-display font-bold text-base text-[#F5F0E8] mb-1">
-                      {act.title}
+              {/* 3 HALLAZGOS CONCRETOS CON DIY + HERRAMIENTAS IA + SERVICIO YUHAM */}
+              <div className="space-y-4">
+                <h2 className="font-display font-extrabold text-lg sm:text-xl text-[#F5F0E8]">
+                  Tus 3 hallazgos concretos y cómo resolver cada uno
+                </h2>
+
+                {(resultPayload.findings || []).map((item, idx) => (
+                  <article
+                    key={item.id}
+                    className="rounded-2xl bg-[#121212] border border-[#C8A45C]/25 p-5 sm:p-6 space-y-4 print-card"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
+                        Hallazgo 0{idx + 1} · Pilar {item.pillarNumber}: {item.pillarTitle}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display font-bold text-lg text-[#F5F0E8] leading-snug">
+                      {item.title}
                     </h3>
-                    <p className="text-sm text-[#B8B2A6]">{act.how}</p>
-                  </div>
+
+                    <p className="text-sm text-[#C4BEB2] leading-relaxed">{item.finding}</p>
+
+                    <div className="rounded-xl bg-[#191919] border border-white/10 p-4 text-sm text-[#F5F0E8]">
+                      <strong className="text-[#DFBD75]">Recomendación directa:</strong>{' '}
+                      {item.recommendation}
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {/* Opción DIY */}
+                      <div className="rounded-xl bg-[#171717] border border-white/10 p-4 space-y-2">
+                        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5F0E8]">
+                          <Wrench className="w-3.5 h-3.5 text-[#DFBD75]" />
+                          Hazlo tú (DIY + herramientas simples)
+                        </p>
+                        <p className="text-xs text-[#C4BEB2] leading-relaxed">{item.diySteps}</p>
+                        <ul className="space-y-1 pt-1">
+                          {item.aiTools.map((tool) => (
+                            <li key={tool} className="text-xs text-[#F5F0E8] flex items-start gap-2">
+                              <Check className="w-3.5 h-3.5 text-[#DFBD75] shrink-0 mt-0.5" />
+                              <span>{tool}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Opción Hecho por YUHAM */}
+                      <div className="rounded-xl bg-[#1B1710] border border-[#C8A45C]/40 p-4 flex flex-col justify-between gap-3">
+                        <div className="space-y-1.5">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            Lo hacemos por ti
+                          </p>
+                          <p className="text-sm font-display font-bold text-[#F5F0E8]">
+                            {item.yuhamServiceLabel}
+                          </p>
+                          <p className="font-mono-num text-sm font-bold text-[#C8A45C]">
+                            {item.yuhamPriceLabel}
+                          </p>
+                        </div>
+                        {onNavigate && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onNavigate(item.yuhamRoute);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="no-print text-left text-xs font-display font-bold text-[#DFBD75] hover:underline cursor-pointer inline-flex items-center gap-1"
+                          >
+                            Ver detalles de esta opción
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
                 ))}
               </div>
 
-              <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B8B2A6] mb-1">
-                    Herramientas sugeridas para {resultPayload.industry}
+              {/* RUTA SUGERIDA: QUÉ VA PRIMERO */}
+              {resultPayload.suggestedRoute && (
+                <div className="mt-7 rounded-2xl bg-[#1C170F] border border-[#C8A45C]/60 p-5 sm:p-6 space-y-3 print-card">
+                  <p className="font-mono-num text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFBD75]">
+                    {resultPayload.suggestedRoute.priorityLabel}
+                  </p>
+                  <h3 className="font-display font-extrabold text-xl sm:text-2xl text-[#F5F0E8]">
+                    {resultPayload.suggestedRoute.title}
+                  </h3>
+                  <p className="text-sm text-[#C4BEB2] leading-relaxed">
+                    {resultPayload.suggestedRoute.reason}
                   </p>
                   <p className="text-xs text-[#F5F0E8]">
-                    {recommendedTools.join(' · ')}
+                    <strong>Primer paso:</strong> {resultPayload.suggestedRoute.firstStep}
+                  </p>
+                  <div className="no-print pt-2 flex flex-wrap items-center gap-3">
+                    {onNavigate && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onNavigate(resultPayload.suggestedRoute!.targetRoute);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="btn-gold-shimmer min-h-[44px] px-5 py-2.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        {resultPayload.suggestedRoute.ctaLabel}
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void trackAttributionEvent('cta_click', 'diagnostico_abrir_panel', 'diagnostico');
+                        onOpenPanelWithDiagnosis(resultPayload);
+                      }}
+                      className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1F1F1F] border border-[#C8A45C]/40 text-xs font-display font-bold text-[#F5F0E8] inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-[#C8A45C]" />
+                      Cargar en {PANEL_NAME}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Cierre inteligente */}
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-display font-bold text-[#F5F0E8]">
+                    Esto lo puedes hacer tú — o nosotros lo montamos por ti.
+                  </p>
+                  <p className="text-xs text-[#B8B2A6]">
+                    Herramientas sugeridas: {recommendedTools.join(' · ')}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    void trackAttributionEvent('cta_click', 'diagnostico_abrir_panel', 'diagnostico');
-                    onOpenPanelWithDiagnosis(resultPayload);
-                  }}
-                  className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F1F1F] border border-[#C8A45C]/50 text-xs font-display font-bold text-[#C8A45C] hover:bg-[#262118] transition cursor-pointer"
-                >
-                  <LayoutDashboard className="w-4 h-4" />
-                  Cargar plan en {PANEL_NAME}
-                </button>
+                <span className="font-mono-num text-xs text-[#DFBD75] shrink-0">
+                  ID: {diagnosisId || resultPayload.diagnosisId}
+                </span>
               </div>
             </section>
 
-            {/* Oferta $47 Diagnóstico Digital + Explicación clara de Base de Operaciones */}
-            <section className="bg-[#1F1F1F] border border-[#C8A45C] rounded-[24px] p-6 sm:p-10 shadow-[0_0_50px_rgba(200,164,92,0.14)]">
+            {/* BLOQUE DE PAGO HOTMART $47 CON ?checkout_referer=<ID> */}
+            <section className="no-print bg-[#1F1F1F] border border-[#C8A45C] rounded-[24px] p-6 sm:p-10 shadow-[0_0_50px_rgba(200,164,92,0.14)]">
               <div className="grid md:grid-cols-12 gap-8 items-center">
                 <div className="md:col-span-7">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8A45C] mb-2">
-                    {DIAG_NAME} · Versión Completa + Acceso a {PANEL_NAME}
+                    {DIAG_NAME} Completo + Entrega Personalizada + {PANEL_NAME}
                   </p>
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8] mb-3">
-                    Tu plan COMPLETO de 30 días, listo para ejecutar paso a paso
+                    ¿Quieres el diagnóstico profundo + plan de 30 días guiado?
                   </h2>
                   <p className="text-sm text-[#B8B2A6] mb-5 leading-relaxed">
-                    Recibes tu estrategia completa por WhatsApp y activamos tu cuenta privada en <strong className="text-[#F5F0E8]">{PANEL_NAME}</strong>: tu centro de control todo-en-uno para armar tu web sin saber programar, seguir tu rutina diaria y estudiar guías prácticas.
+                    Tu ID <strong className="font-mono-num text-[#DFBD75]">{diagnosisId}</strong> ya quedó vinculado a tus respuestas para preparar tu informe completo y activar tu acceso a <strong className="text-[#F5F0E8]">{PANEL_NAME}</strong>.
                   </p>
 
-                  <ul className="space-y-2.5 text-sm text-[#F5F0E8] mb-6">
-                    <li className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#C8A45C] shrink-0 mt-1" />
-                      <span>Las 30 acciones en orden exacto con guía "cómo hacerlo" y checklist</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#C8A45C] shrink-0 mt-1" />
-                      <span>Constructor Web Pro pre-cargado con tu diagnóstico para publicar gratis</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#C8A45C] shrink-0 mt-1" />
-                      <span>Academia completa (27 lecciones por nivel con cuestionarios interactivos)</span>
-                    </li>
-                  </ul>
-
-                  <div className="flex flex-wrap items-baseline gap-3 mb-2">
+                  <div className="flex flex-wrap items-baseline gap-3 mb-3">
                     <span className="font-mono-num text-lg text-[#B8B2A6] line-through">
                       ${OFFER_PRICING.diagnosticoRegular}
                     </span>
@@ -483,95 +796,104 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       ${OFFER_PRICING.diagnosticoLaunch}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#E85D3A]">
-                      Precio de lanzamiento · primeros 10 negocios
+                      USD · Precio de lanzamiento
                     </span>
                   </div>
 
                   <p className="flex items-start gap-2 text-xs text-[#B8B2A6] mb-6">
                     <ShieldCheck className="w-4 h-4 text-[#C8A45C] shrink-0 mt-0.5" />
                     <span>
-                      Garantía de claridad: si tras revisar tu entrega completa sientes que no tienes una ruta concreta y ejecutable para tu negocio, te devolvemos el 100% de tu pago.
+                      Garantía de claridad: si tu entrega completa no te da una ruta concreta y ejecutable para tu negocio, te devolvemos el 100% de tu pago.
                     </span>
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                    {hotmart47Url ? (
+                      <a
+                        href={hotmart47Url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          void trackAttributionEvent('cta_click', 'diagnostico_hotmart_47', 'diagnostico')
+                        }
+                        className="btn-gold-shimmer min-h-[48px] px-6 py-3.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2"
+                      >
+                        <CreditCard className="w-4 h-4" />
+                        Pagar ${OFFER_PRICING.diagnosticoLaunch} en Hotmart
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void trackAttributionEvent('cta_click', 'diagnostico_hotmart_47', 'diagnostico');
+                          setHotmartPendingNotice(true);
+                        }}
+                        className="btn-gold-shimmer min-h-[48px] px-6 py-3.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <CreditCard className="w-4 h-4" />
+                        Desbloquear versión completa (${OFFER_PRICING.diagnosticoLaunch})
+                      </button>
+                    )}
+
                     <a
                       href={buildWhatsAppUrl(
-                        `Hola, acabo de hacer el diagnóstico en YUHAM. Mi eje es ${activeAxis.name} (${resultPayload.offer}). Quiero el ${DIAG_NAME} completo de $${OFFER_PRICING.diagnosticoLaunch}.`,
+                        `Hola, completé mi diagnóstico en YUHAM.DIGITAL. Mi ID es ${diagnosisId} (${resultPayload.businessName}, eje: ${activeAxis.name}). Quiero avanzar con el plan completo de $${OFFER_PRICING.diagnosticoLaunch}.`,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => void trackAttributionEvent('cta_click', 'diagnostico_comprar_47', 'diagnostico')}
-                      className="btn-gold-shimmer inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm sm:text-base"
+                      onClick={() =>
+                        void trackAttributionEvent('cta_click', 'diagnostico_comprar_47', 'diagnostico')
+                      }
+                      className="min-h-[48px] px-5 py-3.5 rounded-xl bg-[#161616] hover:bg-[#242424] border border-[#C8A45C]/45 text-[#F5F0E8] font-display font-bold text-sm inline-flex items-center justify-center gap-2 transition"
                     >
-                      Quiero mi plan completo
-                      <ArrowRight className="w-4 h-4" />
+                      Enviar ID por WhatsApp
+                      <ArrowRight className="w-4 h-4 text-[#DFBD75]" />
                     </a>
+                  </div>
+
+                  {hotmartPendingNotice && !hotmart47Url && (
+                    <div className="mt-3 rounded-xl bg-[#161411] border border-[#C8A45C]/40 px-4 py-3 text-xs text-[#F5F0E8]">
+                      El enlace automático de Hotmart para ${OFFER_PRICING.diagnosticoLaunch} está pendiente de activación. Usa el botón de WhatsApp con tu ID <strong className="font-mono-num text-[#DFBD75]">{diagnosisId}</strong> y te enviamos tu link de pago al instante.
+                    </div>
+                  )}
+                </div>
+
+                <div className="md:col-span-5 space-y-3">
+                  <div className="bg-[#161616] border border-[#C8A45C]/30 rounded-2xl p-5 space-y-3">
+                    <div className="flex items-center justify-between text-xs font-mono-num text-[#DFBD75]">
+                      <span>TU RESUMEN GUARDADO</span>
+                      <span>{diagnosisId.slice(0, 12)}</span>
+                    </div>
+                    <img
+                      src="/assets/campaigns/pub_03_diagnostico_47.png"
+                      alt={`Vista del ${DIAG_NAME}`}
+                      className="w-full h-44 object-cover object-top rounded-xl border border-white/10"
+                    />
                     <button
                       type="button"
                       onClick={() => {
                         setPhase('intro');
+                        setStepIndex(0);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-4 py-3.5 rounded-xl bg-[#161616] text-[#B8B2A6] hover:text-[#F5F0E8] text-xs font-semibold transition cursor-pointer"
+                      className="w-full py-2.5 text-xs font-semibold text-[#B8B2A6] hover:text-[#F5F0E8] cursor-pointer"
                     >
-                      Solo quería el mini-plan
+                      Volver a hacer el cuestionario
                     </button>
                   </div>
-                </div>
-
-                {/* Concreteness Visual Card explaining Base de Operaciones clearly */}
-                <div className="md:col-span-5 space-y-3">
-                  <div className="bg-[#161616] border border-[#C8A45C]/30 rounded-2xl p-5 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num text-[#DFBD75]">
-                      <span>QUÉ INCLUYE TU ACCESO</span>
-                      <span>TODO EN UNO</span>
-                    </div>
-                    <img
-                      src="/assets/mockups/dashboard-mockup.png"
-                      alt={`Vista previa de ${PANEL_NAME}`}
-                      className="w-full h-36 object-cover rounded-xl border border-white/10"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                    <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="bg-[#1F1F1F] rounded-lg p-2.5 border border-white/5">
-                        <p className="font-bold text-[#F5F0E8]">1. Hoja 30 Días</p>
-                        <p className="text-[#B8B2A6]">Fases y rutina diaria</p>
-                      </div>
-                      <div className="bg-[#1F1F1F] rounded-lg p-2.5 border border-white/5">
-                        <p className="font-bold text-[#F5F0E8]">2. Constructor</p>
-                        <p className="text-[#B8B2A6]">Publica gratis en web</p>
-                      </div>
-                      <div className="bg-[#1F1F1F] rounded-lg p-2.5 border border-white/5">
-                        <p className="font-bold text-[#F5F0E8]">3. Academia</p>
-                        <p className="text-[#B8B2A6]">27 lecciones + quizzes</p>
-                      </div>
-                      <div className="bg-[#1F1F1F] rounded-lg p-2.5 border border-white/5">
-                        <p className="font-bold text-[#F5F0E8]">4. Tour Guiado</p>
-                        <p className="text-[#B8B2A6]">Cero curva técnica</p>
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void trackAttributionEvent('cta_click', 'diagnostico_probar_panel', 'diagnostico');
-                      onOpenPanelWithDiagnosis(resultPayload);
-                    }}
-                    className="w-full py-3 px-4 rounded-xl border border-[#C8A45C]/45 bg-[#161616] hover:bg-[#252525] text-xs font-display font-bold text-[#F5F0E8] flex items-center justify-center gap-2 transition cursor-pointer"
-                  >
-                    <LayoutDashboard className="w-4 h-4 text-[#C8A45C]" />
-                    Abrir demo interactiva de {PANEL_NAME}
-                    <Sparkles className="w-3.5 h-3.5 text-[#C8A45C]" />
-                  </button>
                 </div>
               </div>
             </section>
           </div>
         )}
       </div>
+
+      {/* Popup a 60% de scroll en la vista inicial (nunca sobre el resultado) */}
+      <SmartPopup
+        variant="diagnostico-47"
+        disabled={phase !== 'intro'}
+        onJumpToForm={startQuiz}
+      />
     </main>
   );
 };

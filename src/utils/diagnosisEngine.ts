@@ -1,93 +1,211 @@
 import type {
+  AppRoute,
   BottleneckAxis,
   BuilderConfig,
   DiagnosisAnswers,
+  DiagnosisFinding,
+  DiagnosisPainKey,
   DiagnosisPayload,
   DiagnosisQuestion,
+  DiagnosisSuggestedRoute,
 } from '../types/yuham';
+import { OFFER_PRICING } from '../constants/brand';
 
 /**
- * 6-screen streamlined quiz per 03_ESTRUCTURAS_Y_COPIES.md §2
- * (consolidates diagnosis flow + optional soft WhatsApp capture on screen 6)
+ * 8-question upgraded Diagnóstico $47 flow (Section B & C).
+ * Recommendations are grounded in YUHAM's 8 value pillars — zero generic
+ * Google Business Profile / Google Sites advice.
  */
 export const DIAGNOSIS_QUESTIONS: DiagnosisQuestion[] = [
   {
-    id: 'tipo',
-    topic: 'Tu negocio',
-    label: 'Paso 1 de 6',
-    title: '¿Qué tipo de negocio tienes?',
-    subtitle: 'Así adapto ejemplos, herramientas y recomendaciones a tu realidad.',
+    id: 'rubro',
+    topic: 'Rubro',
+    label: 'Pregunta 1 de 8',
+    title: '¿A qué se dedica tu negocio?',
+    subtitle: 'Elige la categoría más cercana para adaptar los hallazgos y las 2 redes ideales.',
     type: 'choice',
     options: [
-      { value: 'servicios', title: 'Servicios locales', subtitle: 'reparaciones, belleza, salud, talleres, comida' },
-      { value: 'producto', title: 'Producto físico', subtitle: 'tienda, retail, calzado, artesanía, distribución' },
-      { value: 'online', title: 'Producto o servicio online', subtitle: 'cursos, asesorías, software, servicios digitales' },
-      { value: 'empezando', title: 'Aún no empiezo', subtitle: 'tengo la oferta en mente y quiero arrancar bien' },
+      { value: 'servicios', title: 'Servicios locales', subtitle: 'estética, salud, talleres, asesorías, mantenimiento, reformas' },
+      { value: 'producto', title: 'Producto físico / Tienda', subtitle: 'calzado, ropa, repuestos, gastronomía, distribución' },
+      { value: 'online', title: 'Negocio digital / Consultoría', subtitle: 'cursos, coaching, servicios remotos, B2B' },
+      { value: 'empezando', title: 'Proyecto nuevo', subtitle: 'estoy definiendo la oferta y quiero salir con base firme' },
     ],
   },
   {
-    id: 'dolor',
-    topic: 'Freno principal',
-    label: 'Paso 2 de 6',
-    title: '¿Qué es lo que más te cuesta hoy?',
-    subtitle: 'Responde con honestidad: de esto depende tu eje de mejora.',
-    type: 'choice',
-    options: [
-      { value: 'alcance', title: 'Que me encuentren', subtitle: 'poca gente me conoce, llego a muy pocos clientes' },
-      { value: 'conversion', title: 'Me ven pero no compran', subtitle: 'preguntan, cotizan… y desaparecen sin cerrar' },
-      { value: 'contenido', title: 'Saber qué publicar', subtitle: 'no soy constante, siento que improviso cada semana' },
-      { value: 'orden', title: 'Organizar el caos', subtitle: 'todo vive en WhatsApp sin seguimiento ni control' },
-    ],
-  },
-  {
-    id: 'presencia',
-    topic: 'Presencia digital',
-    label: 'Paso 3 de 6',
-    title: '¿Dónde vive tu negocio hoy?',
-    subtitle: 'Tu punto de partida define por dónde empieza tu plan.',
-    type: 'choice',
-    options: [
-      { value: 'web', title: 'Tengo página web', subtitle: 'propia o de terceros, pero no genera suficientes mensajes' },
-      { value: 'redes', title: 'Solo redes y WhatsApp', subtitle: 'Instagram, Facebook o TikTok sin página propia' },
-      { value: 'nada', title: 'Casi nada todavía', subtitle: 'perfil personal o presencia mínima en internet' },
-    ],
-  },
-  {
-    id: 'contenido',
-    topic: 'Constancia',
-    label: 'Paso 4 de 6',
-    title: '¿Publicas contenido con constancia?',
-    subtitle: 'La constancia simple supera a la perfección esporádica.',
-    type: 'choice',
-    options: [
-      { value: 'diario', title: 'Casi diario', subtitle: 'publico con frecuencia pero quiero mejor conversión' },
-      { value: 'aveces', title: 'A veces', subtitle: 'publico cuando tengo tiempo o inspiración' },
-      { value: 'nunca', title: 'Casi nunca', subtitle: 'llevo semanas o meses sin publicar con ritmo' },
-    ],
-  },
-  {
-    id: 'anuncios',
-    topic: 'Publicidad',
-    label: 'Paso 5 de 6',
-    title: '¿Has pagado anuncios (Meta, Google, TikTok)?',
-    subtitle: 'La pauta multiplica lo que ya convierte. Esto aclara tu momento.',
-    type: 'choice',
-    options: [
-      { value: 'funciono', title: 'Sí, y me funcionó', subtitle: 'trajeron conversaciones o ventas reales' },
-      { value: 'perdi', title: 'Sí, y perdí dinero', subtitle: 'gasté presupuesto sin ver retorno claro' },
-      { value: 'nunca', title: 'Nunca', subtitle: 'todo mi alcance hasta hoy ha sido orgánico' },
-    ],
-  },
-  {
-    id: 'estrella',
-    topic: 'Tu oferta y contacto',
-    label: 'Paso 6 de 6',
-    title: '¿Cuál es tu producto estrella y dónde te enviamos el resultado?',
-    subtitle: 'Tu oferta principal calibra tu plan. El WhatsApp es completamente opcional.',
+    id: 'ciudad',
+    topic: 'Ciudad / Mercado',
+    label: 'Pregunta 2 de 8',
+    title: '¿En qué ciudad o país vendes principalmente?',
+    subtitle: 'Nos ayuda a ajustar la estrategia de anuncios locales o nacionales.',
     type: 'text',
-    placeholder: 'Ej: Botas, corte premium o asesoría',
+    placeholder: 'Ej: Bogotá, Medellín, Ciudad de México, Madrid...',
+  },
+  {
+    id: 'anos',
+    topic: 'Trayectoria',
+    label: 'Pregunta 3 de 8',
+    title: '¿Cuántos años lleva operando tu negocio?',
+    subtitle: 'Un negocio validado necesita optimizar conversión; uno nuevo, foco y oferta clara.',
+    type: 'choice',
+    options: [
+      { value: 'menos_1', title: 'Menos de 1 año', subtitle: 'validando oferta y primeros clientes recurrentes' },
+      { value: '1_a_3', title: 'De 1 a 3 años', subtitle: 'ya hay ventas reales, pero falta constancia predecible' },
+      { value: 'mas_3', title: 'Más de 3 años', subtitle: 'negocio consolidado que quiere captar más por digital' },
+    ],
+  },
+  {
+    id: 'redes',
+    topic: 'Web y redes',
+    label: 'Pregunta 4 de 8',
+    title: '¿Tienes página web o redes sociales activas?',
+    subtitle: 'Marca o escribe cuáles usas hoy (ej: Instagram, TikTok, Facebook, web propia).',
+    type: 'channels',
+    placeholder: 'Ej: Instagram @minegocio, Facebook y WhatsApp (sin web)',
+  },
+  {
+    id: 'vendeWhatsApp',
+    topic: 'Canal de cierre',
+    label: 'Pregunta 5 de 8',
+    title: '¿Actualmente cierras ventas por WhatsApp?',
+    subtitle: 'El 80% de los cierres en servicios y tiendas pasan por un chat ágil y bien filtrado.',
+    type: 'choice',
+    options: [
+      { value: 'si_principal', title: 'Sí, es mi canal principal', subtitle: 'la mayoría de clientes escriben y compran por WhatsApp' },
+      { value: 'si_aveces', title: 'A veces, sin orden', subtitle: 'respondo consultas ahí pero pierdo seguimiento o tardo' },
+      { value: 'no', title: 'Todavía no', subtitle: 'vendo solo en tienda física, llamadas o DMs dispersos' },
+    ],
+  },
+  {
+    id: 'presupuestoMensual',
+    topic: 'Presupuesto',
+    label: 'Pregunta 6 de 8',
+    title: '¿Cuál es tu presupuesto mensual aproximado para crecer en digital?',
+    subtitle: 'Sin compromiso: esto calibra si te conviene empezar en modo DIY o delegar todo.',
+    type: 'choice',
+    options: [
+      { value: 'menos_100', title: 'Menos de $100 USD / mes', subtitle: 'prioridad absoluta a acciones prácticas y de bajo costo' },
+      { value: '100_a_300', title: 'Entre $100 y $300 USD / mes', subtitle: 'listo para landing propia y prueba inicial de anuncios' },
+      { value: '300_a_600', title: 'Entre $300 y $600 USD / mes', subtitle: 'capacidad para montar sistema completo y pauta activa' },
+      { value: 'mas_600', title: 'Más de $600 USD / mes', subtitle: 'enfocado en escalar captación constante y velocidad' },
+    ],
+  },
+  {
+    id: 'dolorHoy',
+    topic: 'Dolor principal',
+    label: 'Pregunta 7 de 8',
+    title: '¿Qué es lo que más te duele HOY?',
+    subtitle: 'Elige una opción: define el primer cuello de botella que vamos a destrabar.',
+    type: 'choice',
+    options: [
+      { value: 'nadie_encuentra', title: 'Nadie me encuentra', subtitle: 'pocas personas conocen lo que vendo cada semana' },
+      { value: 'no_respondo', title: 'Me escriben y no respondo a tiempo', subtitle: 'se acumulan chats, se enfrían cotizaciones y pierdo cierres' },
+      { value: 'no_vende', title: 'Tengo página pero no vende', subtitle: 'entran visitas o preguntan precios y se van sin comprar' },
+      { value: 'quiero_anuncios', title: 'Quiero anuncios', subtitle: 'quiero empezar o mejorar campañas en Meta o TikTok sin quemar dinero' },
+    ],
+  },
+  {
+    id: 'objetivo6Meses',
+    topic: 'Objetivo y datos',
+    label: 'Pregunta 8 de 8',
+    title: '¿Qué quieres lograr en los próximos 6 meses?',
+    subtitle: 'Cuéntanos tu meta y tu oferta estrella para armar tu diagnóstico con hallazgos reales.',
+    type: 'final',
+    placeholder: 'Ej: Duplicar las citas mensuales y dejar de depender solo del boca a boca',
   },
 ];
+
+export function generateDiagnosisId(): string {
+  const ts = Date.now().toString(36);
+  const rand = Math.random().toString(36).slice(2, 7);
+  return `diag_${ts}_${rand}`;
+}
+
+export function mapPainKeyToAxis(painKey?: DiagnosisPainKey, fallback?: BottleneckAxis): BottleneckAxis {
+  if (painKey === 'nadie_encuentra') return 'alcance';
+  if (painKey === 'no_respondo') return 'orden';
+  if (painKey === 'no_vende') return 'conversion';
+  if (painKey === 'quiero_anuncios') return 'contenido';
+  return fallback || 'conversion';
+}
+
+export function recommendedTwoNetworks(rubro: string = 'servicios', sellsOnWhatsApp: string = 'si_principal'): {
+  networks: string;
+  reason: string;
+} {
+  if (rubro === 'producto') {
+    return {
+      networks: 'Instagram + TikTok',
+      reason: 'En venta de productos físicos visuales, el formato corto y las demostraciones en video aceleran la confianza antes del chat.',
+    };
+  }
+  if (sellsOnWhatsApp === 'si_principal' || sellsOnWhatsApp === 'si_aveces') {
+    return {
+      networks: 'WhatsApp Business + Facebook',
+      reason: 'Si cierras por conversación, concentrarte en Facebook + WhatsApp Business con el mismo @usuario evita dispersión y acelera cotizaciones.',
+    };
+  }
+  if (rubro === 'online') {
+    return {
+      networks: 'Instagram + TikTok',
+      reason: 'En servicios digitales o consultoría, educar con casos y resolver dudas en video corto construye autoridad rápida.',
+    };
+  }
+  return {
+    networks: 'Facebook + Instagram',
+    reason: 'Para servicios locales, Facebook e Instagram con perfiles alineados captan tanto recomendación directa como búsqueda por ciudad.',
+  };
+}
+
+export const SECTION_C_PILLARS = [
+  {
+    number: 1,
+    title: 'Estrategia de marca (canvas de 1 página)',
+    summary: 'Define para quién es tu oferta, qué resultado prometes y por qué elegirte frente a otros.',
+    diyTool: 'Canva gratis + prompt simple de posicionamiento',
+  },
+  {
+    number: 2,
+    title: 'Branding esencial (logo, paleta y fuentes)',
+    summary: 'Identidad limpia y consistente para dejar de improvisar colores distintos en cada publicación.',
+    diyTool: 'Canva, Looka (prueba) o Hatchful gratis',
+  },
+  {
+    number: 3,
+    title: 'Enfoque en 2 redes clave (mismo @usuario)',
+    summary: 'B2C visual → Instagram + TikTok · Ventas por chat → WhatsApp Business + Facebook · Servicios locales → Facebook + Instagram.',
+    diyTool: 'Auditoria manual de perfiles',
+  },
+  {
+    number: 4,
+    title: 'Perfiles configurados para convertir',
+    summary: 'Foto clara con logo, bio «qué haces + para quién + CTA», enlace único a landing/Linktree y horarios de respuesta visibles.',
+    diyTool: 'Linktree gratis o tu propia landing',
+  },
+  {
+    number: 5,
+    title: 'Contenido creativo que convierte (70-20-10)',
+    summary: '3 formatos fijos: resultado/antes-después, duda frecuente y oferta con CTA a WhatsApp (70% valor, 20% confianza, 10% venta).',
+    diyTool: 'CapCut + banco de dudas de tus chats',
+  },
+  {
+    number: 6,
+    title: 'Página de ventas enfocada en cierre',
+    summary: 'Estructura móvil rápida que responde objeciones y lleva directo a WhatsApp antes de pagar un solo dólar en pauta.',
+    diyTool: `Carrd ($19/año) para empezar simple · YUHAM landing profesional $${OFFER_PRICING.landingLaunch}`,
+  },
+  {
+    number: 7,
+    title: 'Meta Business / TikTok Center + Píxel instalado',
+    summary: 'Regla de oro: lanzar anuncios SIN página de ventas ni píxel instalado equivale a quemar presupuesto a ciegas.',
+    diyTool: 'Administrador de anuncios Meta / TikTok Ads Manager',
+  },
+  {
+    number: 8,
+    title: 'Campaña de mensajes a WhatsApp ($3–5/día × 7 días)',
+    summary: 'Optimiza siempre por mensajes recibidos (nunca por clics ni botón Promocionar) para validar tu mejor ángulo creativo.',
+    diyTool: 'Meta Ads Manager con objetivo Mensajes',
+  },
+] as const;
 
 export const AXIS_DATA: Record<
   BottleneckAxis,
@@ -101,131 +219,131 @@ export const AXIS_DATA: Record<
   }
 > = {
   alcance: {
-    name: 'Visibilidad',
-    headline: 'Tu problema no es la calidad: es que te ven muy pocos',
+    name: 'Visibilidad y Posicionamiento',
+    headline: 'Tu problema no es la calidad: hoy te ven muy pocas personas indicadas',
     diagnosisSummary:
-      'Tu oferta es sólida, pero está atrapada en canales que no comunican rápido qué resuelves ni cómo contactarte.',
+      'Tu oferta tiene potencial, pero si tu bio no aclara qué resuelves, tu marca no resalta y te dispersas en varias redes, tus clientes no llegan con intención real.',
     costOfInaction:
-      'Cada día con visibilidad baja es una venta que un competidor más visible cierra con tu cliente ideal.',
+      'Cada semana sin un mensaje claro y 2 redes consistentes es demanda local que se lleva un competidor más ordenado.',
     topThreeActions: [
       {
-        order: 'Semana 1 · Paso 1',
-        title: 'Reescribe tu bio y activa Google Business Profile',
-        how: 'Usa la fórmula «Ayudo a [quién] a lograr [qué] + WhatsApp directo» y sube 3 fotos reales a Google Maps.',
+        order: 'Prioridad 1 · Estrategia y Branding',
+        title: 'Arma tu canvas de 1 página y ordena tu bio',
+        how: 'Define «para quién + qué prometo + por qué yo». Usa el mismo @usuario, foto con logo, enlace único y horario de respuesta visible.',
       },
       {
-        order: 'Semana 1 · Paso 2',
-        title: 'Concentra energía en UN solo canal principal',
-        how: 'Elige la red donde ya te escriben más (Instagram, TikTok o Facebook) y pausa las demás por 30 días.',
+        order: 'Prioridad 2 · 2 Redes Clave',
+        title: 'Concentra el 100% en solo 2 redes durante 30 días',
+        how: 'Aplica la regla 70-20-10 con 3 formatos fijos: resultado/antes-después, duda frecuente y oferta con CTA directo a WhatsApp.',
       },
       {
-        order: 'Semana 2 · Paso 3',
-        title: 'Publica 3 piezas por semana con estructura fija',
-        how: 'Gancho con el problema real del cliente, solución simple, prueba visual de tu trabajo y CTA directo.',
+        order: 'Prioridad 3 · Página + Anuncios',
+        title: 'Conecta tu tráfico a una página de ventas y prueba $3–5/día',
+        how: 'Con la landing publicada y el píxel activo, lanza una prueba de 7 días optimizada por mensajes a WhatsApp (nunca por clics).',
       },
     ],
     fullPlan30Days: [
-      'Días 1-3: Optimizar bio con fórmula de oferta y activar Google Business Profile gratis.',
-      'Días 4-7: Elegir 1 canal prioritario y preparar 5 respuestas rápidas en WhatsApp Business.',
-      'Días 8-14: Grabar en bloque 3 videos cortos respondiendo dudas reales de clientes.',
-      'Días 15-21: Crear página de ventas enfocada en 1 producto estrella y botón WhatsApp.',
-      'Días 22-30: Medir conversaciones semanales y validar primer anuncio local de $5/día.',
+      'Días 1-5: Canvas de posicionamiento de 1 página (para quién, promesa, diferencial) + branding simple (logo, paleta y fuentes).',
+      'Días 6-10: Elegir 2 redes con el mismo @usuario y configurar bio clara + enlace único + horarios de respuesta.',
+      'Días 11-16: Producir 6 piezas bajo regla 70-20-10 (resultado, duda frecuente y oferta con CTA a WhatsApp).',
+      'Días 17-23: Publicar página de ventas enfocada en 1 oferta estrella (Carrd DIY o landing profesional) con píxel instalado.',
+      'Días 24-30: Activar campaña inicial de mensajes a WhatsApp ($3–5/día × 7 días) y medir conversaciones calificadas.',
     ],
   },
   conversion: {
-    name: 'Conversión',
-    headline: 'Te ven, te preguntan… y no compran. Eso tiene arreglo rápido',
+    name: 'Conversión y Página de Ventas',
+    headline: 'Te ven y preguntan, pero tu ruta actual no cierra ventas',
     diagnosisSummary:
-      'Cuando hay mensajes o visitas pero pocas ventas, falta claridad en la oferta, prueba visible o una ruta directa al cierre.',
+      'Cuando llegan visitas o mensajes sin convertirse en compras, falta claridad en tu página, pruebas visuales reales o un seguimiento disciplinado en WhatsApp.',
     costOfInaction:
-      'Cada persona que pregunta y desaparece representa esfuerzo o pauta invertida en un embudo con fugas.',
+      'Cada prospecto que entra y se va sin entender por qué comprarte representa tiempo y dinero perdido en cada publicación.',
     topThreeActions: [
       {
-        order: 'Semana 1 · Paso 1',
-        title: 'Define una sola oferta estrella con 4 datos claros',
-        how: 'Qué incluye, para quién es, precio o rango claro y paso exacto para comprarlo o agendarlo hoy.',
+        order: 'Prioridad 1 · Página de Ventas',
+        title: 'Convierte tu página en un vendedor directo a WhatsApp',
+        how: 'Elimina menús distractores, muestra qué incluye tu oferta, prueba visual real y un botón precargado por producto o servicio.',
       },
       {
-        order: 'Semana 1 · Paso 2',
-        title: 'Reemplaza la página adorno por una ruta de 1 clic a WhatsApp',
-        how: 'Usa un enlace wa.me con mensaje precargado que identifique exactamente el producto de interés.',
+        order: 'Prioridad 2 · Posicionamiento',
+        title: 'Reescribe tu promesa en 1 página antes de tocar anuncios',
+        how: 'Responde en los primeros 5 segundos qué haces, para quién es, qué problema resuelves y el siguiente paso exacto.',
       },
       {
-        order: 'Semana 2 · Paso 3',
-        title: 'Instala seguimiento de 24 horas en tus cotizaciones',
-        how: 'Etiqueta en WhatsApp Business como «Seguimiento» y escribe con un dato útil + fecha concreta.',
+        order: 'Prioridad 3 · Contenido 70-20-10',
+        title: 'Publica pruebas de resultado y objeciones resueltas',
+        how: 'Usa tus dudas más repetidas de WhatsApp para grabar piezas de confianza que preparen al cliente antes de cotizar.',
       },
     ],
     fullPlan30Days: [
-      'Días 1-3: Empaquetar tu producto estrella con precio, entregables y garantía clara.',
-      'Días 4-7: Recopilar 3 pruebas reales (fotos de proceso, antes/después o testimonios cortos).',
-      'Días 8-14: Montar landing de 5 secciones con Signal Stack y botón único a WhatsApp.',
-      'Días 15-21: Implementar guion de seguimiento a 24h y 72h en WhatsApp Business.',
-      'Días 22-30: Revisar objeciones repetidas y actualizar las 6 preguntas frecuentes de tu página.',
+      'Días 1-5: Clarificar oferta estrella en canvas de 1 página (entregables, tiempo, garantía y CTA).',
+      'Días 6-12: Montar página de ventas enfocada en conversión con ruta de 1 clic a WhatsApp y píxel de medición.',
+      'Días 13-18: Actualizar bio en tus 2 redes principales con link único a tu landing y horarios visibles.',
+      'Días 19-24: Grabar 3 formatos fijos (antes/después, duda frecuente y oferta con CTA) bajo regla 70-20-10.',
+      'Días 25-30: Optimizar objeciones frecuentes y activar campaña de mensajes ($3–5/día × 7 días) hacia WhatsApp.',
     ],
   },
   contenido: {
-    name: 'Contenido',
-    headline: 'No te falta creatividad: te falta un sistema simple de producción',
+    name: 'Anuncios y Creativos que Convierten',
+    headline: 'Para anunciar sin quemar dinero, primero prepara página, píxel y creativos',
     diagnosisSummary:
-      'Improvisar cada día agota. El contenido que vende sale de las 10 preguntas que tus clientes ya te hacen por WhatsApp.',
+      'Pagar anuncios sin una página de ventas y sin seguimiento instalado encarece cada mensaje. Necesitas la dupla correcta: creativos que detienen el scroll + landing + píxel.',
     costOfInaction:
-      'Publicar sin ritmo hace que cada semana empieces desde cero en la mente de tu audiencia.',
+      'Optimizar campañas por clics o desde el botón Promocionar gasta presupuesto en curiosos que rara vez compran.',
     topThreeActions: [
       {
-        order: 'Semana 1 · Paso 1',
-        title: 'Arma tu banco de 10 preguntas reales de clientes',
-        how: 'Anota las dudas sobre precio, tiempos, entregas y garantía. Cada duda es un guion de 30 segundos.',
+        order: 'Prioridad 1 · Base Técnica',
+        title: 'Configura Meta Business / TikTok Center con píxel en tu landing',
+        how: 'Nunca envíes tráfico pagado a un perfil desordenado: instala el píxel en tu página de ventas antes de invertir el primer dólar.',
       },
       {
-        order: 'Semana 1 · Paso 2',
-        title: 'Aplica la rotación semanal Duele / Educa / Prueba',
-        how: 'Lunes muestras el problema, miércoles enseñas cómo evitarlo y viernes enseñas un caso real.',
+        order: 'Prioridad 2 · Creativos 70-20-10',
+        title: 'Prepara 3 anuncios probados: dolor, resultado y oferta',
+        how: 'Combina un video corto de duda frecuente, un caso de antes/después y una oferta clara con llamado directo a WhatsApp.',
       },
       {
-        order: 'Semana 2 · Paso 3',
-        title: 'Graba en bloque 20 minutos para sacar 6 piezas',
-        how: 'Edita silencios y añade subtítulos claros en CapCut con palabra clave destacada.',
+        order: 'Prioridad 3 · Prueba Controlada',
+        title: 'Lanza mensajes a WhatsApp ($3–5/día × 7 días)',
+        how: 'Optimiza por conversaciones iniciadas, no por clics. Revisa el costo por mensaje real después de 7 días completos.',
       },
     ],
     fullPlan30Days: [
-      'Días 1-3: Extraer las 10 preguntas frecuentes reales de tus chats recientes.',
-      'Días 4-7: Definir tu plantilla visual (obsidiana/dorado o paleta de marca) y tipografía fija.',
-      'Días 8-14: Grabar en bloque 1 sesión de 20 minutos y editar 3 clips verticales con gancho <3s.',
-      'Días 15-21: Publicar 1 carrusel educativo y 1 caso antes/después con CTA a diagnóstico o WhatsApp.',
-      'Días 22-30: Medir guardados, compartidos y DMs iniciados para duplicar los 2 mejores temas.',
+      'Días 1-5: Verificar canvas de oferta + identidad visual coherente (logo, paleta y tipografía).',
+      'Días 6-12: Publicar página de ventas rápida con botón WhatsApp y píxel de Meta/TikTok funcionando.',
+      'Días 13-18: Producir pack de 3 creativos clave (resultado, duda frecuente y oferta directa) en CapCut/Canva.',
+      'Días 19-25: Lanzar campaña de mensajes a WhatsApp ($3–5/día × 7 días) optimizada por mensajes recibidos.',
+      'Días 26-30: Apagar el anuncio más caro, duplicar el ganador y estructurar seguimiento comercial.',
     ],
   },
   orden: {
-    name: 'Organización',
-    headline: 'El caos operativo te está haciendo perder ventas ya calientes',
+    name: 'Atención Ágil y Orden Comercial',
+    headline: 'Pierdes ventas calientes por tardar en responder o no filtrar antes',
     diagnosisSummary:
-      'Cuando cotizaciones, citas y seguimientos viven dispersos en chats sueltos, se enfrían los prospectos listos para pagar.',
+      'Cuando te escriben fuera de horario o todos preguntan lo mismo por chat, los prospectos decididos se enfrían antes de recibir precio y ruta de cierre.',
     costOfInaction:
-      'Un prospecto sin respuesta en la primera hora tiene más probabilidad de comprarle al primero que sí conteste.',
+      'En ventas por chat, quien responde primero con claridad se lleva al cliente que ya estaba listo para pagar.',
     topThreeActions: [
       {
-        order: 'Semana 1 · Paso 1',
-        title: 'Regla de foco 30 días: 1 oferta, 1 canal, 1 métrica',
-        how: 'Pausa servicios secundarios este mes y mide exclusivamente mensajes calificados por semana.',
+        order: 'Prioridad 1 · Perfil y Filtro',
+        title: 'Publica horarios, link único y página que filtra antes del chat',
+        how: 'Al mostrar qué haces, para quién es y tu rango claro en una landing, solo te escriben personas más cerca de comprar.',
       },
       {
-        order: 'Semana 1 · Paso 2',
-        title: 'Activa bandeja ordenada con 3 etiquetas en WhatsApp Business',
-        how: 'Usa etiquetas Nuevo, Cotizado y Seguimiento más 5 respuestas rápidas con atajos (/precio, /horario).',
+        order: 'Prioridad 2 · WhatsApp Business',
+        title: 'Ordena etiquetas y 5 respuestas rápidas de alto cierre',
+        how: 'Crea etiquetas Nuevo, Cotizado y Seguimiento; prepara respuestas claras para precio, entregables, formas de pago y agenda.',
       },
       {
-        order: 'Semana 2 · Paso 3',
-        title: 'Establece una rutina diaria fija de 30 minutos',
-        how: 'Misma hora cada día para responder todo, etiquetar prospectos y enviar seguimientos pendientes.',
+        order: 'Prioridad 3 · Sistema de Captación',
+        title: 'Automatiza la primera recepción y agenda sin perder ritmo',
+        how: 'Combina tu landing con mensajes precargados por servicio y un flujo de seguimiento a 24 horas.',
       },
     ],
     fullPlan30Days: [
-      'Días 1-3: Limpiar bandeja de WhatsApp y crear etiquetas Nuevo / Cotizado / Seguimiento.',
-      'Días 4-7: Redactar 4 plantillas reutilizables (bienvenida, cotización, seguimiento 48h, cierre).',
-      'Días 8-14: Conectar un formulario o landing que envíe mensajes precargados ya calificados.',
-      'Días 15-21: Implementar hoja o tablero simple de control semanal de prospectos y ventas.',
-      'Días 22-30: Evaluar cuellos de botella repetidos para sistematizar citas, pedidos o reportes.',
+      'Días 1-5: Ordenar WhatsApp Business con catálogo de oferta estrella, horarios reales y 5 respuestas rápidas.',
+      'Días 6-10: Configurar bio en tus 2 redes principales con promesa clara y link único hacia tu filtro de ventas.',
+      'Días 11-17: Publicar landing de ventas que responde preguntas frecuentes antes de abrir el chat.',
+      'Días 18-24: Instalar rutina de seguimiento 24h y 3 formatos semanales (70-20-10) para atraer prospectos listos.',
+      'Días 25-30: Evaluar automatización de atención inicial o campaña controlada de mensajes ($3–5/día).',
     ],
   },
 };
@@ -233,44 +351,267 @@ export const AXIS_DATA: Record<
 export function getToolsForBusinessType(tipo: string = 'servicios'): string[] {
   const map: Record<string, string[]> = {
     servicios: [
-      'Google Business Profile (Maps gratis)',
-      'WhatsApp Business (respuestas rápidas + etiquetas)',
-      'CapCut (subtítulos y edición vertical)',
-      'Canva (plantillas de oferta)',
+      'Canva gratis (canvas de marca y plantillas limpias)',
+      'WhatsApp Business (respuestas rápidas + etiquetas + horarios)',
+      'CapCut (videos cortos con subtítulos claros)',
+      'Meta Business Suite + Píxel de medición',
     ],
     producto: [
-      'WhatsApp Business (catálogo de producto estrella)',
-      'Canva + fotos con luz natural de ventana',
-      'CapCut (demostraciones de uso en 20s)',
-      'Google Business Profile para entregas locales',
+      'Canva gratis (catálogo visual y portadas de oferta)',
+      'CapCut (videos de resultado y demostración en 20s)',
+      'WhatsApp Business (mensajes precargados por producto)',
+      'Meta / TikTok Ads Manager (campañas de mensajes)',
     ],
     online: [
-      'Netlify Drop (publicación web estática gratuita con HTTPS)',
-      'CapCut + ElevenLabs (guiones y voz clara)',
-      'Meta Business Suite + Pixel básico',
-      'Base de Operaciones (Constructor Web + Academia)',
+      'Carrd ($19/año DIY) o landing profesional YUHAM',
+      'Looka (prueba) / Hatchful gratis para identidad inicial',
+      'CapCut (contenido bajo regla 70-20-10)',
+      'Meta Business / TikTok Center con píxel activo',
     ],
     empezando: [
-      'WhatsApp Business (validación con 3 primeros clientes)',
-      'Google Business Profile',
-      'Canva gratis para ficha de oferta',
-      'Guía de 30 días en Base de Operaciones',
+      'Canva gratis + prompts simples de posicionamiento',
+      'Hatchful gratis (logo limpio inicial)',
+      'WhatsApp Business (validación de primeros clientes)',
+      'Carrd ($19/año) para salir rápido mientras validas',
     ],
   };
   return map[tipo] || map.servicios;
 }
 
+function buildTailoredFindings(answers: DiagnosisAnswers): {
+  findings: DiagnosisFinding[];
+  suggestedRoute: DiagnosisSuggestedRoute;
+} {
+  const rubro = answers.rubro || answers.tipo || 'servicios';
+  const ciudad = (answers.ciudad || '').trim() || 'tu ciudad';
+  const redes = (answers.redes || '').trim().toLowerCase();
+  const hasWeb = redes.includes('web') || redes.includes('.com') || redes.includes('.digital') || answers.presencia === 'web';
+  const hasNoPresence = !redes || redes.includes('ningun') || redes.includes('nada') || answers.presencia === 'nada';
+  const painKey: DiagnosisPainKey =
+    answers.dolorHoy ||
+    (answers.dolor === 'alcance'
+      ? 'nadie_encuentra'
+      : answers.dolor === 'orden'
+        ? 'no_respondo'
+        : answers.dolor === 'contenido'
+          ? 'quiero_anuncios'
+          : 'no_vende');
+  const sellsOnWa = answers.vendeWhatsApp || 'si_principal';
+  const budget = answers.presupuestoMensual || '100_a_300';
+  const offer = (answers.estrella || '').trim() || 'tu oferta principal';
+  const networkRec = recommendedTwoNetworks(rubro, sellsOnWa);
+
+  const findings: DiagnosisFinding[] = [];
+
+  // Hallazgo 1: siempre ligado al dolor principal elegido
+  if (painKey === 'nadie_encuentra') {
+    findings.push({
+      id: 'finding-posicionamiento-redes',
+      pillarNumber: hasNoPresence ? 1 : 3,
+      pillarTitle: hasNoPresence ? 'Estrategia de marca + Branding' : '2 redes clave + Perfiles optimizados',
+      title: `Tu negocio en ${ciudad} necesita visibilidad concentrada, no estar en todas partes`,
+      finding: hasNoPresence
+        ? `Hoy no tienes una presencia estructurada para «${offer}». Sin un canvas de marca ni perfiles claros, nadie sabe qué haces ni por qué elegirte en ${ciudad}.`
+        : `Aunque ya tienes canales (${answers.redes || 'redes'}), hoy te encuentran poco porque el mensaje no está enfocado en 2 redes clave ni en una bio orientada a acción.`,
+      recommendation: `Aplica un canvas de posicionamiento de 1 página (para quién, qué prometo, por qué yo) y concentra energía únicamente en ${networkRec.networks} con el mismo @usuario. ${networkRec.reason}`,
+      diySteps: 'Define tu frase de 1 línea en la bio («Qué haces + para quién + CTA»), sube foto clara con logo, deja 1 solo enlace y publica tus horarios de respuesta.',
+      aiTools: [
+        'Canva gratis (logo simple, paleta de 2 colores y portada de perfil)',
+        'Looka (prueba) o Hatchful gratis si aún no tienes logo',
+        'Asistente de texto simple para redactar 3 opciones de bio clara',
+      ],
+      yuhamServiceLabel: 'Sistema Completo de Captación (estrategia + página + pack visual + campaña 7 días)',
+      yuhamPriceLabel: `$${OFFER_PRICING.sistema397Launch} USD`,
+      yuhamRoute: 'sistema-captacion',
+    });
+  } else if (painKey === 'no_respondo') {
+    findings.push({
+      id: 'finding-filtro-whatsapp',
+      pillarNumber: 4,
+      pillarTitle: 'Perfiles configurados + Filtro previo al chat',
+      title: `Cada mensaje sin respuesta rápida sobre «${offer}» enfría ventas listas`,
+      finding: `Indicas que te escriben y no alcanzas a responder a tiempo en ${ciudad}. Sin un filtro previo en tu enlace y horarios visibles, tu WhatsApp se llena de preguntas repetitivas.`,
+      recommendation: 'Antes de pagar más tráfico, instala una ruta que filtre al curioso: bio con horarios reales + enlace único a una landing que explique alcance, valor y lleve al chat con el pedido precargado.',
+      diySteps: 'Activa etiquetas en WhatsApp Business (Nuevo / Cotizado / Seguimiento) y guarda 5 respuestas rápidas (/precio, /incluye, /pagos, /horario, /reserva).',
+      aiTools: [
+        'WhatsApp Business (gratis: mensajes de bienvenida, ausencia y atajos)',
+        'Canva gratis (1 lámina visual con precios/planes para enviar en 1 clic)',
+        'Prompt simple para pulir tus 5 respuestas rápidas en tono cercano',
+      ],
+      yuhamServiceLabel: 'Landing de alta conversión con filtro directo a WhatsApp',
+      yuhamPriceLabel: `$${OFFER_PRICING.landingLaunch} USD`,
+      yuhamRoute: 'landing',
+    });
+  } else if (painKey === 'no_vende') {
+    findings.push({
+      id: 'finding-pagina-no-vende',
+      pillarNumber: 6,
+      pillarTitle: 'Página de ventas enfocada en cierre',
+      title: hasWeb
+        ? 'Tu página actual informa, pero no guía al visitante a escribir o comprar'
+        : `Vender «${offer}» sin una página de ventas propia te hace perder confianza`,
+      finding: hasWeb
+        ? `Aunque ya cuentas con presencia (${answers.redes || 'web'}), cuando la página no resuelve objeciones en el primer pantallazo ni empuja a 1 solo CTA claro, la visita mira y se va.`
+        : `Hoy dependes de explicar todo por mensaje cada vez. Sin una página de ventas enfocada en «${offer}», los clientes comparan solo por precio.`,
+      recommendation: `Rediseña la estructura en 5 bloques claros: problema real → qué incluye → prueba visual → preguntas frecuentes → botón único directo a WhatsApp. En modo DIY puedes armar una versión simple en Carrd ($19/año).`,
+      diySteps: 'Escribe en un documento tus 5 dudas más frecuentes, usa fotos reales de tu trabajo y elimina cualquier menú secundario que saque a la persona de la oferta.',
+      aiTools: [
+        'Carrd ($19/año) si quieres armar una primera página simple tú mismo',
+        'Canva gratis para componer imágenes limpias del antes/después',
+        'Prompt simple para convertir tus beneficios en titulares claros',
+      ],
+      yuhamServiceLabel: 'Landing profesional hecha a tu marca (entrega en 4 días)',
+      yuhamPriceLabel: `$${OFFER_PRICING.landingLaunch} USD`,
+      yuhamRoute: 'landing',
+    });
+  } else {
+    findings.push({
+      id: 'finding-anuncios-sin-base',
+      pillarNumber: 7,
+      pillarTitle: 'Meta Business / TikTok Center + Píxel',
+      title: `Antes de invertir en anuncios en ${ciudad}, protege cada dólar con página y píxel`,
+      finding: `Quieres activar anuncios para «${offer}». La regla clave que evita perder presupuesto es directa: lanzar anuncios SIN página de ventas ni píxel instalado equivale a quemar plata.`,
+      recommendation: 'Crea tu cuenta publicitaria en Meta Business o TikTok Center, instala el píxel en tu landing y prepara una campaña de mensajes a WhatsApp de $3–5/día × 7 días (optimizada por mensajes recibidos, nunca por clics).',
+      diySteps: 'Evita el botón rápido "Promocionar". Sube 3 piezas (dolor, prueba y oferta) dentro del Administrador de Anuncios con objetivo Mensajes.',
+      aiTools: [
+        'Meta Business Suite / TikTok Ads Manager (cuentas gratuitas)',
+        'CapCut (gratis) para editar 3 videos de 20–30 segundos con subtítulos',
+        'Canva gratis para armar 2 imágenes cuadradas comparando beneficio y oferta',
+      ],
+      yuhamServiceLabel: 'Sistema Completo con campaña de 7 días lista',
+      yuhamPriceLabel: `$${OFFER_PRICING.sistema397Launch} USD`,
+      yuhamRoute: 'sistema-captacion',
+    });
+  }
+
+  // Hallazgo 2: Contenido creativo que convierte (Pilar 5) o Branding (Pilar 2)
+  if (hasNoPresence || answers.anos === 'menos_1') {
+    findings.push({
+      id: 'finding-branding-base',
+      pillarNumber: 2,
+      pillarTitle: 'Branding esencial (logo, paleta y fuentes)',
+      title: 'Construye confianza visual consistente desde el primer vistazo',
+      finding: `En negocios jóvenes o en ordenamiento, usar un estilo distinto en cada publicación hace que «${offer}» se perciba improvisado frente a competidores de ${ciudad}.`,
+      recommendation: 'Define una sola paleta (2 colores + fondo limpio), 1 par de fuentes legibles y un logo sencillo. Úsalos siempre en tus 2 redes y en tu página.',
+      diySteps: 'Crea una hoja de marca rápida con tus 2 códigos de color, foto de perfil legible en móvil y 3 plantillas fijas reutilizables.',
+      aiTools: [
+        'Canva gratis (kit básico de colores y plantillas)',
+        'Hatchful (gratis) o Looka (prueba) para generar un logo limpio inicial',
+      ],
+      yuhamServiceLabel: 'Pack visual + Página dentro del Sistema Completo',
+      yuhamPriceLabel: `$${OFFER_PRICING.sistema397Launch} USD`,
+      yuhamRoute: 'sistema-captacion',
+    });
+  } else {
+    findings.push({
+      id: 'finding-contenido-702010',
+      pillarNumber: 5,
+      pillarTitle: 'Contenido creativo que convierte (70-20-10)',
+      title: 'Pasa de publicar por intuición a 3 formatos que sí traen mensajes',
+      finding: `Para sostener ventas de «${offer}» sin depender solo de suerte, necesitas mezclar 70% valor práctico, 20% confianza/prueba y 10% oferta directa.`,
+      recommendation: 'Rota únicamente 3 formatos cada semana: (1) resultado o antes/después, (2) duda frecuente de tus chats y (3) oferta puntual con CTA directo a WhatsApp.',
+      diySteps: 'Anota las 6 preguntas que más te hicieron esta semana en WhatsApp; cada una es un video vertical de 30 segundos grabado en 1 sola sesión.',
+      aiTools: [
+        'CapCut (subtítulos automáticos rápidos para ver sin sonido)',
+        'Canva gratis para carruseles cortos de 4 láminas',
+        'Prompt simple para sacar ganchos de los primeros 3 segundos',
+      ],
+      yuhamServiceLabel: 'Gestión mensual de anuncios y ángulos creativos (Meta/TikTok)',
+      yuhamPriceLabel: `$${OFFER_PRICING.adsMonthlyLaunch} USD/mes`,
+      yuhamRoute: 'anuncios',
+    });
+  }
+
+  // Hallazgo 3: Ruta de pauta controlada (Pilar 8) o Página propia (Pilar 6)
+  if (painKey === 'no_vende' || !hasWeb) {
+    findings.push({
+      id: 'finding-pauta-mensajes',
+      pillarNumber: 8,
+      pillarTitle: 'Anuncios a WhatsApp ($3–5/día × 7 días)',
+      title: 'Valida demanda real con un presupuesto controlado antes de escalar',
+      finding:
+        budget === 'menos_100'
+          ? `Con un presupuesto ajustado (<$100/mes), no te conviene repartir dinero en varias campañas. Necesitas una prueba puntual y medible en ${ciudad}.`
+          : `Con tu nivel de inversión (${budget.replace(/_/g, ' ')}), puedes validar mensajes calificados hacia «${offer}» desde la primera semana sin arriesgar capital innecesario.`,
+      recommendation: 'Lanza 1 campaña con objetivo Mensajes a WhatsApp ($3–5/día durante 7 días completos). Mide siempre costo por conversación real, nunca likes ni clics.',
+      diySteps: 'Define el radio de tu ciudad, excluye curiosos con un copy que diga claramente qué incluyes y usa un mensaje precargado en el botón de WhatsApp.',
+      aiTools: [
+        'Administrador de Anuncios de Meta (nunca el botón Promocionar)',
+        'Hoja simple de control diario: gasto, mensajes recibidos y ventas cerradas',
+      ],
+      yuhamServiceLabel: 'Sistema Completo ($397) con página + campaña de 7 días',
+      yuhamPriceLabel: `$${OFFER_PRICING.sistema397Launch} USD`,
+      yuhamRoute: 'sistema-captacion',
+    });
+  } else {
+    findings.push({
+      id: 'finding-landing-conversion',
+      pillarNumber: 6,
+      pillarTitle: 'Página de ventas enfocada en cierre',
+      title: 'Una página dedicada multiplica el rendimiento de cada mensaje y anuncio',
+      finding: `Cuando tu tráfico en ${networkRec.networks} llega a una página pensada solo para «${offer}», respondes la mitad de dudas antes de abrir el chat.`,
+      recommendation: `Implementa una landing limpia con carga rápida móvil, prueba visual y botón único a WhatsApp. Opción DIY: Carrd ($19/año). Opción lista en 4 días: landing profesional YUHAM ($${OFFER_PRICING.landingLaunch}).`,
+      diySteps: 'Estructura en orden: titular con beneficio, 3 problemas reales, qué incluye tu oferta, prueba visual, 4 preguntas frecuentes y botón directo a WhatsApp.',
+      aiTools: [
+        'Carrd ($19/año) para una primera versión autogestionada',
+        'Canva gratis para optimizar imágenes ligeras antes de subirlas',
+      ],
+      yuhamServiceLabel: 'Landing de alta conversión (entrega en 4 días)',
+      yuhamPriceLabel: `$${OFFER_PRICING.landingLaunch} USD`,
+      yuhamRoute: 'landing',
+    });
+  }
+
+  // Ruta sugerida: qué va PRIMERO según respuestas exactas
+  let suggestedRoute: DiagnosisSuggestedRoute;
+  if (budget === '300_a_600' || budget === 'mas_600' || painKey === 'quiero_anuncios') {
+    suggestedRoute = {
+      priorityLabel: 'PRIMERO ESTO · RUTA RECOMENDADA',
+      title: 'Sistema Completo de Captación ($397 USD)',
+      reason: `Porque tu meta en ${ciudad} pide resolver estrategia, página de ventas, creativos y campaña de 7 días en una sola secuencia sin perder semanas coordinando proveedores sueltos.`,
+      firstStep: 'Escríbenos por WhatsApp con tu ID de diagnóstico o revisa el video corto del Sistema Completo.',
+      targetRoute: 'sistema-captacion' as AppRoute,
+      ctaLabel: 'Ver Sistema Completo ($397)',
+      servicePriceLabel: `$${OFFER_PRICING.sistema397Launch} USD (valor separado $${OFFER_PRICING.sistema397Regular})`,
+    };
+  } else if (painKey === 'no_vende' || !hasWeb || painKey === 'no_respondo') {
+    suggestedRoute = {
+      priorityLabel: 'PRIMERO ESTO · RUTA RECOMENDADA',
+      title: `Página de ventas profesional ($${OFFER_PRICING.landingLaunch} USD)`,
+      reason: `Hoy tu mayor fuga está entre quien descubre «${offer}» y quien te escribe listo para comprar. Montar una landing que filtre y lleve a WhatsApp va antes que pagar anuncios.`,
+      firstStep: 'Revisa los ejemplos reales del portafolio o empieza en modo DIY con Carrd ($19/año) usando tus 3 hallazgos.',
+      targetRoute: 'landing' as AppRoute,
+      ctaLabel: `Ver Páginas de Ventas ($${OFFER_PRICING.landingLaunch})`,
+      servicePriceLabel: `$${OFFER_PRICING.landingLaunch} USD · Entrega en 4 días`,
+    };
+  } else {
+    suggestedRoute = {
+      priorityLabel: 'PRIMERO ESTO · RUTA RECOMENDADA',
+      title: `Ordena tu base en ${networkRec.networks} + landing simple`,
+      reason: `Con tu presupuesto actual (<$100/mes) lo más inteligente es asegurar primero posicionamiento, perfiles limpios y 3 formatos 70-20-10 antes de invertir en pauta.`,
+      firstStep: 'Ejecuta el Hallazgo 1 esta semana con Canva y WhatsApp Business, y cuando tengas tu oferta validada da el salto a landing propia.',
+      targetRoute: 'landing' as AppRoute,
+      ctaLabel: 'Conocer cómo montamos tu página',
+      servicePriceLabel: `DIY $0–$19/año · Hecho por nosotros desde $${OFFER_PRICING.landingLaunch} USD`,
+    };
+  }
+
+  return { findings: findings.slice(0, 3), suggestedRoute };
+}
+
 export function buildStructuredDiagnosis(answers: DiagnosisAnswers): DiagnosisPayload {
-  const bottleneck: BottleneckAxis = answers.dolor || 'conversion';
+  const bottleneck: BottleneckAxis = mapPainKeyToAxis(answers.dolorHoy, answers.dolor);
   const axis = AXIS_DATA[bottleneck];
   const offer = (answers.estrella || '').trim() || 'Tu producto o servicio estrella';
   const businessName = (answers.negocio || '').trim() || `Negocio de ${offer}`;
+  const rubroKey = answers.rubro || answers.tipo || 'servicios';
+  const diagnosisId = generateDiagnosisId();
 
   const industryMap: Record<string, string> = {
     servicios: 'Servicios locales',
     producto: 'Tienda / Producto físico',
     online: 'Negocio digital / Online',
-    empezando: 'Emprendimiento inicial',
+    empezando: 'Proyecto nuevo',
   };
 
   const paletteMap: Record<BottleneckAxis, string> = {
@@ -280,20 +621,41 @@ export function buildStructuredDiagnosis(answers: DiagnosisAnswers): DiagnosisPa
     orden: 'Marino Corporativo B2B',
   };
 
+  const { findings, suggestedRoute } = buildTailoredFindings({
+    ...answers,
+    rubro: rubroKey,
+    estrella: offer,
+  });
+
+  const ciudad = (answers.ciudad || '').trim();
+
   return {
     version: '1.0',
+    diagnosisId,
     businessName,
-    industry: industryMap[answers.tipo || 'servicios'] || 'Servicios locales',
+    industry: industryMap[rubroKey] || rubroKey,
     offer,
-    audience:
-      answers.tipo === 'online'
+    audience: ciudad
+      ? `Clientes en ${ciudad} que evalúan y cierran por WhatsApp`
+      : rubroKey === 'online'
         ? 'Compradores digitales que buscan resultado claro y entrega rápida'
         : 'Clientes locales que cotizan y cierran por WhatsApp',
+    city: ciudad || undefined,
+    yearsActive: answers.anos || undefined,
+    channels: (answers.redes || '').trim() || undefined,
+    sellsOnWhatsApp: answers.vendeWhatsApp || undefined,
+    monthlyBudget: answers.presupuestoMensual || undefined,
+    painKey: answers.dolorHoy || undefined,
+    goalSixMonths: (answers.objetivo6Meses || '').trim() || undefined,
+    contactEmail: (answers.email || '').trim() || undefined,
+    contactWhatsApp: (answers.whatsapp || '').trim() || undefined,
     bottleneck,
     recommendedPalette: paletteMap[bottleneck],
     plan30Days: axis.fullPlan30Days,
-    tools: getToolsForBusinessType(answers.tipo),
-    visualRefs: ['Signal Stack (5 secciones)', 'Botón único WhatsApp precargado', 'Garantía específica'],
+    tools: getToolsForBusinessType(rubroKey),
+    visualRefs: ['Canvas de posicionamiento (1 pág.)', 'Regla 70-20-10', 'Landing + WhatsApp precargado'],
+    findings,
+    suggestedRoute,
     generatedAt: new Date().toISOString(),
   };
 }
@@ -340,12 +702,13 @@ export function validateDiagnosisPayload(input: unknown): {
 
   const visualRefs = Array.isArray(obj.visualRefs)
     ? obj.visualRefs.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).slice(0, 8)
-    : ['Signal Stack', 'WhatsApp Directo'];
+    : ['Canvas 1 página', 'WhatsApp Directo'];
 
   return {
     valid: true,
     data: {
       version: '1.0',
+      diagnosisId: typeof obj.diagnosisId === 'string' ? obj.diagnosisId : undefined,
       businessName: businessName.slice(0, 120),
       industry: industry.slice(0, 80),
       offer: offer.slice(0, 240),
@@ -417,150 +780,150 @@ export function getDetailedPlanSteps(
   const sharedSteps: Record<BottleneckAxis, DetailedPhaseStep[]> = {
     alcance: [
       {
-        phase: 'Fase 1 · Días 1-3',
-        title: 'Bio magnética y ficha de Google Maps',
-        howToDoIt: `Reescribe la primera línea de Instagram/Facebook con la fórmula «Ayudo a clientes a resolver ${offer} + botón directo a WhatsApp». Activa Google Business Profile gratis y sube 4 fotos reales con buena luz.`,
-        suggestedTool: 'Google Business Profile + Canva',
-        checklistItem: 'Bio actualizada y 4 fotos subidas a Maps',
+        phase: 'Fase 1 · Días 1-5',
+        title: 'Canvas de marca de 1 página y branding esencial',
+        howToDoIt: `Define para quién es ${offer}, qué prometes y por qué elegirte. Ordena logo simple, 2 colores y fuentes fijas.`,
+        suggestedTool: 'Canva gratis / Hatchful gratis',
+        checklistItem: 'Canvas de 1 página y paleta definida',
       },
       {
-        phase: 'Fase 2 · Días 4-7',
-        title: 'Canal único + 5 respuestas rápidas en WhatsApp',
-        howToDoIt: 'Elige una sola red principal donde ya recibas mensajes y configura 5 atajos en WhatsApp Business (/precio, /horarios, /ubicacion, /garantia, /reserva) para contestar en menos de 2 minutos.',
-        suggestedTool: 'WhatsApp Business',
-        checklistItem: '1 canal prioritario elegido + 5 atajos guardados',
+        phase: 'Fase 2 · Días 6-10',
+        title: 'Elegir 2 redes clave y configurar perfiles',
+        howToDoIt: 'Usa el mismo @usuario en tus 2 redes principales, foto con logo, bio «qué haces + para quién + CTA», link único y horarios visibles.',
+        suggestedTool: 'Instagram / TikTok / Facebook + WhatsApp Business',
+        checklistItem: '2 perfiles actualizados y horarios visibles',
       },
       {
-        phase: 'Fase 3 · Días 8-14',
-        title: 'Bloque de 3 videos resolviendo dudas reales',
-        howToDoIt: 'Graba frente a una ventana 3 clips de 30-45 segundos respondiendo las 3 preguntas que más te repiten antes de comprar. Añade subtítulos claros en el tercio inferior.',
-        suggestedTool: 'CapCut + Luz natural frontal',
-        checklistItem: '3 videos editados con subtítulos y gancho en 3s',
+        phase: 'Fase 3 · Días 11-16',
+        title: 'Contenido 70-20-10 (3 formatos fijos)',
+        howToDoIt: 'Produce 3 piezas: resultado/antes-después, duda frecuente y oferta con CTA a WhatsApp.',
+        suggestedTool: 'CapCut + Canva gratis',
+        checklistItem: '6 piezas cortas listas para publicar',
       },
       {
-        phase: 'Fase 4 · Días 15-21',
-        title: 'Página enfocada en 1 producto estrella',
-        howToDoIt: `Genera tu landing directa desde la pestaña Constructor Web centrada únicamente en ${offer}, con 3 beneficios reales y botón directo a WhatsApp sin menús distractores.`,
-        suggestedTool: 'Constructor Web + Netlify Drop',
-        checklistItem: 'Página publicada en enlace HTTPS funcionando en móvil',
+        phase: 'Fase 4 · Días 17-23',
+        title: 'Página de ventas enfocada en 1 oferta estrella',
+        howToDoIt: `Publica tu página centrada en ${offer} con botón directo a WhatsApp y píxel instalado (Carrd $19/año DIY o landing profesional YUHAM $${OFFER_PRICING.landingLaunch}).`,
+        suggestedTool: 'Carrd / Constructor Web YUHAM',
+        checklistItem: 'Landing publicada y probada en móvil',
       },
       {
-        phase: 'Fase 5 · Días 22-30',
-        title: 'Validación con primer anuncio local controlado',
-        howToDoIt: 'Lanza en Meta Ads Manager (no desde el botón Promocionar) 2 de tus videos + 1 imagen con $5/día hacia WhatsApp o tu diagnóstico durante 7 días completos antes de optimizar.',
+        phase: 'Fase 5 · Días 24-30',
+        title: 'Campaña inicial de mensajes ($3–5/día × 7 días)',
+        howToDoIt: 'Lanza en Meta Business o TikTok Center optimizando por mensajes recibidos (nunca por clics).',
         suggestedTool: 'Meta Ads Manager',
-        checklistItem: 'Primer ciclo de medición semanal completado',
+        checklistItem: 'Ciclo de 7 días medido por mensajes reales',
       },
     ],
     conversion: [
       {
-        phase: 'Fase 1 · Días 1-3',
+        phase: 'Fase 1 · Días 1-5',
         title: 'Empaquetar la oferta estrella sin ambigüedad',
-        howToDoIt: `Define exactamente qué incluye ${offer}, en cuánto tiempo se entrega, precio o rango transparente y qué garantía o respaldo reduce el miedo del comprador.`,
-        suggestedTool: 'Ficha de oferta en 1 página',
+        howToDoIt: `Define exactamente qué incluye ${offer}, plazo de entrega, rango de inversión y garantía clara en un canvas de 1 página.`,
+        suggestedTool: 'Canva gratis / Ficha de oferta',
         checklistItem: 'Oferta con entregables, plazo y precio claros',
       },
       {
-        phase: 'Fase 2 · Días 4-7',
-        title: 'Reunir 3 pruebas visuales verificables',
-        howToDoIt: 'Captura 3 fotos del trabajo terminado, comparativas antes/después o pantallazos reales de clientes satisfechos (tapando datos privados) para respaldar cada promesa.',
-        suggestedTool: 'Carpeta de pruebas + Canva',
-        checklistItem: '3 evidencias reales listas para insertar en web',
+        phase: 'Fase 2 · Días 6-12',
+        title: 'Publicar página de ventas con ruta directa a WhatsApp',
+        howToDoIt: 'Monta problema → solución → prueba visual → FAQ → botón único a WhatsApp con mensaje precargado.',
+        suggestedTool: 'Carrd ($19/año) o Landing YUHAM',
+        checklistItem: 'Landing publicada con píxel activo',
       },
       {
-        phase: 'Fase 3 · Días 8-14',
-        title: 'Publicar landing con Signal Stack y botón único',
-        howToDoIt: 'Usa el Constructor Web para montar portada clara, 3 dolores reales del comprador, beneficios, garantía y botón único hacia WhatsApp con mensaje precargado.',
-        suggestedTool: 'Constructor Web + Netlify Drop',
-        checklistItem: 'Landing publicada y probada desde celular',
+        phase: 'Fase 3 · Días 13-18',
+        title: 'Reunir 3 pruebas visuales y ordenar perfiles',
+        howToDoIt: 'Añade capturas reales, procesos o casos antes/después y alinea tu bio de redes hacia el nuevo enlace único.',
+        suggestedTool: 'Canva gratis',
+        checklistItem: '3 evidencias integradas en la página',
       },
       {
-        phase: 'Fase 4 · Días 15-21',
-        title: 'Seguimiento comercial a 24h y 72h',
-        howToDoIt: 'Crea la etiqueta «Cotizado» en WhatsApp Business. Toda persona que pidió precio y no respondió recibe un mensaje amable a las 24h aportando un dato útil o disponibilidad.',
-        suggestedTool: 'WhatsApp Business (Etiquetas)',
-        checklistItem: 'Guion de seguimiento 24h guardado y en uso',
+        phase: 'Fase 4 · Días 19-24',
+        title: 'Seguimiento comercial 24h en WhatsApp Business',
+        howToDoIt: 'Etiqueta «Cotizado» y da seguimiento útil a las 24h y 72h con respuestas rápidas (/precio, /garantia, /reserva).',
+        suggestedTool: 'WhatsApp Business',
+        checklistItem: 'Guion de seguimiento activo',
       },
       {
-        phase: 'Fase 5 · Días 22-30',
-        title: 'Cerrar objeciones repetidas en FAQ visible',
-        howToDoIt: 'Anota las 6 dudas que frenan pagos durante el mes (formas de pago, tiempos, cambios, garantías) y colócalas antes del botón final de tu página.',
-        suggestedTool: 'Registro de objeciones',
-        checklistItem: 'Top 6 preguntas respondidas en tu web y chats',
+        phase: 'Fase 5 · Días 25-30',
+        title: 'Anuncios de mensajes optimizados por conversación',
+        howToDoIt: 'Envía $3–5/día durante 7 días a tu landing o WhatsApp con el mejor ángulo creativo probado.',
+        suggestedTool: 'Meta Business / TikTok Center',
+        checklistItem: 'Top 4 objeciones resueltas y pauta medida',
       },
     ],
     contenido: [
       {
-        phase: 'Fase 1 · Días 1-3',
-        title: 'Banco de 10 preguntas reales de clientes',
-        howToDoIt: 'Revisa los últimos 20 chats de WhatsApp o DMs y anota las 10 preguntas exactas sobre precios, usos y cuidados. Cada pregunta será un guion corto de 40 segundos.',
-        suggestedTool: 'WhatsApp + Notas',
-        checklistItem: '10 temas concretos extraídos de clientes reales',
+        phase: 'Fase 1 · Días 1-5',
+        title: 'Branding consistente y banco de dudas reales',
+        howToDoIt: `Anota las 10 preguntas más frecuentes sobre ${offer} y fija tus 2 colores y fuentes para grabar sin improvisar.`,
+        suggestedTool: 'Canva gratis + Notas',
+        checklistItem: '10 temas reales y paleta definida',
       },
       {
-        phase: 'Fase 2 · Días 4-7',
-        title: 'Sistema visual y carpeta de recursos en Drive',
-        howToDoIt: 'Define 2 colores fijos, 1 tipografía legible y crea las 6 subcarpetas estándar en Drive (BASES, VOZ, ICONOS, SFX, MUSICA, TERMINADOS) para dejar de buscar archivos.',
-        suggestedTool: 'Google Drive + Canva',
-        checklistItem: 'Identidad visual definida y Drive ordenado',
+        phase: 'Fase 2 · Días 6-12',
+        title: 'Verificar landing + píxel antes de pautar',
+        howToDoIt: 'Asegura tu página de ventas con píxel instalado para que la inversión en anuncios sea medible desde el día 1.',
+        suggestedTool: 'Meta Business / TikTok Center',
+        checklistItem: 'Píxel activo verificando visitas',
       },
       {
-        phase: 'Fase 3 · Días 8-14',
-        title: 'Sesión por bloque de 20 minutos (3 formatos)',
-        howToDoIt: 'Graba en un solo tirón 3 piezas: 1) hablando a cámara, 2) demostración o faceless con subtítulos y 3) consejo rápido práctico para tu cliente.',
-        suggestedTool: 'CapCut + ElevenLabs (opcional)',
-        checklistItem: '3 piezas grabadas y subidas a TERMINADOS',
+        phase: 'Fase 3 · Días 13-18',
+        title: 'Grabar 3 formatos ganadores (70-20-10)',
+        howToDoIt: 'Resultado/antes-después, duda frecuente y oferta directa con CTA a WhatsApp, con subtítulos claros.',
+        suggestedTool: 'CapCut',
+        checklistItem: '3 creativos listos para anuncios',
       },
       {
-        phase: 'Fase 4 · Días 15-21',
-        title: 'Publicación con CTA de palabra clave',
-        howToDoIt: 'En cada cierre evita el genérico «sígueme»; invita a comentar una palabra clave o tocar el enlace del diagnóstico para medir qué tema trae conversaciones reales.',
-        suggestedTool: 'Instagram / TikTok / Facebook',
-        checklistItem: 'Rotación semanal Duele / Educa / Prueba activa',
+        phase: 'Fase 4 · Días 19-25',
+        title: 'Campaña de mensajes ($3–5/día × 7 días)',
+        howToDoIt: 'Optimiza por mensajes recibidos en WhatsApp, nunca por clics ni botón Promocionar.',
+        suggestedTool: 'Meta Ads Manager',
+        checklistItem: 'Semana 1 completada sin tocar antes del día 7',
       },
       {
-        phase: 'Fase 5 · Días 22-30',
-        title: 'Reutilizar ganadores y conectar pauta leve',
-        howToDoIt: 'Detecta los 2 videos con más mensajes o guardados y vuelve a grabarlos con otro gancho inicial en los primeros 3 segundos.',
-        suggestedTool: 'Estadísticas nativas + Meta Ads',
+        phase: 'Fase 5 · Días 26-30',
+        title: 'Escalar el ganador y cortar el caro',
+        howToDoIt: 'Pausa el creativo con mayor costo por mensaje y graba 2 variaciones del ganador.',
+        suggestedTool: 'Métricas nativas de anuncios',
         checklistItem: '2 ángulos ganadores duplicados',
       },
     ],
     orden: [
       {
-        phase: 'Fase 1 · Días 1-3',
-        title: 'Limpiar bandeja y crear 3 etiquetas operativas',
-        howToDoIt: 'Clasifica todos los chats abiertos hoy en 3 estados estrictos en WhatsApp Business: Nuevo, Cotizado y Seguimiento. Vacía chats viejos sin oportunidad real.',
+        phase: 'Fase 1 · Días 1-5',
+        title: 'Etiquetas y 5 respuestas rápidas en WhatsApp Business',
+        howToDoIt: `Crea estados Nuevo, Cotizado y Seguimiento; prepara atajos para precio de ${offer}, horarios, formas de pago y agenda.`,
         suggestedTool: 'WhatsApp Business',
-        checklistItem: 'Bandeja ordenada con 3 etiquetas claras',
+        checklistItem: 'Bandeja ordenada y 5 atajos guardados',
       },
       {
-        phase: 'Fase 2 · Días 4-7',
-        title: '4 plantillas de atención listas para copiar',
-        howToDoIt: 'Redacta mensajes breves y humanos de bienvenida, envío de precio de ' + offer + ', seguimiento 48h y confirmación de pedido/cita para responder en 1 toque.',
-        suggestedTool: 'Atajos WhatsApp Business',
-        checklistItem: '4 mensajes rápidos configurados',
+        phase: 'Fase 2 · Días 6-10',
+        title: 'Perfiles con horarios y enlace único filtro',
+        howToDoIt: 'Actualiza tus 2 redes principales con bio directa, enlace único y horario visible de atención.',
+        suggestedTool: 'Linktree / Landing YUHAM',
+        checklistItem: 'Horarios y bio alineados en 2 redes',
       },
       {
-        phase: 'Fase 3 · Días 8-14',
+        phase: 'Fase 3 · Días 11-17',
         title: 'Landing filtro para calificar antes del chat',
-        howToDoIt: 'Enlaza tus redes hacia una página clara desde el Constructor Web para que el prospecto lea precio, ubicación y condiciones antes de escribirte.',
-        suggestedTool: 'Constructor Web',
-        checklistItem: 'Botón wa.me con mensaje precargado en vivo',
+        howToDoIt: 'Publica una página clara que explique alcance y condiciones antes de que escriban por WhatsApp.',
+        suggestedTool: 'Carrd ($19/año) o Landing YUHAM',
+        checklistItem: 'Enlace wa.me precargado operando',
       },
       {
-        phase: 'Fase 4 · Días 15-21',
-        title: 'Tablero simple de seguimiento diario (30 min/día)',
-        howToDoIt: 'Dedica un bloque fijo diario (ver pestaña Rutina diaria) para contestar leads nuevos, mover estados y registrar qué fuente trajo cada cierre.',
-        suggestedTool: 'Hoja de control o CRM ligero',
-        checklistItem: 'Rutina diaria ejecutada 5 días seguidos',
+        phase: 'Fase 4 · Días 18-24',
+        title: 'Rutina diaria de 30 min + contenido 70-20-10',
+        howToDoIt: 'Bloque diario fijo para responder y mover seguimientos + 3 piezas semanales que atraen clientes informados.',
+        suggestedTool: 'CapCut + Tablero simple',
+        checklistItem: 'Rutina cumplida 5 días seguidos',
       },
       {
-        phase: 'Fase 5 · Días 22-30',
-        title: 'Detectar el cuello operativo para automatizar',
-        howToDoIt: 'Mide cuántas horas sigues perdiendo en reservas, estado de órdenes o inventario manual para evaluar un sistema propio o automatización de WhatsApp.',
-        suggestedTool: 'Evaluación operativa mensual',
-        checklistItem: 'Reporte de cuellos repetitivos documentado',
+        phase: 'Fase 5 · Días 25-30',
+        title: 'Evaluar automatización y campaña inicial',
+        howToDoIt: 'Con el chat ordenado, prueba una campaña de mensajes ($3–5/día × 7 días) o automatiza el filtro inicial.',
+        suggestedTool: 'Meta Ads Manager',
+        checklistItem: 'Siguiente paso operativo definido',
       },
     ],
   };
@@ -572,11 +935,34 @@ export function formatDiagnosisSummaryText(diag: DiagnosisPayload): string {
   const axis = AXIS_DATA[diag.bottleneck];
   const steps = getDetailedPlanSteps(diag.bottleneck, diag.offer);
   const lines = [
-    `DIAGNÓSTICO DIGITAL · ${diag.businessName.toUpperCase()}`,
-    `Sector: ${diag.industry}`,
+    `DIAGNÓSTICO DIGITAL YUHAM.DIGITAL · ${diag.businessName.toUpperCase()}`,
+    diag.diagnosisId ? `ID de Diagnóstico: ${diag.diagnosisId}` : '',
+    `Sector: ${diag.industry}${diag.city ? ` · Ciudad: ${diag.city}` : ''}`,
     `Oferta estrella: ${diag.offer}`,
     `Freno principal detectado: ${axis.name} — ${axis.headline}`,
     '',
+    ...(diag.findings && diag.findings.length > 0
+      ? [
+          '3 HALLAZGOS CONCRETOS Y RECOMENDACIONES:',
+          ...diag.findings.flatMap((f, i) => [
+            `${i + 1}. [Pilar ${f.pillarNumber}: ${f.pillarTitle}] ${f.title}`,
+            `   Hallazgo: ${f.finding}`,
+            `   Recomendación: ${f.recommendation}`,
+            `   DIY (hazlo tú): ${f.diySteps}`,
+            `   Herramientas simples: ${f.aiTools.join(' · ')}`,
+            `   Hecho por YUHAM: ${f.yuhamServiceLabel} (${f.yuhamPriceLabel})`,
+            '',
+          ]),
+        ]
+      : []),
+    ...(diag.suggestedRoute
+      ? [
+          'RUTA SUGERIDA (QUÉ VA PRIMERO):',
+          `${diag.suggestedRoute.title} — ${diag.suggestedRoute.reason}`,
+          `Primer paso: ${diag.suggestedRoute.firstStep}`,
+          '',
+        ]
+      : []),
     'HOJA DE RUTA DE 30 DÍAS:',
     ...steps.flatMap((s, i) => [
       `${i + 1}. [${s.phase}] ${s.title}`,
@@ -584,11 +970,8 @@ export function formatDiagnosisSummaryText(diag: DiagnosisPayload): string {
       `   Herramienta sugerida: ${s.suggestedTool}`,
     ]),
     '',
-    'HERRAMIENTAS ASIGNADAS:',
-    ...diag.tools.map((t) => `- ${t}`),
-    '',
-    `Paleta sugerida: ${diag.recommendedPalette}`,
-  ];
+    'Cierre: Esto lo puedes hacer tú — o nosotros lo montamos por ti.',
+    `Contacto: WhatsApp +57 300 281 0671 · https://yuham.digital`,
+  ].filter((line) => line !== undefined);
   return lines.join('\n');
 }
-

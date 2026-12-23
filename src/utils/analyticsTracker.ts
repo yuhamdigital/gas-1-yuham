@@ -1,4 +1,11 @@
 import type { AnalyticsEventType, AttributionEventPayload } from '../types/yuham';
+import {
+  getStoredCookieConsent,
+  hasAnalyticsConsent,
+  hasMarketingConsent,
+  saveCookieConsent,
+  type CookieConsentPreferences,
+} from './cookieConsent';
 
 const LOCAL_ANALYTICS_KEY = 'yuham_analytics_events_v1';
 const ATTRIBUTION_SESSION_KEY = 'yuham_current_attribution_v1';
@@ -375,19 +382,40 @@ export function initTikTokPixelIfConfigured(explicitId?: string): boolean {
   return true;
 }
 
-export function initAllTrackingPixels(): {
+export function initAllTrackingPixels(explicitConsent?: CookieConsentPreferences): {
   ga4Id: string;
   metaPixelId: string;
   tikTokPixelId: string | null;
+  analyticsEnabled: boolean;
+  marketingEnabled: boolean;
 } {
-  initGa4IfConfigured();
-  initMetaPixelIfConfigured();
-  initTikTokPixelIfConfigured();
+  const consent = explicitConsent || getStoredCookieConsent();
+  const analyticsEnabled = hasAnalyticsConsent(consent);
+  const marketingEnabled = hasMarketingConsent(consent);
+
+  if (analyticsEnabled) {
+    initGa4IfConfigured();
+  }
+  if (marketingEnabled) {
+    initMetaPixelIfConfigured();
+    initTikTokPixelIfConfigured();
+  }
+
   return {
     ga4Id: getConfiguredGa4Id(),
     metaPixelId: getConfiguredMetaPixelId(),
     tikTokPixelId: getConfiguredTikTokPixelId(),
+    analyticsEnabled,
+    marketingEnabled,
   };
+}
+
+export function applyCookieConsent(
+  prefs: Omit<CookieConsentPreferences, 'necessary' | 'updatedAt'>,
+): CookieConsentPreferences {
+  const saved = saveCookieConsent(prefs);
+  initAllTrackingPixels(saved);
+  return saved;
 }
 
 export function mapConversionEventToTikTok(
@@ -405,6 +433,10 @@ export function emitPixelConversionEvent(
   detail: PixelEventDetail = {},
 ): void {
   if (typeof window === 'undefined') return;
+  const consent = getStoredCookieConsent();
+  const analyticsOk = hasAnalyticsConsent(consent);
+  const marketingOk = hasMarketingConsent(consent);
+
   const params: Record<string, unknown> = {
     content_name: detail.contentName || detail.route || 'yuham_digital',
     content_category: detail.contentCategory || detail.route || 'general',
@@ -414,59 +446,63 @@ export function emitPixelConversionEvent(
     params.currency = detail.currency || 'USD';
   }
 
-  try {
-    if (typeof window.fbq === 'function') {
-      if (event === 'PageView') {
-        window.fbq('track', 'PageView');
-      } else {
-        window.fbq('track', event, params);
+  if (marketingOk) {
+    try {
+      if (typeof window.fbq === 'function') {
+        if (event === 'PageView') {
+          window.fbq('track', 'PageView');
+        } else {
+          window.fbq('track', event, params);
+        }
       }
+    } catch {
+      // ignore Meta pixel error
     }
-  } catch {
-    // ignore Meta pixel error
+
+    try {
+      if (window.ttq) {
+        const ttEvent = mapConversionEventToTikTok(event, detail.isFormSubmit);
+        if (ttEvent === 'page') {
+          window.ttq.page?.();
+        } else {
+          window.ttq.track?.(ttEvent, params);
+        }
+      }
+    } catch {
+      // ignore TikTok pixel error
+    }
   }
 
-  try {
-    if (window.ttq) {
-      const ttEvent = mapConversionEventToTikTok(event, detail.isFormSubmit);
-      if (ttEvent === 'page') {
-        window.ttq.page?.();
-      } else {
-        window.ttq.track?.(ttEvent, params);
+  if (analyticsOk) {
+    try {
+      if (typeof window.gtag === 'function') {
+        if (event === 'PageView') {
+          window.gtag('event', 'page_view', {
+            page_path: window.location.pathname,
+            page_title: detail.contentName || document.title,
+          });
+        } else if (event === 'ViewContent') {
+          window.gtag('event', 'view_item', {
+            item_name: params.content_name,
+            item_category: params.content_category,
+          });
+        } else if (event === 'Lead') {
+          window.gtag('event', 'generate_lead', {
+            event_label: params.content_name,
+            value: detail.value || 0,
+            currency: detail.currency || 'USD',
+          });
+        } else if (event === 'InitiateCheckout') {
+          window.gtag('event', 'begin_checkout', {
+            item_name: params.content_name,
+            value: detail.value || 0,
+            currency: detail.currency || 'USD',
+          });
+        }
       }
+    } catch {
+      // ignore GA4 error
     }
-  } catch {
-    // ignore TikTok pixel error
-  }
-
-  try {
-    if (typeof window.gtag === 'function') {
-      if (event === 'PageView') {
-        window.gtag('event', 'page_view', {
-          page_path: window.location.pathname,
-          page_title: detail.contentName || document.title,
-        });
-      } else if (event === 'ViewContent') {
-        window.gtag('event', 'view_item', {
-          item_name: params.content_name,
-          item_category: params.content_category,
-        });
-      } else if (event === 'Lead') {
-        window.gtag('event', 'generate_lead', {
-          event_label: params.content_name,
-          value: detail.value || 0,
-          currency: detail.currency || 'USD',
-        });
-      } else if (event === 'InitiateCheckout') {
-        window.gtag('event', 'begin_checkout', {
-          item_name: params.content_name,
-          value: detail.value || 0,
-          currency: detail.currency || 'USD',
-        });
-      }
-    }
-  } catch {
-    // ignore GA4 error
   }
 }
 
@@ -479,6 +515,8 @@ export function classifyConversionEvents(
   const isCheckout =
     lowerTarget.includes('comprar') ||
     lowerTarget.includes('quiero_mi_pagina') ||
+    lowerTarget.includes('sistema_397_hotmart') ||
+    lowerTarget.includes('sistema_397_whatsapp') ||
     lowerTarget.includes('anuncios_whatsapp_cta') ||
     lowerTarget.includes('checkout');
 
@@ -495,13 +533,17 @@ export function classifyConversionEvents(
     lowerTarget.includes('modal') ||
     lowerTarget.includes('cat_') ||
     ((eventType === 'page_view' || eventType === 'route_nav' || eventType === 'qr_visit') &&
-      ['landing', 'anuncios', 'sistemas', 'demo', 'diagnostico'].includes(route));
+      ['landing', 'sistema-captacion', 'anuncios', 'sistemas', 'demo', 'diagnostico', 'referidos'].includes(route));
 
-  const value = lowerTarget.includes('diagnostico_comprar_47')
-    ? 47
-    : lowerTarget.includes('landing_quiero_mi_pagina') || lowerTarget.includes('anuncios_whatsapp_cta')
-      ? 299
-      : undefined;
+  const value = lowerTarget.includes('sistema_397')
+    ? 397
+    : lowerTarget.includes('diagnostico_comprar_47') || lowerTarget.includes('diagnostico_hotmart_47')
+      ? 47
+      : lowerTarget.includes('landing_quiero_mi_pagina')
+        ? 199
+        : lowerTarget.includes('anuncios_whatsapp_cta')
+          ? 299
+          : undefined;
 
   const events: ConversionPixelEvent[] = [];
   if (eventType === 'page_view' || eventType === 'route_nav' || eventType === 'qr_visit') {

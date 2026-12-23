@@ -17,5 +17,7 @@ test('firestore.rules enforces default deny, verified email, size bounds, and st
   assert.match(rules, /request\.time/);
   assert.match(rules, /yuham\.digital@gmail\.com/);
   assert.match(rules, /match \/analyticsEvents\/\{eventId\}/);
+  assert.match(rules, /match \/publicDiagnoses\/\{diagnosisId\}/);
+  assert.match(rules, /isValidPublicDiagnosis\(/);
   assert.match(rules, /allow update, delete: if false;/);
 });

@@ -166,3 +166,34 @@
     transform: none !important;
   }
 }
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+  header,
+  footer,
+  .no-print,
+  .aurora-layer,
+  .noise-layer {
+    display: none !important;
+  }
+  .print-report-root,
+  .print-card {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    border-color: #D4C5A3 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .print-report-root h1,
+  .print-report-root h2,
+  .print-report-root h3,
+  .print-report-root p,
+  .print-report-root span,
+  .print-report-root li,
+  .print-report-root strong {
+    color: #111111 !important;
+  }
+}

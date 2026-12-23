@@ -4,6 +4,7 @@ export const BRAND_NAME = 'YUHAM.DIGITAL';
 
 // Canal oficial centralizado: al cambiar este número se actualiza en toda la app.
 export const WHATSAPP_NUMBER = '573002810671';
+export const WHATSAPP_DISPLAY = '+57 300 281 0671';
 export const CONTACT_EMAIL = 'yuham.digital@gmail.com';
 export const SUPERADMIN_EMAIL = 'yuham.digital@gmail.com';
 
@@ -17,14 +18,29 @@ export const OFFER_PRICING = {
   diagnosticoRegular: 97,
   diagnosticoLaunch: 47,
   landingRegular: 349,
-  landingLaunch: 299,
+  landingLaunch: 199,
+  sistema397Regular: 950,
+  sistema397Launch: 397,
   adsMonthlyRegular: 550,
   adsMonthlyLaunch: 299,
 } as const;
 
-export function buildWhatsAppUrl(message: string, phoneNumber: string = WHATSAPP_NUMBER): string {
+export const SISTEMA_397_VALUE_STACK = [
+  { label: 'Estrategia personalizada', value: 150, detail: 'Definición de oferta, público y ángulo comercial' },
+  { label: 'Página de ventas profesional', value: 250, detail: 'Diseño móvil rápido con ruta directa a WhatsApp' },
+  { label: 'Dominio + hosting 1 año', value: 120, detail: 'Configuración técnica y SSL incluidos' },
+  { label: 'Pack visual (3 imágenes + 1 video de ventas)', value: 250, detail: 'Piezas listas para publicar y pautar' },
+  { label: 'Campaña de anuncios 7 días (Meta o TikTok)', value: 180, detail: 'Estructura, segmentación y optimización inicial' },
+] as const;
+
+export function buildWhatsAppUrl(
+  message: string,
+  phoneNumber: string = WHATSAPP_NUMBER,
+  utmTag?: string,
+): string {
   const cleanPhone = phoneNumber.replace(/[^0-9]/g, '') || WHATSAPP_NUMBER;
-  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+  const fullMessage = utmTag ? `${message} [${utmTag}]` : message;
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(fullMessage)}`;
 }
 
 export function buildMailtoUrl(subject: string, body: string): string {
@@ -49,10 +65,41 @@ export interface SocialNetworkLink {
 function readEnvStr(key: string, fallback: string = ''): string {
   const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> })?.env;
   const val = metaEnv?.[key];
-  if (typeof val === 'string' && val.startsWith('https://')) {
+  if (typeof val === 'string' && val.trim().length > 0) {
+    if (key.includes('URL') && !val.trim().startsWith('https://') && !val.trim().startsWith('/')) {
+      return fallback;
+    }
     return val.trim();
   }
   return fallback;
+}
+
+// Enlaces de checkout Hotmart — se activan al configurar las variables VITE_HOTMART_* en Netlify
+export const HOTMART_397_URL = readEnvStr('VITE_HOTMART_397_URL', '');
+export const HOTMART_47_URL = readEnvStr('VITE_HOTMART_47_URL', '');
+export const DIAGNOSTICO_API_URL = readEnvStr('VITE_DIAGNOSTICO_API_URL', '');
+
+export function buildHotmartCheckoutUrl(
+  baseUrl: string,
+  options: { checkoutReferer?: string; utmSource?: string; utmCampaign?: string } = {},
+): string {
+  const clean = (baseUrl || '').trim();
+  if (!clean || !clean.startsWith('https://')) return '';
+  try {
+    const url = new URL(clean);
+    if (options.checkoutReferer) {
+      url.searchParams.set('checkout_referer', options.checkoutReferer);
+    }
+    if (options.utmSource) {
+      url.searchParams.set('utm_source', options.utmSource);
+    }
+    if (options.utmCampaign) {
+      url.searchParams.set('utm_campaign', options.utmCampaign);
+    }
+    return url.toString();
+  } catch {
+    return '';
+  }
 }
 
 const optionalInstagramUrl = readEnvStr('VITE_INSTAGRAM_URL');

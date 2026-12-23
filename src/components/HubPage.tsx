@@ -110,7 +110,34 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
                   No sé por qué no vendo
                 </h2>
                 <p className="text-sm text-[#C4BEB2]">
-                  Descúbrelo en 6 preguntas rápidas y llévate tu hoja de ruta concreta para 30 días.
+                  Descúbrelo en 8 preguntas rápidas y recibe 3 hallazgos concretos, ruta prioritaria e informe PDF.
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
+            </div>
+          </button>
+
+          {/* Card 1B: Sistema Completo de Captación $397 */}
+          <button
+            type="button"
+            onClick={() => go('sistema-captacion', 'hub_sistema_397')}
+            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/45 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                  <span className="text-xs font-mono-num font-bold text-[#DFBD75]">
+                    ${OFFER_PRICING.sistema397Launch} USD · Valor por separado ${OFFER_PRICING.sistema397Regular}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF7D5C]">
+                    3 cupos restantes
+                  </span>
+                </div>
+                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
+                  Sistema Completo de Captación (todo listo)
+                </h2>
+                <p className="text-sm text-[#C4BEB2]">
+                  Estrategia + página de ventas + dominio y hosting + pack visual + campaña de anuncios de 7 días.
                 </p>
               </div>
               <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />

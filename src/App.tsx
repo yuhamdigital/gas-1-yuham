@@ -9,6 +9,9 @@ import { LandingSalesPage } from './components/LandingSalesPage';
 import { LegalPage } from './components/LegalPage';
 import { Navbar } from './components/Navbar';
 import { PanelWorkspace } from './components/panel/PanelWorkspace';
+import { ReferidosPage } from './components/ReferidosPage';
+import { CookieConsentBanner } from './components/shared/CookieConsentBanner';
+import { Sistema397Page } from './components/Sistema397Page';
 import { SistemasPage } from './components/SistemasPage';
 import { PORTFOLIO_DEMOS } from './data/portfolioData';
 import { trackAttributionEvent } from './services/firebase';
@@ -23,9 +26,11 @@ const VALID_ROUTES: AppRoute[] = [
   'hub',
   'diagnostico',
   'landing',
+  'sistema-captacion',
   'anuncios',
   'sistemas',
   'demo',
+  'referidos',
   'panel',
   'privacidad',
   'terminos',
@@ -48,6 +53,7 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>(getInitialRoute);
   const [modalDemo, setModalDemo] = useState<PortfolioDemo | null>(null);
   const [panelDiagnosis, setPanelDiagnosis] = useState<DiagnosisPayload | null>(null);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
 
   useEffect(() => {
     initAllTrackingPixels();
@@ -115,13 +121,19 @@ export default function App() {
               <HubPage onNavigate={handleNavigate} onOpenDemoModal={handleOpenDemoModal} />
             )}
             {route === 'diagnostico' && (
-              <DiagnosticoPage onOpenPanelWithDiagnosis={handleOpenPanelWithDiagnosis} />
+              <DiagnosticoPage
+                onOpenPanelWithDiagnosis={handleOpenPanelWithDiagnosis}
+                onNavigate={handleNavigate}
+              />
             )}
             {route === 'landing' && (
               <LandingSalesPage
                 onNavigate={handleNavigate}
                 onOpenDemoModal={handleOpenDemoModal}
               />
+            )}
+            {route === 'sistema-captacion' && (
+              <Sistema397Page onNavigate={handleNavigate} />
             )}
             {route === 'anuncios' && <AnunciosPage onNavigate={handleNavigate} />}
             {route === 'sistemas' && <SistemasPage />}
@@ -131,6 +143,7 @@ export default function App() {
                 onOpenDemoModal={handleOpenDemoModal}
               />
             )}
+            {route === 'referidos' && <ReferidosPage onNavigate={handleNavigate} />}
             {route === 'panel' && <PanelWorkspace initialDiagnosis={panelDiagnosis} />}
             {route === 'privacidad' && (
               <LegalPage mode="privacidad" onNavigate={handleNavigate} />
@@ -143,10 +156,18 @@ export default function App() {
             )}
           </div>
 
-          <Footer onNavigate={handleNavigate} />
+          <Footer
+            onNavigate={handleNavigate}
+            onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+          />
         </div>
 
         <DemoPreviewModal demo={modalDemo} onClose={() => setModalDemo(null)} />
+        <CookieConsentBanner
+          onNavigate={handleNavigate}
+          forceOpen={cookieSettingsOpen}
+          onDismissForce={() => setCookieSettingsOpen(false)}
+        />
       </div>
     </ErrorBoundary>
   );

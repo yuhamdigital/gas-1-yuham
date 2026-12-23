@@ -326,12 +326,93 @@ test('GA4, Meta Pixel, and TikTok Pixel IDs and conversion event classifiers wor
 
   const checkout = classifyConversionEvents('cta_click', 'landing_quiero_mi_pagina', 'landing');
   assert.deepEqual(checkout.events, ['Lead', 'InitiateCheckout']);
-  assert.equal(checkout.detail.value, 299);
+  assert.equal(checkout.detail.value, 199);
   assert.equal(checkout.detail.currency, 'USD');
+
+  const checkout397 = classifyConversionEvents('cta_click', 'sistema_397_hotmart_checkout', 'sistema-captacion');
+  assert.deepEqual(checkout397.events, ['Lead', 'InitiateCheckout']);
+  assert.equal(checkout397.detail.value, 397);
 
   assert.equal(mapConversionEventToTikTok('PageView'), 'page');
   assert.equal(mapConversionEventToTikTok('ViewContent'), 'ViewContent');
   assert.equal(mapConversionEventToTikTok('Lead', false), 'Contact');
   assert.equal(mapConversionEventToTikTok('Lead', true), 'SubmitForm');
   assert.equal(mapConversionEventToTikTok('InitiateCheckout'), 'InitiateCheckout');
+});
+
+import fs from 'node:fs';
+import {
+  buildHotmartCheckoutUrl,
+  OFFER_PRICING,
+  SISTEMA_397_VALUE_STACK,
+} from '../constants/brand';
+import { DIAGNOSIS_QUESTIONS, recommendedTwoNetworks } from './diagnosisEngine';
+import {
+  hasAnalyticsConsent,
+  hasMarketingConsent,
+  isPopupSuppressed,
+  parseConsentString,
+} from './cookieConsent';
+
+test('8-question diagnosis engine returns 3 tailored findings, ID, suggestedRoute, and zero Google Business Profile advice', () => {
+  assert.equal(DIAGNOSIS_QUESTIONS.length, 8);
+  const payload = buildStructuredDiagnosis({
+    rubro: 'producto',
+    ciudad: 'Bogotá',
+    anos: '1_a_3',
+    redes: 'Instagram y WhatsApp',
+    vendeWhatsApp: 'si_principal',
+    presupuestoMensual: '300_a_600',
+    dolorHoy: 'quiero_anuncios',
+    objetivo6Meses: 'Vender 20 pedidos diarios',
+    estrella: 'Botas de cuero',
+    negocio: 'Calzado Andino',
+  });
+
+  assert.ok(payload.diagnosisId && payload.diagnosisId.startsWith('diag_'));
+  assert.equal(payload.findings?.length, 3);
+  assert.ok(payload.suggestedRoute && payload.suggestedRoute.targetRoute === 'sistema-captacion');
+
+  const serialized = JSON.stringify(payload);
+  assert.ok(!/google business profile|google maps|google sites/i.test(serialized));
+  assert.equal(recommendedTwoNetworks('producto', 'si_principal').networks, 'Instagram + TikTok');
+});
+
+test('Sistema $397 value stack sums to $950, Hotmart checkout_referer builder works, and Sistema397Page has zero Google mentions', () => {
+  const stackSum = SISTEMA_397_VALUE_STACK.reduce((acc, item) => acc + item.value, 0);
+  assert.equal(stackSum, 950);
+  assert.equal(OFFER_PRICING.sistema397Regular, 950);
+  assert.equal(OFFER_PRICING.sistema397Launch, 397);
+
+  const built = buildHotmartCheckoutUrl('https://pay.hotmart.com/EXAMPLE123', {
+    checkoutReferer: 'diag_abc_123',
+    utmSource: 'diagnostico_form',
+  });
+  assert.ok(built.includes('checkout_referer=diag_abc_123'));
+  assert.ok(built.includes('utm_source=diagnostico_form'));
+  assert.equal(buildHotmartCheckoutUrl(''), '');
+
+  const sistemaSource = fs.readFileSync('src/components/Sistema397Page.tsx', 'utf8');
+  assert.ok(!/\bgoogle\b/i.test(sistemaSource), 'Sistema397Page must never mention Google');
+});
+
+test('cookieConsent parses GDPR preferences and evaluates 7-day popup suppression correctly', () => {
+  const accepted = parseConsentString(
+    JSON.stringify({ status: 'accepted', analytics: true, marketing: true }),
+  );
+  assert.ok(accepted);
+  assert.equal(hasAnalyticsConsent(accepted!), true);
+  assert.equal(hasMarketingConsent(accepted!), true);
+
+  const rejected = parseConsentString(
+    JSON.stringify({ status: 'rejected', analytics: false, marketing: false }),
+  );
+  assert.ok(rejected);
+  assert.equal(hasAnalyticsConsent(rejected!), false);
+  assert.equal(hasMarketingConsent(rejected!), false);
+
+  const future = Date.now() + 86400_000;
+  const past = Date.now() - 1000;
+  assert.equal(isPopupSuppressed('sistema-397', Date.now(), `yuham_popup_hide_sistema-397=${future}`), true);
+  assert.equal(isPopupSuppressed('sistema-397', Date.now(), `yuham_popup_hide_sistema-397=${past}`), false);
 });

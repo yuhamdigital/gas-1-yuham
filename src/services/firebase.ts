@@ -510,6 +510,60 @@ export async function trackAttributionEvent(
   }
 }
 
+export async function submitPublicDiagnosis(
+  payload: DiagnosisPayload,
+): Promise<{ id: string; cloudSaved: boolean; apiSaved: boolean }> {
+  const safeId = (payload.diagnosisId || `diag_${Date.now().toString(36)}`)
+    .replace(/[^a-zA-Z0-9_-]/g, '')
+    .slice(0, 80);
+
+  let apiSaved = false;
+  let cloudSaved = false;
+
+  const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> })?.env;
+  const apiUrl = (metaEnv?.VITE_DIAGNOSTICO_API_URL || '').trim();
+
+  if (apiUrl) {
+    try {
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, diagnosisId: safeId }),
+      });
+      apiSaved = res.ok;
+    } catch {
+      apiSaved = false;
+    }
+  }
+
+  try {
+    const docData: Record<string, unknown> = {
+      diagnosisId: safeId,
+      businessName: payload.businessName.slice(0, 120),
+      industry: payload.industry.slice(0, 80),
+      bottleneck: payload.bottleneck,
+      createdAt: serverTimestamp(),
+    };
+    if (payload.city) docData.city = payload.city.slice(0, 100);
+    if (payload.yearsActive) docData.yearsActive = payload.yearsActive.slice(0, 40);
+    if (payload.channels) docData.channels = payload.channels.slice(0, 200);
+    if (payload.sellsOnWhatsApp) docData.sellsOnWhatsApp = payload.sellsOnWhatsApp.slice(0, 40);
+    if (payload.monthlyBudget) docData.monthlyBudget = payload.monthlyBudget.slice(0, 40);
+    if (payload.painKey) docData.painKey = payload.painKey.slice(0, 40);
+    if (payload.goalSixMonths) docData.goalSixMonths = payload.goalSixMonths.slice(0, 400);
+    if (payload.offer) docData.offer = payload.offer.slice(0, 240);
+    if (payload.contactEmail) docData.contactEmail = payload.contactEmail.slice(0, 254);
+    if (payload.contactWhatsApp) docData.contactWhatsApp = payload.contactWhatsApp.slice(0, 40);
+
+    await setDoc(doc(db, 'publicDiagnoses', safeId), docData);
+    cloudSaved = true;
+  } catch {
+    cloudSaved = false;
+  }
+
+  return { id: safeId, cloudSaved, apiSaved };
+}
+
 export async function listAnalyticsEventsFromCloud(): Promise<AttributionEventPayload[]> {
   try {
     const q = query(
