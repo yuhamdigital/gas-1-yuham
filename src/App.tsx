@@ -9,6 +9,7 @@ import { LandingSalesPage } from './components/LandingSalesPage';
 import { LegalPage } from './components/LegalPage';
 import { Navbar } from './components/Navbar';
 import { PanelWorkspace } from './components/panel/PanelWorkspace';
+import { PresentationPage } from './components/PresentationPage';
 import { ReferidosPage } from './components/ReferidosPage';
 import { CookieConsentBanner } from './components/shared/CookieConsentBanner';
 import { Sistema397Page } from './components/Sistema397Page';
@@ -35,6 +36,15 @@ const VALID_ROUTES: AppRoute[] = [
   'privacidad',
   'terminos',
   'eliminacion-datos',
+  'presentacion-diagnostico',
+  'presentacion-pagina-199',
+  'presentacion-sistema-397',
+];
+
+const STANDALONE_ROUTES: AppRoute[] = [
+  'presentacion-diagnostico',
+  'presentacion-pagina-199',
+  'presentacion-sistema-397',
 ];
 
 function getInitialRoute(): AppRoute {
@@ -100,6 +110,37 @@ export default function App() {
     handleNavigate('panel');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const isStandalonePresentation = STANDALONE_ROUTES.includes(route);
+
+  if (isStandalonePresentation) {
+    const mode =
+      route === 'presentacion-diagnostico'
+        ? 'diagnostico'
+        : route === 'presentacion-pagina-199'
+          ? 'pagina-199'
+          : 'sistema-397';
+    return (
+      <ErrorBoundary>
+        <div className="relative min-h-screen bg-[#0D0D0D] text-[#F5F0E8] overflow-x-clip">
+          <div
+            aria-hidden="true"
+            className="noise-layer pointer-events-none fixed inset-0 opacity-[0.045] z-0"
+          />
+          <PresentationPage
+            mode={mode}
+            onNavigate={handleNavigate}
+            onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+          />
+          <CookieConsentBanner
+            onNavigate={handleNavigate}
+            forceOpen={cookieSettingsOpen}
+            onDismissForce={() => setCookieSettingsOpen(false)}
+          />
+        </div>
+      </ErrorBoundary>
+    );
+  }
 
   return (
     <ErrorBoundary>

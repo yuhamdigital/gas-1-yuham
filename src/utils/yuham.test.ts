@@ -416,3 +416,73 @@ test('cookieConsent parses GDPR preferences and evaluates 7-day popup suppressio
   assert.equal(isPopupSuppressed('sistema-397', Date.now(), `yuham_popup_hide_sistema-397=${future}`), true);
   assert.equal(isPopupSuppressed('sistema-397', Date.now(), `yuham_popup_hide_sistema-397=${past}`), false);
 });
+
+import {
+  DELIVERED_PROJECTS,
+  EXPERIENCE_SECTORS_6,
+  HOTMART_47_SALES_URL,
+  HOTMART_47_URL,
+  R2_MEDIA_URLS,
+  TEAM_ORIGIN_LINE,
+  ZOA_PLANS,
+  ZOA_VIDEOS,
+} from '../constants/brand';
+import { getPresentationContent } from './presentationPdf';
+
+test('Matriz GAS 1 checklist: real Hotmart $47, hidden presentations, clean WhatsApp, 20-30% commissions, Team, 6 sectors & ZOA', () => {
+  // Real Hotmart $47 URLs
+  assert.equal(HOTMART_47_SALES_URL, 'https://go.hotmart.com/S109139788P');
+  assert.equal(HOTMART_47_URL, 'https://pay.hotmart.com/S109139788P');
+
+  // R2 media URLs present
+  assert.ok(R2_MEDIA_URLS.vslSistema397.startsWith('https://assets.yuham.digital/'));
+  assert.ok(R2_MEDIA_URLS.fotoYuham.startsWith('https://assets.yuham.digital/'));
+  assert.ok(R2_MEDIA_URLS.fotoJuan.startsWith('https://assets.yuham.digital/'));
+
+  // Hidden presentations excluded from Navbar and sitemap.xml
+  const navbarSrc = fs.readFileSync('src/components/Navbar.tsx', 'utf8');
+  const sitemapSrc = fs.readFileSync('public/sitemap.xml', 'utf8');
+  for (const slug of ['presentacion-diagnostico', 'presentacion-pagina-199', 'presentacion-sistema-397']) {
+    assert.ok(!navbarSrc.includes(slug), `Navbar must NOT include ${slug}`);
+    assert.ok(!sitemapSrc.includes(slug), `sitemap.xml must NOT include ${slug}`);
+  }
+  assert.ok(navbarSrc.includes('Casos de uso'));
+
+  // Presentation contents + QR links
+  for (const mode of ['diagnostico', 'pagina-199', 'sistema-397'] as const) {
+    const content = getPresentationContent(mode);
+    assert.ok(content.fileName.endsWith('.pdf'));
+    assert.ok(content.qrUrl.startsWith('https://'));
+  }
+  assert.equal(getPresentationContent('diagnostico').qrUrl, 'https://pay.hotmart.com/S109139788P');
+
+  // Sistema397Page has clean wa.me without visible [utm_source=...] tag
+  const sistemaSrc = fs.readFileSync('src/components/Sistema397Page.tsx', 'utf8');
+  assert.ok(!sistemaSrc.includes('utm_source=vsl'));
+  assert.ok(sistemaSrc.includes('quedan 3 cupos'));
+  assert.ok(sistemaSrc.includes('animate-pulse-gold'));
+
+  // DiagnosticoPage has no Copy-ID button and uses exact copy
+  const diagSrc = fs.readFileSync('src/components/DiagnosticoPage.tsx', 'utf8');
+  assert.ok(!diagSrc.includes('handleCopyId'));
+  assert.ok(diagSrc.includes('8 preguntas, 2 minutos, 3 hallazgos adaptados + PDF'));
+  assert.ok(diagSrc.includes('Listo. Tu diagnóstico se está preparando'));
+  assert.ok(!diagSrc.includes('aún no has gastado'));
+
+  // Referidos commissions updated to 20–30%
+  const referidosSrc = fs.readFileSync('src/components/ReferidosPage.tsx', 'utf8');
+  assert.ok(!referidosSrc.includes('Por definir'));
+  assert.ok(referidosSrc.includes('20–30%'));
+
+  // Team, 6 sectors, delivered projects & ZOA AI content
+  assert.equal(TEAM_ORIGIN_LINE, 'Ambos de Venezuela, vivimos en Colombia, y hemos trabajado con empresas de varios países.');
+  assert.equal(EXPERIENCE_SECTORS_6.length, 6);
+  assert.equal(DELIVERED_PROJECTS.length, 3);
+  assert.equal(ZOA_VIDEOS.length, 6);
+  assert.equal(ZOA_PLANS.length, 4);
+  for (const v of ZOA_VIDEOS) {
+    assert.ok(v.url.startsWith('https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/'));
+    assert.ok(v.url.endsWith('.mp4'));
+  }
+});
+

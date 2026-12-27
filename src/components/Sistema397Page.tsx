@@ -17,12 +17,14 @@ import {
   buildWhatsAppUrl,
   HOTMART_397_URL,
   OFFER_PRICING,
+  R2_MEDIA_URLS,
   SISTEMA_397_VALUE_STACK,
   WHATSAPP_DISPLAY,
 } from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
 import { SmartPopup } from './shared/SmartPopup';
+import { LandingTrustBlock } from './shared/TrustAndTeamSections';
 
 interface Sistema397PageProps {
   onNavigate: (route: AppRoute) => void;
@@ -65,23 +67,22 @@ const FAQS_397 = [
   },
 ];
 
-const VSL_VIDEO_SRC = '/assets/videos/vsl-sistema-captacion-397-16x9.mp4';
-const VSL_POSTER_SRC = '/assets/videos/vsl-sistema-397-poster.jpg';
+const VSL_VIDEO_PRIMARY = R2_MEDIA_URLS.vslSistema397;
+const VSL_VIDEO_FALLBACK = R2_MEDIA_URLS.vslSistema397LocalFallback;
+const VSL_POSTER_SRC = R2_MEDIA_URLS.vslSistema397Poster;
 
 export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string>(VSL_VIDEO_PRIMARY);
   const [videoError, setVideoError] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [hotmartPendingNotice, setHotmartPendingNotice] = useState(false);
 
-  const whatsappUrl = buildWhatsAppUrl(
-    'Quiero el Sistema de $397',
-    undefined,
-    'utm_source=vsl&utm_medium=whatsapp&utm_campaign=sistema397',
-  );
+  // URL limpia sin etiquetas visibles [utm_source=...]; la atribución viaja en JS (trackAttributionEvent)
+  const whatsappUrl = buildWhatsAppUrl('Quiero el Sistema de $397');
 
   const hotmartCheckoutUrl = buildHotmartCheckoutUrl(HOTMART_397_URL, {
     utmSource: 'hotmart',
@@ -157,7 +158,7 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
               {!videoError ? (
                 <video
                   ref={videoRef}
-                  src={VSL_VIDEO_SRC}
+                  src={videoSrc}
                   poster={VSL_POSTER_SRC}
                   muted={isMuted}
                   playsInline
@@ -174,7 +175,13 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
                       setVideoEnded(true);
                     }
                   }}
-                  onError={() => setVideoError(true)}
+                  onError={() => {
+                    if (videoSrc === VSL_VIDEO_PRIMARY) {
+                      setVideoSrc(VSL_VIDEO_FALLBACK);
+                    } else {
+                      setVideoError(true);
+                    }
+                  }}
                   onClick={togglePlay}
                   className="w-full h-full object-cover cursor-pointer"
                 />
@@ -390,19 +397,22 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
               Trabajamos pocos negocios a la vez para entregar en días
             </h2>
             <p className="text-sm text-[#C4BEB2] max-w-xl">
-              No inventamos testimonios ni nombres falsos: puedes revisar nuestros ejemplos reales en el portafolio antes de decidir.
+              No inventamos testimonios ni nombres falsos: puedes revisar nuestros casos de uso reales antes de decidir.
             </p>
           </div>
-          <div className="shrink-0 rounded-2xl bg-[#0D0D0D] border border-[#C8A45C]/50 px-7 py-5 text-center">
+          <div className="shrink-0 rounded-2xl bg-[#0D0D0D] border border-[#C8A45C]/60 px-7 py-5 text-center animate-pulse-gold">
             <p className="font-mono-num font-extrabold text-5xl text-[#C8A45C] leading-none">
               3
             </p>
             <p className="text-xs font-display font-bold uppercase tracking-[0.14em] text-[#F5F0E8] mt-2">
-              cupos restantes
+              quedan 3 cupos
             </p>
           </div>
         </div>
       </section>
+
+      {/* BLOQUE DE CONFIANZA COMPARTIDO */}
+      <LandingTrustBlock onNavigate={onNavigate} />
 
       {/* 5. FAQ (4 preguntas exactas) */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
@@ -482,7 +492,7 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
               }}
               className="min-h-[52px] px-6 py-3.5 rounded-xl bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-white/15 text-[#F5F0E8] font-display font-bold text-sm cursor-pointer transition"
             >
-              Ver portafolio de ejemplos
+              Ver casos de uso reales
             </button>
           </div>
 

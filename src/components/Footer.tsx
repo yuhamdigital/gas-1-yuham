@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenCookieSettings
               onClick={(e) => handleLinkClick(e, 'demo')}
               className="hover:text-[#F5F0E8] transition whitespace-nowrap"
             >
-              Portafolio (12+)
+              Casos de uso
             </a>
             <a
               href="/anuncios"

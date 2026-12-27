@@ -16,7 +16,7 @@ const NAV_LINKS: { route: AppRoute; label: string }[] = [
   { route: 'landing', label: 'Páginas' },
   { route: 'anuncios', label: 'Anuncios' },
   { route: 'sistemas', label: 'Sistemas' },
-  { route: 'demo', label: 'Portafolio' },
+  { route: 'demo', label: 'Casos de uso' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {

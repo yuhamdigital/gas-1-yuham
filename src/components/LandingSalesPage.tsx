@@ -16,6 +16,7 @@ import {
   RevealBlock,
 } from './shared/SectionEnhancements';
 import { SmartPopup } from './shared/SmartPopup';
+import { LandingTrustBlock } from './shared/TrustAndTeamSections';
 
 interface LandingSalesPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -212,7 +213,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
               }}
               className="inline-flex items-center gap-2 text-sm font-display font-bold text-[#DFBD75] hover:underline cursor-pointer shrink-0"
             >
-              Ver portafolio completo
+              Ver casos de uso completos
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -452,10 +453,13 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
         </div>
       </section>
 
+      {/* Bloque de confianza compartido */}
+      <LandingTrustBlock onNavigate={onNavigate} />
+
       {/* Preguntas frecuentes */}
       <FaqSection pageKey="landing" />
 
-      {/* Popup inteligente: Mini-Auditoría de Fuga en 15s (nunca al llegar en móvil) */}
+      {/* Popup inteligente: checklist gratis por email para $199 (nunca al llegar en móvil) */}
       <SmartPopup variant="landing-199" onNavigate={onNavigate} />
     </main>
   );

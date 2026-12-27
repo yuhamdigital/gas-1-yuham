@@ -10,7 +10,10 @@ export type AppRoute =
   | 'panel'
   | 'privacidad'
   | 'terminos'
-  | 'eliminacion-datos';
+  | 'eliminacion-datos'
+  | 'presentacion-diagnostico'
+  | 'presentacion-pagina-199'
+  | 'presentacion-sistema-397';
 
 export type BottleneckAxis = 'alcance' | 'conversion' | 'contenido' | 'orden';
 
@@ -84,6 +87,7 @@ export interface DiagnosisFinding {
   pillarTitle: string;
   title: string;
   finding: string;
+  whyItMatters?: string;
   recommendation: string;
   diySteps: string;
   aiTools: string[];

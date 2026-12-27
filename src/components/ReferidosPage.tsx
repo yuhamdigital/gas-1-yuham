@@ -7,7 +7,7 @@ import {
   ExternalLink,
   ShieldAlert,
 } from 'lucide-react';
-import { buildWhatsAppUrl, OFFER_PRICING } from '../constants/brand';
+import { buildWhatsAppUrl, OFFER_PRICING, R2_MEDIA_URLS } from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
 
@@ -42,17 +42,17 @@ const COMMISSION_ROWS = [
   {
     product: 'Diagnóstico Digital Personalizado',
     price: `$${OFFER_PRICING.diagnosticoLaunch} USD`,
-    commission: 'Por definir',
+    commission: '20–30% (~$9.4–$14.1 / venta)',
   },
   {
     product: 'Página de Ventas de Alta Conversión',
     price: `$${OFFER_PRICING.landingLaunch} USD`,
-    commission: 'Por definir',
+    commission: '20–30% (~$39.8–$59.7 / venta)',
   },
   {
     product: 'Sistema Completo de Captación',
     price: `$${OFFER_PRICING.sistema397Launch} USD`,
-    commission: 'Por definir',
+    commission: '20–30% (~$79–$119 / venta)',
   },
 ];
 
@@ -60,7 +60,8 @@ const SHARE_ASSETS = [
   {
     id: 'pub_01',
     title: 'Páginas que cierran',
-    file: '/assets/campaigns/pub_01_paginas_que_cierran.png',
+    file: R2_MEDIA_URLS.campaignPaginas,
+    fallback: '/assets/campaigns/pub_01_paginas_que_cierran.png',
     downloadName: 'pub_01_paginas_que_cierran.png',
     format: '4:5 Feed / Historia',
     caption: 'Ideal para dueños de negocio que tienen web bonita pero sin mensajes reales.',
@@ -68,7 +69,8 @@ const SHARE_ASSETS = [
   {
     id: 'pub_02',
     title: 'Sistemas que atienden 24/7',
-    file: '/assets/campaigns/pub_02_sistemas_que_atienden.png',
+    file: R2_MEDIA_URLS.campaignSistemas,
+    fallback: '/assets/campaigns/pub_02_sistemas_que_atienden.png',
     downloadName: 'pub_02_sistemas_que_atienden.png',
     format: '4:5 Feed / Historia',
     caption: 'Gancho para negocios que pierden clientes escribiendo fuera de horario.',
@@ -76,7 +78,8 @@ const SHARE_ASSETS = [
   {
     id: 'pub_03',
     title: 'Diagnóstico $47',
-    file: '/assets/campaigns/pub_03_diagnostico_47.png',
+    file: R2_MEDIA_URLS.campaignDiagnostico,
+    fallback: '/assets/campaigns/pub_03_diagnostico_47.png',
     downloadName: 'pub_03_diagnostico_47.png',
     format: '4:5 Feed / Historia',
     caption: 'Puerta de entrada de bajo riesgo para quien no sabe por dónde empezar.',
@@ -223,7 +226,7 @@ export const ReferidosPage: React.FC<ReferidosPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* TABLA DE COMISIONES ("Por definir") */}
+      {/* TABLA DE COMISIONES (20–30% según producto) */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-b border-[#C8A45C]/15">
         <div className="text-center mb-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75] mb-2">
@@ -233,24 +236,24 @@ export const ReferidosPage: React.FC<ReferidosPageProps> = ({ onNavigate }) => {
             Comisión según producto
           </h2>
           <p className="text-sm text-[#C4BEB2] mt-2">
-            Los porcentajes exactos se publican aquí al finalizar el alta de cada producto en Hotmart.
+            Comisiones automáticas entre <strong className="text-[#DFBD75]">20% y 30% según producto</strong>, liquidadas directamente por Hotmart.
           </p>
         </div>
 
         <div className="surface-card-luxe border border-[#C8A45C]/30 rounded-[22px] overflow-hidden">
-          <div className="grid grid-cols-12 gap-2 px-5 py-3.5 bg-[#121212] border-b border-white/10 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8B2A6]">
-            <span className="col-span-6">Producto</span>
-            <span className="col-span-3 text-right">Precio público</span>
-            <span className="col-span-3 text-right">Comisión</span>
+          <div className="grid grid-cols-12 gap-2 px-4 sm:px-5 py-3.5 bg-[#121212] border-b border-white/10 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B8B2A6]">
+            <span className="col-span-5">Producto</span>
+            <span className="col-span-2 text-right">Precio</span>
+            <span className="col-span-5 text-right">Comisión (20–30%)</span>
           </div>
           {COMMISSION_ROWS.map((row) => (
             <div
               key={row.product}
-              className="grid grid-cols-12 gap-2 px-5 py-4 border-b last:border-b-0 border-white/10 items-center text-xs sm:text-sm"
+              className="grid grid-cols-12 gap-2 px-4 sm:px-5 py-4 border-b last:border-b-0 border-white/10 items-center text-xs sm:text-sm"
             >
-              <span className="col-span-6 font-display font-bold text-[#F5F0E8]">{row.product}</span>
-              <span className="col-span-3 text-right font-mono-num text-[#C4BEB2]">{row.price}</span>
-              <span className="col-span-3 text-right font-mono-num font-bold text-[#DFBD75]">
+              <span className="col-span-5 font-display font-bold text-[#F5F0E8]">{row.product}</span>
+              <span className="col-span-2 text-right font-mono-num text-[#C4BEB2]">{row.price}</span>
+              <span className="col-span-5 text-right font-mono-num font-bold text-[#DFBD75]">
                 {row.commission}
               </span>
             </div>
@@ -288,6 +291,11 @@ export const ReferidosPage: React.FC<ReferidosPageProps> = ({ onNavigate }) => {
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
+                  onError={(e) => {
+                    if (!e.currentTarget.src.endsWith(asset.fallback)) {
+                      e.currentTarget.src = asset.fallback;
+                    }
+                  }}
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">

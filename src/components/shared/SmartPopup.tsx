@@ -20,35 +20,19 @@ interface SmartPopupProps {
   onJumpToForm?: () => void;
 }
 
-const LEAK_DIAGNOSTICS: Record<
-  string,
-  { label: string; leak: string; fix: string; waText: string }
-> = {
-  redes: {
-    label: 'Instagram o TikTok',
-    leak: 'Tu perfil atrae miradas pero sin una página propia la mitad se va sin entender precio ni alcance.',
-    fix: 'Una landing directa filtra curiosos y lleva mensajes con intención real a tu WhatsApp.',
-    waText: 'Hola, hice la mini-auditoría en yuham.digital. Mi tráfico llega por Instagram/TikTok y quiero mi página de alta conversión ($199).',
-  },
-  whatsapp: {
-    label: 'Referidos y WhatsApp',
-    leak: 'Explicar lo mismo por chat a cada persona te consume horas y enfría cierres fuera de horario.',
-    fix: 'Con una página de ventas clara envías 1 solo enlace que responde dudas y confirma si califican.',
-    waText: 'Hola, hice la mini-auditoría en yuham.digital. Vendo por referidos/WhatsApp y quiero ahorrar tiempo con una página que filtre ($199).',
-  },
-  anuncios: {
-    label: 'Anuncios pagados',
-    leak: 'Mandar anuncios a un chat frío o a una web lenta encarece cada mensaje que pagas.',
-    fix: 'Una página rápida con píxel instalado reduce tu costo por conversación y mejora el cierre.',
-    waText: 'Hola, hice la mini-auditoría en yuham.digital. Invierto en anuncios y quiero una landing optimizada ($199).',
-  },
-  poco: {
-    label: 'Aún me llegan pocas visitas',
-    leak: 'Antes de pagar pauta necesitas un punto de llegada claro para no desperdiciar tu primer presupuesto.',
-    fix: 'Empieza con oferta + landing simple o revisa tu diagnóstico de 8 preguntas.',
-    waText: 'Hola, hice la mini-auditoría en yuham.digital. Quiero ordenar mi presencia con una página de ventas ($199).',
-  },
-};
+const CHECKLIST_199_TXT = `CHECKLIST: ¿QUÉ INCLUYE TU PÁGINA DE VENTAS POR $199 USD? (YUHAM.DIGITAL)
+========================================================================
+
+1. Diseño adaptado a tu marca y paleta oficial (primero móvil).
+2. Textos escritos para responder objeciones reales y guiar al cierre.
+3. Botón directo a WhatsApp con mensaje precargado según servicio/producto.
+4. Sección clara de servicios/productos + preguntas frecuentes.
+5. Estructura rápida (<3s de carga en móvil) lista para recibir anuncios.
+6. 1 ronda completa de ajustes incluida antes de publicar.
+7. Lista en días hábiles para empezar a captar mensajes calificados.
+
+¿Arrancamos con tu página? Escríbenos por WhatsApp: https://wa.me/573002810671?text=Hola%2C%20descargu%C3%A9%20el%20checklist%20de%20la%20p%C3%A1gina%20de%20%24199%20y%20quiero%20informaci%C3%B3n.
+`;
 
 export const SmartPopup: React.FC<SmartPopupProps> = ({
   variant,
@@ -58,7 +42,8 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
   onJumpToForm,
 }) => {
   const [open, setOpen] = useState(false);
-  const [selectedSource, setSelectedSource] = useState<string | null>(null);
+  const [checklistEmail, setChecklistEmail] = useState('');
+  const [checklistSent, setChecklistSent] = useState(false);
   const popupKey = `popup_${variant}`;
 
   const tryOpen = (triggerReason: string) => {
@@ -148,7 +133,23 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
     utmCampaign: 'sistema397',
   });
 
-  const activeLeak = selectedSource ? LEAK_DIAGNOSTICS[selectedSource] : null;
+  const triggerChecklistDownload = () => {
+    const blob = new Blob([CHECKLIST_199_TXT], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'checklist-pagina-ventas-199-yuham.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleChecklistSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!checklistEmail.trim()) return;
+    setChecklistSent(true);
+    triggerChecklistDownload();
+    void trackAttributionEvent('cta_click', 'popup_landing_checklist_199', 'landing');
+  };
 
   return (
     <div
@@ -192,11 +193,7 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
 
             <div className="space-y-2.5 pt-2">
               <a
-                href={buildWhatsAppUrl(
-                  'Quiero el Sistema de $397',
-                  undefined,
-                  'utm_source=popup&utm_medium=whatsapp',
-                )}
+                href={buildWhatsAppUrl('Quiero el Sistema de $397')}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -233,47 +230,45 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
           <div className="space-y-4">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#DFBD75] pr-8">
               <Sparkles className="w-3.5 h-3.5" />
-              Mini-Auditoría de Fuga (15 seg)
+              Checklist gratis · Página ${OFFER_PRICING.landingLaunch}
             </div>
-            {!activeLeak ? (
-              <>
+            {!checklistSent ? (
+              <form onSubmit={handleChecklistSubmit} className="space-y-3.5">
                 <h3 className="font-display font-extrabold text-xl text-[#F5F0E8] leading-snug pr-6">
-                  Antes de irte: ¿de dónde te llegan más clientes hoy?
+                  ¿Qué incluye tu página por ${OFFER_PRICING.landingLaunch}? Descarga el checklist gratis
                 </h3>
                 <p className="text-xs text-[#B8B2A6]">
-                  Toca una opción y te digo dónde se te están escapando cierres antes del chat.
+                  Deja tu correo y se descarga al instante la lista completa de entregables y verificación previa.
                 </p>
-                <div className="grid grid-cols-1 gap-2 pt-1">
-                  {Object.entries(LEAK_DIAGNOSTICS).map(([key, item]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => {
-                        setSelectedSource(key);
-                        void trackAttributionEvent('cta_click', `popup_landing_leak_${key}`, 'landing');
-                      }}
-                      className="w-full text-left px-4 py-3 rounded-xl bg-[#1F1F1F] hover:bg-[#292319] border border-[#C8A45C]/25 hover:border-[#C8A45C]/70 text-sm font-display font-bold text-[#F5F0E8] flex items-center justify-between transition cursor-pointer"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-4 h-4 text-[#DFBD75]" />
-                    </button>
-                  ))}
-                </div>
-              </>
+                <input
+                  type="email"
+                  required
+                  value={checklistEmail}
+                  onChange={(e) => setChecklistEmail(e.target.value)}
+                  placeholder="tu@correo.com"
+                  className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/35 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <button
+                  type="submit"
+                  className="btn-gold-shimmer w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  Descargar checklist gratis
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
             ) : (
-              <>
+              <div className="space-y-3.5">
                 <h3 className="font-display font-extrabold text-lg text-[#F5F0E8] leading-snug pr-6">
-                  Tu fuga principal en {activeLeak.label}:
+                  Listo, tu checklist ya se descargó
                 </h3>
-                <div className="rounded-xl bg-[#121212] border border-[#FF7D5C]/35 p-3.5 text-xs sm:text-sm text-[#F5F0E8] leading-relaxed">
-                  {activeLeak.leak}
-                </div>
-                <p className="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed">
-                  <strong className="text-[#DFBD75]">Solución rápida:</strong> {activeLeak.fix}
+                <p className="text-xs text-[#C4BEB2] leading-relaxed">
+                  Si prefieres revisar cómo quedaría aplicada a tu negocio, escríbenos o revisa nuestros casos de uso.
                 </p>
                 <div className="space-y-2 pt-1">
                   <a
-                    href={buildWhatsAppUrl(activeLeak.waText)}
+                    href={buildWhatsAppUrl(
+                      `Hola, descargué el checklist de la página de $${OFFER_PRICING.landingLaunch} y quiero evaluar mi proyecto.`,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
@@ -283,7 +278,7 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
                     }}
                     className="btn-gold-shimmer w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2"
                   >
-                    Quiero cerrar esta fuga (${OFFER_PRICING.landingLaunch})
+                    Hablar por WhatsApp (${OFFER_PRICING.landingLaunch})
                     <ArrowRight className="w-4 h-4" />
                   </a>
                   <button
@@ -294,12 +289,12 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
                       onNavigate?.('demo');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="w-full py-2.5 text-xs font-semibold text-[#C4BEB2] hover:text-[#F5F0E8] cursor-pointer"
+                    className="w-full py-2 text-xs font-semibold text-[#C4BEB2] hover:text-[#F5F0E8] cursor-pointer"
                   >
-                    Ver ejemplos reales primero
+                    Ver casos de uso primero
                   </button>
                 </div>
-              </>
+              </div>
             )}
           </div>
         )}

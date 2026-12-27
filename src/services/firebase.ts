@@ -521,7 +521,7 @@ export async function submitPublicDiagnosis(
   let cloudSaved = false;
 
   const metaEnv = (import.meta as unknown as { env?: Record<string, string | undefined> })?.env;
-  const apiUrl = (metaEnv?.VITE_DIAGNOSTICO_API_URL || '').trim();
+  const apiUrl = (metaEnv?.VITE_DIAGNOSTICO_API_URL || '/api/diagnostico').trim();
 
   if (apiUrl) {
     try {

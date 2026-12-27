@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Copy,
   CreditCard,
   Download,
@@ -20,6 +21,7 @@ import {
   HOTMART_47_URL,
   OFFER_PRICING,
   PANEL_NAME,
+  R2_MEDIA_URLS,
 } from '../constants/brand';
 import { submitPublicDiagnosis, trackAttributionEvent } from '../services/firebase';
 import type {
@@ -36,6 +38,7 @@ import {
   getToolsForBusinessType,
 } from '../utils/diagnosisEngine';
 import { SmartPopup } from './shared/SmartPopup';
+import { LandingTrustBlock } from './shared/TrustAndTeamSections';
 
 interface DiagnosticoPageProps {
   onOpenPanelWithDiagnosis: (payload: DiagnosisPayload) => void;
@@ -77,8 +80,7 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
   const [resultPayload, setResultPayload] = useState<DiagnosisPayload | null>(null);
   const [diagnosisId, setDiagnosisId] = useState<string>('');
   const [copiedSummary, setCopiedSummary] = useState(false);
-  const [copiedId, setCopiedId] = useState(false);
-  const [hotmartPendingNotice, setHotmartPendingNotice] = useState(false);
+  const [openFindingIdx, setOpenFindingIdx] = useState<number | null>(0);
 
   const currentQuestion = DIAGNOSIS_QUESTIONS[stepIndex];
   const progressPct = Math.round(((stepIndex + 1) / DIAGNOSIS_QUESTIONS.length) * 100);
@@ -182,18 +184,6 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
     }
   };
 
-  const handleCopyId = async () => {
-    const idToCopy = diagnosisId || resultPayload?.diagnosisId;
-    if (!idToCopy) return;
-    try {
-      await navigator.clipboard.writeText(idToCopy);
-      setCopiedId(true);
-      setTimeout(() => setCopiedId(false), 2000);
-    } catch {
-      setCopiedId(false);
-    }
-  };
-
   const startQuiz = () => {
     void trackAttributionEvent('cta_click', 'diagnostico_inicio', 'diagnostico');
     setStepIndex(0);
@@ -225,11 +215,10 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                 {DIAG_NAME} · 8 Preguntas Concretas
               </p>
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#F5F0E8] leading-[1.12] mb-5">
-                Descubre qué te falta en lo digital y qué{' '}
-                <span className="font-serif-accent text-[#C8A45C]">NO</span> debes gastar todavía
+                ¿Qué le falta a <span className="font-serif-accent text-[#C8A45C]">TU</span> negocio en lo digital?
               </h1>
               <p className="text-base sm:text-lg text-[#B8B2A6] max-w-xl mx-auto mb-8">
-                8 preguntas. 2 minutos. Al terminar recibes 3 hallazgos adaptados a tu negocio, herramientas simples para ejecutarlo tú mismo (o delegarlo), tu ruta prioritaria y un informe listo para guardar en PDF.
+                8 preguntas, 2 minutos, 3 hallazgos adaptados + PDF.
               </p>
 
               <div className="grid grid-cols-3 gap-4 max-w-md mx-auto py-5 mb-8 border-y border-[#C8A45C]/20 text-center">
@@ -283,7 +272,7 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                   1 ruta clara: qué va primero
                 </h2>
                 <p className="text-xs text-[#B8B2A6] leading-relaxed">
-                  Recibes un ID único de seguimiento vinculado a tu informe completo (${OFFER_PRICING.diagnosticoLaunch} USD) y descarga directa en PDF.
+                  Al terminar recibes tu <strong className="text-[#F5F0E8]">Plan de Acción</strong> completo (${OFFER_PRICING.diagnosticoLaunch} USD) dentro de <strong className="text-[#F5F0E8]">{PANEL_NAME}</strong> y descarga directa en PDF.
                 </p>
               </div>
             </div>
@@ -555,13 +544,8 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               Listo. Tu diagnóstico se está preparando
             </h2>
             <p className="text-sm text-[#B8B2A6]">
-              Generando tu ID único y cruzando tus 8 respuestas con los pilares de mayor impacto para tu negocio.
+              Cruzando tus 8 respuestas para armar tus 3 hallazgos adaptados y tu Plan de Acción.
             </p>
-            {diagnosisId && (
-              <p className="font-mono-num text-xs text-[#DFBD75]">
-                ID asignado: {diagnosisId}
-              </p>
-            )}
           </section>
         )}
 
@@ -573,19 +557,8 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8A45C]">
-                    Listo · Eje Crítico: {activeAxis.name}
+                    Diagnóstico Digital · Eje Crítico: {activeAxis.name}
                   </span>
-                  {diagnosisId && (
-                    <button
-                      type="button"
-                      onClick={() => void handleCopyId()}
-                      title="Copiar ID de diagnóstico"
-                      className="no-print inline-flex items-center gap-1.5 text-[11px] font-mono-num bg-[#0D0D0D] border border-[#C8A45C]/40 text-[#DFBD75] px-2.5 py-1 rounded-lg cursor-pointer"
-                    >
-                      <span>ID: {diagnosisId}</span>
-                      {copiedId ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                    </button>
-                  )}
                 </div>
 
                 <div className="no-print flex flex-wrap items-center gap-2">
@@ -635,83 +608,106 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               </p>
               <p className="text-sm text-[#FF7D5C] mb-6">{activeAxis.costOfInaction}</p>
 
-              {/* 3 HALLAZGOS CONCRETOS CON DIY + HERRAMIENTAS IA + SERVICIO YUHAM */}
-              <div className="space-y-4">
+              {/* 3 HALLAZGOS DESPLEGABLES: QUÉ es · POR QUÉ importa · CÓMO se arregla */}
+              <div className="space-y-3">
                 <h2 className="font-display font-extrabold text-lg sm:text-xl text-[#F5F0E8]">
-                  Tus 3 hallazgos concretos y cómo resolver cada uno
+                  Tus 3 hallazgos adaptados (toca cada tarjeta para abrir)
                 </h2>
 
-                {(resultPayload.findings || []).map((item, idx) => (
-                  <article
-                    key={item.id}
-                    className="rounded-2xl bg-[#121212] border border-[#C8A45C]/25 p-5 sm:p-6 space-y-4 print-card"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
-                        Hallazgo 0{idx + 1} · Pilar {item.pillarNumber}: {item.pillarTitle}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-lg text-[#F5F0E8] leading-snug">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-sm text-[#C4BEB2] leading-relaxed">{item.finding}</p>
-
-                    <div className="rounded-xl bg-[#191919] border border-white/10 p-4 text-sm text-[#F5F0E8]">
-                      <strong className="text-[#DFBD75]">Recomendación directa:</strong>{' '}
-                      {item.recommendation}
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-4">
-                      {/* Opción DIY */}
-                      <div className="rounded-xl bg-[#171717] border border-white/10 p-4 space-y-2">
-                        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5F0E8]">
-                          <Wrench className="w-3.5 h-3.5 text-[#DFBD75]" />
-                          Hazlo tú (DIY + herramientas simples)
-                        </p>
-                        <p className="text-xs text-[#C4BEB2] leading-relaxed">{item.diySteps}</p>
-                        <ul className="space-y-1 pt-1">
-                          {item.aiTools.map((tool) => (
-                            <li key={tool} className="text-xs text-[#F5F0E8] flex items-start gap-2">
-                              <Check className="w-3.5 h-3.5 text-[#DFBD75] shrink-0 mt-0.5" />
-                              <span>{tool}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Opción Hecho por YUHAM */}
-                      <div className="rounded-xl bg-[#1B1710] border border-[#C8A45C]/40 p-4 flex flex-col justify-between gap-3">
-                        <div className="space-y-1.5">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
-                            <Sparkles className="w-3.5 h-3.5" />
-                            Lo hacemos por ti
-                          </p>
-                          <p className="text-sm font-display font-bold text-[#F5F0E8]">
-                            {item.yuhamServiceLabel}
-                          </p>
-                          <p className="font-mono-num text-sm font-bold text-[#C8A45C]">
-                            {item.yuhamPriceLabel}
-                          </p>
+                {(resultPayload.findings || []).map((item, idx) => {
+                  const isOpen = openFindingIdx === idx;
+                  return (
+                    <article
+                      key={item.id}
+                      className="rounded-2xl bg-[#121212] border border-[#C8A45C]/30 overflow-hidden print-card"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFindingIdx(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+                      >
+                        <div className="min-w-0">
+                          <span className="font-mono-num text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75] block mb-1">
+                            Hallazgo 0{idx + 1} · Pilar {item.pillarNumber}: {item.pillarTitle}
+                          </span>
+                          <h3 className="font-display font-bold text-base sm:text-lg text-[#F5F0E8] leading-snug">
+                            {item.title}
+                          </h3>
                         </div>
-                        {onNavigate && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onNavigate(item.yuhamRoute);
-                              window.scrollTo({ top: 0, behavior: 'smooth' });
-                            }}
-                            className="no-print text-left text-xs font-display font-bold text-[#DFBD75] hover:underline cursor-pointer inline-flex items-center gap-1"
-                          >
-                            Ver detalles de esta opción
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                        <ChevronDown
+                          className={`no-print w-5 h-5 text-[#DFBD75] shrink-0 transition-transform ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+
+                      {isOpen && (
+                        <div className="px-5 pb-5 pt-3 border-t border-white/10 space-y-4">
+                          <div className="space-y-2.5 text-sm">
+                            <p className="text-[#E8E2D6] leading-relaxed">
+                              <strong className="text-[#DFBD75]">QUÉ es:</strong> {item.finding}
+                            </p>
+                            <p className="text-[#E8E2D6] leading-relaxed">
+                              <strong className="text-[#FF7D5C]">POR QUÉ importa:</strong>{' '}
+                              {item.whyItMatters || activeAxis.costOfInaction}
+                            </p>
+                            <p className="text-[#E8E2D6] leading-relaxed">
+                              <strong className="text-[#DFBD75]">CÓMO se arregla:</strong>{' '}
+                              {item.recommendation}
+                            </p>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div className="rounded-xl bg-[#171717] border border-white/10 p-4 space-y-2">
+                              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F5F0E8]">
+                                <Wrench className="w-3.5 h-3.5 text-[#DFBD75]" />
+                                Pasos + herramienta simple
+                              </p>
+                              <p className="text-xs text-[#C4BEB2] leading-relaxed">{item.diySteps}</p>
+                              <ul className="space-y-1 pt-1">
+                                {item.aiTools.map((tool) => (
+                                  <li key={tool} className="text-xs text-[#F5F0E8] flex items-start gap-2">
+                                    <Check className="w-3.5 h-3.5 text-[#DFBD75] shrink-0 mt-0.5" />
+                                    <span>{tool}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className="rounded-xl bg-[#1B1710] border border-[#C8A45C]/40 p-4 flex flex-col justify-between gap-3">
+                              <div className="space-y-1.5">
+                                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
+                                  <Sparkles className="w-3.5 h-3.5" />
+                                  Lo hacemos por ti
+                                </p>
+                                <p className="text-sm font-display font-bold text-[#F5F0E8]">
+                                  {item.yuhamServiceLabel}
+                                </p>
+                                <p className="font-mono-num text-sm font-bold text-[#C8A45C]">
+                                  {item.yuhamPriceLabel}
+                                </p>
+                              </div>
+                              {onNavigate && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onNavigate(item.yuhamRoute);
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                  }}
+                                  className="no-print text-left text-xs font-display font-bold text-[#DFBD75] hover:underline cursor-pointer inline-flex items-center gap-1"
+                                >
+                                  Ver detalles de esta opción
+                                  <ArrowRight className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
 
               {/* RUTA SUGERIDA: QUÉ VA PRIMERO */}
@@ -768,24 +764,24 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                     Herramientas sugeridas: {recommendedTools.join(' · ')}
                   </p>
                 </div>
-                <span className="font-mono-num text-xs text-[#DFBD75] shrink-0">
-                  ID: {diagnosisId || resultPayload.diagnosisId}
-                </span>
+                <p className="text-xs text-[#B8B2A6]">
+                  Plan de Acción listo para abrir dentro de {PANEL_NAME}
+                </p>
               </div>
             </section>
 
-            {/* BLOQUE DE PAGO HOTMART $47 CON ?checkout_referer=<ID> */}
+            {/* BLOQUE DE PAGO DIRECTO HOTMART $47 (el ID viaja interno en ?checkout_referer=) */}
             <section className="no-print bg-[#1F1F1F] border border-[#C8A45C] rounded-[24px] p-6 sm:p-10 shadow-[0_0_50px_rgba(200,164,92,0.14)]">
               <div className="grid md:grid-cols-12 gap-8 items-center">
                 <div className="md:col-span-7">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C8A45C] mb-2">
-                    {DIAG_NAME} Completo + Entrega Personalizada + {PANEL_NAME}
+                    {DIAG_NAME} + Plan de Acción + {PANEL_NAME}
                   </p>
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8] mb-3">
-                    ¿Quieres el diagnóstico profundo + plan de 30 días guiado?
+                    Listo. Tu diagnóstico se está preparando
                   </h2>
                   <p className="text-sm text-[#B8B2A6] mb-5 leading-relaxed">
-                    Tu ID <strong className="font-mono-num text-[#DFBD75]">{diagnosisId}</strong> ya quedó vinculado a tus respuestas para preparar tu informe completo y activar tu acceso a <strong className="text-[#F5F0E8]">{PANEL_NAME}</strong>.
+                    Tus respuestas ya quedaron registradas automáticamente para entregarte tu <strong className="text-[#F5F0E8]">Plan de Acción</strong> en PDF y activar tus 30 días guiados dentro de <strong className="text-[#F5F0E8]">{PANEL_NAME}</strong>.
                   </p>
 
                   <div className="flex flex-wrap items-baseline gap-3 mb-3">
@@ -796,48 +792,34 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       ${OFFER_PRICING.diagnosticoLaunch}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#E85D3A]">
-                      USD · Precio de lanzamiento
+                      USD · Pago único en Hotmart
                     </span>
                   </div>
 
                   <p className="flex items-start gap-2 text-xs text-[#B8B2A6] mb-6">
                     <ShieldCheck className="w-4 h-4 text-[#C8A45C] shrink-0 mt-0.5" />
                     <span>
-                      Garantía de claridad: si tu entrega completa no te da una ruta concreta y ejecutable para tu negocio, te devolvemos el 100% de tu pago.
+                      Sin tarjeta recurrente. Garantía de claridad: si tu entrega no te da una ruta concreta y ejecutable para tu negocio, te devolvemos el 100%.
                     </span>
                   </p>
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-                    {hotmart47Url ? (
-                      <a
-                        href={hotmart47Url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() =>
-                          void trackAttributionEvent('cta_click', 'diagnostico_hotmart_47', 'diagnostico')
-                        }
-                        className="btn-gold-shimmer min-h-[48px] px-6 py-3.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2"
-                      >
-                        <CreditCard className="w-4 h-4" />
-                        Pagar ${OFFER_PRICING.diagnosticoLaunch} en Hotmart
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void trackAttributionEvent('cta_click', 'diagnostico_hotmart_47', 'diagnostico');
-                          setHotmartPendingNotice(true);
-                        }}
-                        className="btn-gold-shimmer min-h-[48px] px-6 py-3.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
-                      >
-                        <CreditCard className="w-4 h-4" />
-                        Desbloquear versión completa (${OFFER_PRICING.diagnosticoLaunch})
-                      </button>
-                    )}
+                    <a
+                      href={hotmart47Url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        void trackAttributionEvent('cta_click', 'diagnostico_hotmart_47', 'diagnostico')
+                      }
+                      className="btn-gold-shimmer min-h-[48px] px-6 py-3.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2"
+                    >
+                      <CreditCard className="w-4 h-4" />
+                      Pagar ${OFFER_PRICING.diagnosticoLaunch} en Hotmart
+                    </a>
 
                     <a
                       href={buildWhatsAppUrl(
-                        `Hola, completé mi diagnóstico en YUHAM.DIGITAL. Mi ID es ${diagnosisId} (${resultPayload.businessName}, eje: ${activeAxis.name}). Quiero avanzar con el plan completo de $${OFFER_PRICING.diagnosticoLaunch}.`,
+                        `Hola, completé mi ${DIAG_NAME} (${resultPayload.businessName}, eje: ${activeAxis.name}). Quiero avanzar con mi Plan de Acción de $${OFFER_PRICING.diagnosticoLaunch}.`,
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -846,28 +828,26 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       }
                       className="min-h-[48px] px-5 py-3.5 rounded-xl bg-[#161616] hover:bg-[#242424] border border-[#C8A45C]/45 text-[#F5F0E8] font-display font-bold text-sm inline-flex items-center justify-center gap-2 transition"
                     >
-                      Enviar ID por WhatsApp
+                      Consultar por WhatsApp
                       <ArrowRight className="w-4 h-4 text-[#DFBD75]" />
                     </a>
                   </div>
-
-                  {hotmartPendingNotice && !hotmart47Url && (
-                    <div className="mt-3 rounded-xl bg-[#161411] border border-[#C8A45C]/40 px-4 py-3 text-xs text-[#F5F0E8]">
-                      El enlace automático de Hotmart para ${OFFER_PRICING.diagnosticoLaunch} está pendiente de activación. Usa el botón de WhatsApp con tu ID <strong className="font-mono-num text-[#DFBD75]">{diagnosisId}</strong> y te enviamos tu link de pago al instante.
-                    </div>
-                  )}
                 </div>
 
                 <div className="md:col-span-5 space-y-3">
                   <div className="bg-[#161616] border border-[#C8A45C]/30 rounded-2xl p-5 space-y-3">
-                    <div className="flex items-center justify-between text-xs font-mono-num text-[#DFBD75]">
-                      <span>TU RESUMEN GUARDADO</span>
-                      <span>{diagnosisId.slice(0, 12)}</span>
-                    </div>
+                    <p className="text-xs font-mono-num text-[#DFBD75]">
+                      PLAN DE ACCIÓN EN {PANEL_NAME.toUpperCase()}
+                    </p>
                     <img
-                      src="/assets/campaigns/pub_03_diagnostico_47.png"
+                      src={R2_MEDIA_URLS.campaignDiagnostico}
                       alt={`Vista del ${DIAG_NAME}`}
                       className="w-full h-44 object-cover object-top rounded-xl border border-white/10"
+                      onError={(e) => {
+                        if (!e.currentTarget.src.endsWith('/assets/campaigns/pub_03_diagnostico_47.png')) {
+                          e.currentTarget.src = '/assets/campaigns/pub_03_diagnostico_47.png';
+                        }
+                      }}
                     />
                     <button
                       type="button"
@@ -887,6 +867,9 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
           </div>
         )}
       </div>
+
+      {/* Bloque de confianza compartido */}
+      <LandingTrustBlock onNavigate={onNavigate} />
 
       {/* Popup a 60% de scroll en la vista inicial (nunca sobre el resultado) */}
       <SmartPopup

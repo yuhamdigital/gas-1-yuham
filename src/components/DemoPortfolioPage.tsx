@@ -10,6 +10,7 @@ import {
   Table2,
   X,
 } from 'lucide-react';
+import { DELIVERED_PROJECTS } from '../constants/brand';
 import {
   CUSTOM_SYSTEM_SHOWCASES,
   PORTFOLIO_DEMOS,
@@ -23,6 +24,11 @@ import {
   RealCasesSection,
   RevealBlock,
 } from './shared/SectionEnhancements';
+import {
+  AiContentZoaSection,
+  ExperienceSectorsBlock,
+  TeamSection,
+} from './shared/TrustAndTeamSections';
 
 interface DemoPreviewModalProps {
   demo: PortfolioDemo | null;
@@ -267,14 +273,14 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-[#C8A45C]/15">
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75] mb-2">
-            Portafolio real · 12 Landings + 3 Sistemas en Video
+            Casos de uso · Proyectos entregados &amp; Demos
           </p>
           <h1 className="font-display font-extrabold text-[28px] sm:text-5xl text-[#F5F0E8] mb-3 leading-[1.12]">
-            Así luce cada negocio con arquitectura de{' '}
-            <span className="font-serif-accent text-[#DFBD75]">conversión</span>
+            Casos de uso reales y{' '}
+            <span className="font-serif-accent text-[#DFBD75]">demos</span> por sector
           </h1>
           <p className="text-sm sm:text-base text-[#C4BEB2]">
-            Haz clic en cualquier categoría para filtrar al instante y presiona <strong className="text-[#F5F0E8]">Previsualizar</strong> en la tarjeta que quieras inspeccionar sin salir de aquí.
+            Separamos con total transparencia los <strong className="text-[#F5F0E8]">Proyectos entregados</strong> de nuestras <strong className="text-[#F5F0E8]">Demos / maquetas</strong> interactivas.
           </p>
         </div>
 
@@ -289,6 +295,64 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
         >
           Ver todo ({PORTFOLIO_DEMOS.length + CUSTOM_SYSTEM_SHOWCASES.length})
         </button>
+      </div>
+
+      {/* 1. PROYECTOS ENTREGADOS (REALES, PRIMERO) */}
+      <section aria-label="Proyectos entregados" className="mb-14">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75] mb-1">
+              01 · Reales (sin nombres de clientes)
+            </p>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8]">
+              Proyectos entregados
+            </h2>
+          </div>
+          <span className="text-xs text-[#B8B2A6]">Formato: rubro · qué se hizo · resultado</span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          {DELIVERED_PROJECTS.map((proj) => (
+            <article
+              key={proj.id}
+              className="surface-card-luxe card-glow-hover border border-[#C8A45C]/40 rounded-[20px] overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <div className="aspect-[16/10] bg-[#121212] overflow-hidden border-b border-white/10">
+                  <img
+                    src={proj.image}
+                    alt={`${proj.sector} — ${proj.deliverable}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-5 space-y-2">
+                  <p className="font-mono-num text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBD75]">
+                    {proj.sector}
+                  </p>
+                  <h3 className="font-display font-bold text-base text-[#F5F0E8] leading-snug">
+                    {proj.deliverable}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed">{proj.result}</p>
+                </div>
+              </div>
+              <div className="px-5 pb-4 pt-2 border-t border-white/8 text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBD75]">
+                {proj.tag}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Heading for section 2: DEMOS */}
+      <div className="mb-5 pt-4 border-t border-[#C8A45C]/15">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8B2A6] mb-1">
+          02 · Etiquetadas como demo / maqueta
+        </p>
+        <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8]">
+          Demos
+        </h2>
       </div>
 
       {/* Selector Interactivo de 3 Categorías con Hover Visual Swap + Glow */}
@@ -541,7 +605,7 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs mb-3">
                       <span className="font-mono-num font-bold text-[#DFBD75] shrink-0">
-                        Ejemplo #{String(demo.number).padStart(2, '0')}
+                        Demo/maqueta #{String(demo.number).padStart(2, '0')}
                       </span>
                       <span className="text-[#B8B2A6] text-right">{demo.styleLabel}</span>
                     </div>
@@ -680,6 +744,11 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
           </RevealBlock>
         </section>
       )}
+
+      {/* Equipo + 6+ Sectores + Contenido con IA (ZOA) */}
+      <TeamSection />
+      <ExperienceSectorsBlock />
+      <AiContentZoaSection />
 
       {/* Casos reales anonimizados */}
       <div className="mt-10">

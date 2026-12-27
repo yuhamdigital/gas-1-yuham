@@ -74,10 +74,31 @@ function readEnvStr(key: string, fallback: string = ''): string {
   return fallback;
 }
 
-// Enlaces de checkout Hotmart — se activan al configurar las variables VITE_HOTMART_* en Netlify
+// Enlaces oficiales Hotmart
+// $47 Diagnóstico Digital (confirmado)
+export const HOTMART_47_SALES_URL = 'https://go.hotmart.com/S109139788P';
+export const HOTMART_47_URL = readEnvStr(
+  'VITE_HOTMART_47_URL',
+  'https://pay.hotmart.com/S109139788P',
+);
+
+// $397 Sistema Completo — PENDIENTE DE APROBACIÓN: actualizar en 1 línea aquí cuando Hotmart apruebe el producto
 export const HOTMART_397_URL = readEnvStr('VITE_HOTMART_397_URL', '');
-export const HOTMART_47_URL = readEnvStr('VITE_HOTMART_47_URL', '');
-export const DIAGNOSTICO_API_URL = readEnvStr('VITE_DIAGNOSTICO_API_URL', '');
+
+// API interna de Diagnóstico Digital (Netlify Function /api/diagnostico o variable externa)
+export const DIAGNOSTICO_API_URL = readEnvStr('VITE_DIAGNOSTICO_API_URL', '/api/diagnostico');
+
+// Activos verificados en Cloudflare R2 (con respaldo local cuando aplica)
+export const R2_MEDIA_URLS = {
+  vslSistema397: 'https://assets.yuham.digital/assets/assets-web/sistema-397/vsl-sistema-captacion-397-16x9.mp4',
+  vslSistema397LocalFallback: '/assets/videos/vsl-sistema-captacion-397-16x9.mp4',
+  vslSistema397Poster: '/assets/videos/vsl-sistema-397-poster.jpg',
+  fotoYuham: 'https://assets.yuham.digital/assets/assets-web/Foto%20Perfil%20Yuham.jpeg',
+  fotoJuan: 'https://assets.yuham.digital/assets/assets-web/Foto%20Perfil%20Juan.jpg',
+  campaignPaginas: 'https://assets.yuham.digital/assets/assets-web/pub_01_paginas_que_cierran.png',
+  campaignSistemas: 'https://assets.yuham.digital/assets/assets-web/pub_02_sistemas_que_atienden.png',
+  campaignDiagnostico: 'https://assets.yuham.digital/assets/assets-web/pub_03_diagnostico_47.png',
+} as const;
 
 export function buildHotmartCheckoutUrl(
   baseUrl: string,
@@ -141,29 +162,122 @@ export const SOCIAL_NETWORKS: SocialNetworkLink[] = [
     : []),
 ];
 
+export const TEAM_ORIGIN_LINE =
+  'Ambos de Venezuela, vivimos en Colombia, y hemos trabajado con empresas de varios países.';
+
 export const TEAM_MEMBERS = [
   {
     id: 'yuham',
     name: 'Yuham',
-    role: 'Growth Marketing, Media Buying & Conversión',
-    avatar: '/assets/avatars/avatar-presenting.png',
-    bio: 'Especialista en estrategia digital, estructura de ofertas, guiones de contenido, embudos de conversión y campañas pagadas en Meta y TikTok pensadas para generar mensajes y ventas medibles.',
+    role: 'Marketing Digital, Ventas & Contenido con IA',
+    avatar: R2_MEDIA_URLS.fotoYuham,
+    avatarFallback: '/assets/avatars/avatar-presenting.png',
+    bio: 'Estrategia comercial, ventas directas y producción de contenido con IA orientado a generar mensajes y cierres medibles.',
     highlights: [
-      'Arquitectura de páginas y embudos enfocados en cierre',
-      'Gestión de pauta en Meta Ads & TikTok Ads orientada a retorno',
-      'Sistemas de contenido diario y seguimiento comercial por WhatsApp',
+      '6+ sectores reales dirigiendo marketing, contenido y conversión',
+      'Campañas en Meta Ads y TikTok Ads enfocadas en conversaciones reales',
+      'Producción ágil de piezas comerciales y guiones de alto impacto con IA',
     ],
   },
   {
     id: 'juan',
     name: 'Juan',
-    role: 'Ingeniero en Sistemas & Arquitectura de Software',
-    avatar: '/assets/avatars/avatar-ed-blindaje.png',
-    bio: 'Ingeniero en sistemas con más de 10 años construyendo software administrativo, integraciones en la nube y plataformas operativas para empresas reales en más de 10 países.',
+    role: 'Ingeniero en Sistemas · 12+ años de experiencia',
+    avatar: R2_MEDIA_URLS.fotoJuan,
+    avatarFallback: '/assets/avatars/avatar-ed-blindaje.png',
+    bio: 'Desde páginas sencillas hasta sistemas completos a medida. Actualmente construye una plataforma de red social empresarial propia.',
     highlights: [
-      '+10 años de experiencia en ingeniería de software y bases de datos',
-      'Despliegues reales operando en más de 10 países',
-      'Integraciones API, seguridad por roles y sistemas a medida sin fricción',
+      '12+ años construyendo software, integraciones y sistemas para empresas',
+      'Despliegues desde landings rápidas hasta CRMs y plataformas completas',
+      'Construcción activa de una plataforma de red social empresarial propia',
     ],
   },
+] as const;
+
+export const EXPERIENCE_SECTORS_6 = [
+  'E-commerce & IA',
+  'Marketing en sector funerario (dirección nacional, web WordPress, Meta Ads)',
+  'Servicios B2B térmico industrial',
+  'Community Management en construcción de vivienda',
+  'Marketing Digital en redes de mercadeo (email, webinars, métricas)',
+  'Ventas en agencia de marketing (SMS/WhatsApp masivos, CRM)',
+] as const;
+
+export const DELIVERED_PROJECTS = [
+  {
+    id: 'delivered-repuestos',
+    sector: 'Repuestos Industriales',
+    deliverable: 'Landing enfocada en catálogo técnico y cotización directa',
+    result: 'Ordenó solicitudes por pieza, aplicación y cantidad directo hacia WhatsApp.',
+    image: '/src/assets/images/case_repuestos_industriales_1796557025140.jpg',
+    tag: 'Proyecto entregado',
+  },
+  {
+    id: 'delivered-saas-inventarios',
+    sector: 'Inventarios y Ventas SaaS',
+    deliverable: 'Sistema de inventarios, caja y control de ventas en la nube',
+    result: 'Centralizó stock diario, cierres y trazabilidad comercial en un solo tablero.',
+    image: '/src/assets/images/sys_tiendas_retail_1796502194537.jpg',
+    tag: 'Proyecto entregado',
+  },
+  {
+    id: 'delivered-crms',
+    sector: 'Inmobiliaria, Repuestos e Inventarios',
+    deliverable: 'CRMs a medida adaptados al embudo de cada industria',
+    result: 'Unificó seguimiento de prospectos, cotizaciones y estado operativo por equipo.',
+    image: '/src/assets/images/sys_profesionales_b2b_1796502196690.jpg',
+    tag: 'Proyecto entregado',
+  },
+] as const;
+
+export const ZOA_VIDEOS = [
+  {
+    id: 'zoa-impact-1',
+    title: 'Perfume "Esencia"',
+    category: 'Impact Ads',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/1.%20impact_ads_1.mp4',
+    accent: 'Spot vertical de producto premium',
+  },
+  {
+    id: 'zoa-impact-2',
+    title: 'Chaqueta "Gecko Rave"',
+    category: 'Impact Ads',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/2.%20impact_ads_2.mp4',
+    accent: 'Ritmo rápido para moda y e-commerce',
+  },
+  {
+    id: 'zoa-impact-3',
+    title: 'Servicios SR — Calefones',
+    category: 'Impact Ads',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/3.%20impact_ads_3.mp4',
+    accent: 'Anuncio directo para servicio técnico local',
+  },
+  {
+    id: 'zoa-cinemapro',
+    title: 'Apex-G — Cinema Pro',
+    category: 'Cinema Pro',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/4.%20cinemapro_zoa.mp4',
+    accent: 'Dirección cinematográfica y alto contraste',
+  },
+  {
+    id: 'zoa-ugc',
+    title: 'Zoa Skin — UGC',
+    category: 'UGC',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/5.%20zoa_ugc.mp4',
+    accent: 'Formato cercano tipo creador para redes',
+  },
+  {
+    id: 'zoa-visualizers',
+    title: 'Neon Singularity — Visualizers',
+    category: 'Visualizers',
+    url: 'https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/6.%20visualizers_teaser.mp4',
+    accent: 'Pieza audiovisual de alto impacto visual',
+  },
+] as const;
+
+export const ZOA_PLANS = [
+  { id: 'impact', name: 'IMPACT ADS', price: 'desde $29.99', detail: 'Anuncios cortos listos para Meta y TikTok' },
+  { id: 'ugc', name: 'UGC', price: '$49.99', detail: 'Pieza cercana estilo creador enfocada en venta' },
+  { id: 'cinema', name: 'CINEMA PRO', price: '$79.99', detail: 'Acabado cinematográfico de marca y producto' },
+  { id: 'visualizers', name: 'VISUALIZERS', price: '$69.99', detail: 'Teasers y visuales rítmicos de alto impacto' },
 ] as const;

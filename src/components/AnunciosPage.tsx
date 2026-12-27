@@ -19,6 +19,7 @@ import {
   MotivationalQuoteBanner,
   RevealBlock,
 } from './shared/SectionEnhancements';
+import { LandingTrustBlock } from './shared/TrustAndTeamSections';
 
 interface AnunciosPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -346,6 +347,9 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
           </div>
         </RevealBlock>
       </section>
+
+      {/* Bloque de confianza compartido */}
+      <LandingTrustBlock onNavigate={onNavigate} />
 
       {/* Preguntas frecuentes */}
       <FaqSection pageKey="anuncios" />

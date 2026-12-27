@@ -28,6 +28,11 @@ import {
   RealCasesSection,
   RevealBlock,
 } from './shared/SectionEnhancements';
+import {
+  AiContentZoaSection,
+  ExperienceSectorsBlock,
+  TeamSection,
+} from './shared/TrustAndTeamSections';
 
 interface HubPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -130,7 +135,7 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
                     ${OFFER_PRICING.sistema397Launch} USD · Valor por separado ${OFFER_PRICING.sistema397Regular}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF7D5C]">
-                    3 cupos restantes
+                    quedan 3 cupos
                   </span>
                 </div>
                 <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
@@ -225,10 +230,10 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
                 <FolderKanban className="w-5 h-5 text-[#DFBD75] shrink-0" />
                 <div className="min-w-0">
                   <h2 className="font-display font-bold text-base sm:text-lg text-[#F5F0E8]">
-                    Ver Portafolio real (12+ ejemplos y sistemas)
+                    Ver Casos de uso (entregados, demos y sistemas)
                   </h2>
                   <p className="text-xs sm:text-sm text-[#C4BEB2]">
-                    Previsualiza landings por sector y casos de software a medida en móvil y escritorio.
+                    Previsualiza proyectos reales, demos por sector y software a medida en móvil y escritorio.
                   </p>
                 </div>
               </div>
@@ -330,6 +335,11 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
 
       {/* Casos reales anonimizados */}
       <RealCasesSection onNavigate={onNavigate} />
+
+      {/* Equipo + 6+ sectores + Nuevo servicio: Contenido con IA (ZOA) */}
+      <TeamSection />
+      <ExperienceSectorsBlock />
+      <AiContentZoaSection />
 
       {/* Frase motivacional */}
       <MotivationalQuoteBanner pageKey="hub" />
