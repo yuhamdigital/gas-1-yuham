@@ -44,6 +44,10 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
   const [open, setOpen] = useState(false);
   const [checklistEmail, setChecklistEmail] = useState('');
   const [checklistSent, setChecklistSent] = useState(false);
+  const [diagName, setDiagName] = useState('');
+  const [diagBiz, setDiagBiz] = useState('');
+  const [diagWa, setDiagWa] = useState('');
+  const [diagSent, setDiagSent] = useState(false);
   const popupKey = `popup_${variant}`;
 
   const tryOpen = (triggerReason: string) => {
@@ -85,8 +89,8 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
       const ratio = window.scrollY / scrollable;
       if (ratio > maxScrollRatio) maxScrollRatio = ratio;
 
-      if (variant === 'diagnostico-47' && ratio >= 0.6) {
-        tryOpen('scroll_60');
+      if (variant === 'diagnostico-47' && ratio >= 0.55) {
+        tryOpen('scroll_55');
       }
       if (variant === 'landing-199' && !isMobile && ratio >= 0.58) {
         tryOpen('scroll_58');
@@ -101,13 +105,17 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
 
     const onMouseLeave = (e: MouseEvent) => {
       if (isMobile) return;
-      if (e.clientY <= 12 && (variant === 'sistema-397' || variant === 'landing-199')) {
+      if (e.clientY <= 12) {
         tryOpen('exit_intent');
       }
     };
 
-    // Fallback no intrusivo en escritorio para $397 (28s y si ya bajó un poco)
-    if (!isMobile && variant === 'sistema-397') {
+    // Temporizador no intrusivo: nunca al cargar (diagnostico-47 tras 12s navegando)
+    if (variant === 'diagnostico-47') {
+      fallbackTimer = window.setTimeout(() => {
+        tryOpen('browse_12s');
+      }, 12000);
+    } else if (!isMobile && variant === 'sistema-397') {
       fallbackTimer = window.setTimeout(() => {
         if (maxScrollRatio >= 0.2) {
           tryOpen('engaged_28s');
@@ -302,27 +310,97 @@ export const SmartPopup: React.FC<SmartPopupProps> = ({
         {variant === 'diagnostico-47' && (
           <div className="space-y-4">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#DFBD75] pr-8">
-              Diagnóstico personalizado · 2 minutos
+              Diagnóstico rápido · Sin spam
             </p>
-            <h3 className="font-display font-extrabold text-xl text-[#F5F0E8] leading-snug pr-6">
-              ${OFFER_PRICING.diagnosticoLaunch} hoy: qué te falta en lo digital, en 2 minutos
-            </h3>
-            <p className="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed">
-              Responde 8 preguntas concretas y recibe 3 hallazgos adaptados a tu negocio, herramientas simples para hacerlo tú o nuestra ruta lista para delegar.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                suppressPopupFor7Days(popupKey);
-                setOpen(false);
-                void trackAttributionEvent('cta_click', 'popup_diagnostico_ir_form', 'diagnostico');
-                onJumpToForm?.();
-              }}
-              className="btn-gold-shimmer w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
-            >
-              Ir al diagnóstico ahora
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            {!diagSent ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!diagName.trim() || !diagBiz.trim() || !diagWa.trim()) return;
+                  setDiagSent(true);
+                  void trackAttributionEvent('cta_click', 'popup_diagnostico_lead_form', 'diagnostico');
+                }}
+                className="space-y-3"
+              >
+                <h3 className="font-display font-extrabold text-xl text-[#F5F0E8] leading-snug pr-6">
+                  ¿Te mostramos en 2 min qué mejorar primero en tu negocio?
+                </h3>
+                <p className="text-xs text-[#C4BEB2] leading-relaxed">
+                  Déjanos solo 3 datos cortos para preparar tu diagnóstico personalizado con pasos claros.
+                </p>
+                <input
+                  type="text"
+                  required
+                  value={diagName}
+                  onChange={(e) => setDiagName(e.target.value)}
+                  placeholder="Tu nombre"
+                  aria-label="Tu nombre"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/35 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <input
+                  type="text"
+                  required
+                  value={diagBiz}
+                  onChange={(e) => setDiagBiz(e.target.value)}
+                  placeholder="Nombre o rubro de tu negocio"
+                  aria-label="Nombre o rubro de tu negocio"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/35 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <input
+                  type="tel"
+                  required
+                  value={diagWa}
+                  onChange={(e) => setDiagWa(e.target.value)}
+                  placeholder="Tu WhatsApp (ej: +57 300 000 0000)"
+                  aria-label="Tu WhatsApp"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/35 text-[#F5F0E8] placeholder:text-[#B8B2A6]/60 focus:border-[#C8A45C] focus:outline-none text-sm"
+                />
+                <button
+                  type="submit"
+                  className="btn-gold-shimmer w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  Recibir mi diagnóstico gratis
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </form>
+            ) : (
+              <div className="space-y-3">
+                <h3 className="font-display font-extrabold text-lg text-[#F5F0E8] leading-snug pr-6">
+                  Listo, {diagName.trim()}. Paso rápido completado
+                </h3>
+                <p className="text-xs text-[#C4BEB2] leading-relaxed">
+                  Ya puedes responder las 8 preguntas para ver tus 3 hallazgos al instante, o enviarnos este resumen por WhatsApp.
+                </p>
+                <div className="space-y-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      suppressPopupFor7Days(popupKey);
+                      setOpen(false);
+                      onJumpToForm?.();
+                    }}
+                    className="btn-gold-shimmer w-full min-h-[46px] px-4 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    Empezar cuestionario ahora
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hola, soy ${diagName.trim()} (${diagBiz.trim()}). Quiero mi Diagnóstico Digital rápido. Mi WhatsApp: ${diagWa.trim()}.`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      suppressPopupFor7Days(popupKey);
+                      setOpen(false);
+                    }}
+                    className="w-full min-h-[42px] px-4 py-2.5 rounded-xl bg-[#1F1F1F] border border-[#C8A45C]/40 text-[#F5F0E8] font-display font-bold text-xs inline-flex items-center justify-center gap-2"
+                  >
+                    Enviar por WhatsApp directo
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

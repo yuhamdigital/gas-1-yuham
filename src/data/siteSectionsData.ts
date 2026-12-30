@@ -53,7 +53,7 @@ export const REAL_ANONYMIZED_CASES: AnonymizedCaseItem[] = [
       'A un negocio de repuestos industriales le hicimos una página enfocada en su catálogo técnico que le mejoró resultados y ordenó las solicitudes de cotización.',
     impactDetail:
       'Pasó de recibir consultas sueltas sin referencia a solicitudes filtradas por pieza, aplicación y cantidad directo por WhatsApp.',
-    image: '/src/assets/images/case_repuestos_industriales_1796557025140.jpg',
+    image: '/assets/yuham-v1/cases/case-repuestos.webp',
     imageAlt: 'Válvulas y repuestos industriales junto a catálogo técnico digital',
   },
   {
@@ -64,7 +64,7 @@ export const REAL_ANONYMIZED_CASES: AnonymizedCaseItem[] = [
       'A un negocio de asesoría administrativa le hicimos una página que explica claramente sus planes y filtra prospectos, mejorando sus resultados comerciales.',
     impactDetail:
       'Redujo preguntas repetitivas de curiosos sin presupuesto y concentró las conversaciones en empresas listas para contratar acompañamiento mensual.',
-    image: '/src/assets/images/case_asesoria_admin_1796557026006.jpg',
+    image: '/assets/yuham-v1/cases/case-asesoria.webp',
     imageAlt: 'Escritorio ejecutivo de asesoría administrativa con análisis de flujo',
   },
   {
@@ -75,7 +75,7 @@ export const REAL_ANONYMIZED_CASES: AnonymizedCaseItem[] = [
       'Próximo caso real documentado en preparación [pendiente de definir]. Se publicará únicamente cuando el siguiente proyecto cierre métricas verificadas.',
     impactDetail:
       'No inventamos testimonios ni nombres falsos: si quieres referencias en tu sector antes de decidir, revisa nuestros demos vivos o consúltanos por WhatsApp.',
-    image: '/src/assets/images/section_strategy_desk_1796557028206.jpg',
+    image: '/assets/yuham-v1/cases/section-strategy.webp',
     imageAlt: 'Mesa de estrategia preparando documentación de nuevos casos reales',
     isPending: true,
   },
@@ -90,8 +90,8 @@ export const INTERACTIVE_CATEGORIES: InteractiveCategoryItem[] = [
     title: 'Landing de alta conversión',
     eyebrow: '01 · Páginas que cierran',
     summary: 'Estructura diseñada para transformar visitas en mensajes listos para comprar en WhatsApp.',
-    defaultImage: '/src/assets/images/cat_landing_conversion_1796557027637.jpg',
-    hoverImage: '/assets/capturas/demo-12.png',
+    defaultImage: '/assets/yuham-v1/cases/cat-landing.webp',
+    hoverImage: '/assets/yuham-v1/demos/demo-12.webp',
     targetRoute: 'landing',
     options: [
       {
@@ -116,8 +116,8 @@ export const INTERACTIVE_CATEGORIES: InteractiveCategoryItem[] = [
     title: 'Servicios',
     eyebrow: '02 · Anuncios & Agenda',
     summary: 'Pauta en Meta/TikTok y embudos de agenda para negocios que venden citas, asesorías o atención local.',
-    defaultImage: '/src/assets/images/case_asesoria_admin_1796557026006.jpg',
-    hoverImage: '/src/assets/images/ads_creative_studio_1796557026691.jpg',
+    defaultImage: '/assets/yuham-v1/cases/case-asesoria.webp',
+    hoverImage: '/assets/yuham-v1/cases/ads-creative.webp',
     targetRoute: 'anuncios',
     options: [
       {
@@ -142,8 +142,8 @@ export const INTERACTIVE_CATEGORIES: InteractiveCategoryItem[] = [
     title: 'Sistemas',
     eyebrow: '03 · Control Operativo',
     summary: 'Herramientas a medida para pedidos, inventario, cotizaciones, CRM en WhatsApp y operación diaria.',
-    defaultImage: '/src/assets/images/sys_tiendas_retail_1796502194537.jpg',
-    hoverImage: '/src/assets/images/sys_profesionales_b2b_1796502196690.jpg',
+    defaultImage: '/assets/yuham-v1/cases/sys-tiendas.webp',
+    hoverImage: '/assets/yuham-v1/cases/sys-b2b.webp',
     targetRoute: 'sistemas',
     options: [
       {

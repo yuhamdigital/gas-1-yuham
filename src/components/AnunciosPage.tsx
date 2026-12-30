@@ -83,7 +83,7 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.12]"
-          style={{ backgroundImage: "url('/assets/backgrounds/bg-tension.jpg')" }}
+          style={{ backgroundImage: "url('/assets/yuham-v1/bg/bg-hero-mesh.webp')" }}
         />
         <div
           aria-hidden="true"
@@ -114,8 +114,10 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
             <div className="surface-card-luxe rounded-[22px] p-3 border border-[#C8A45C]/35 overflow-hidden">
               <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[#121212]">
                 <img
-                  src="/src/assets/images/ads_creative_studio_1796557026691.jpg"
+                  src="/assets/yuham-v1/cases/ads-creative.webp"
                   alt="Producción de creativos y métricas de campañas"
+                  width={640}
+                  height={400}
                   fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -145,8 +147,10 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#C8A45C]/25 bg-[#121212]">
                 <img
-                  src="/src/assets/images/ads_leak_audit_1796557027350.jpg"
+                  src="/assets/yuham-v1/cases/ads-leak.webp"
                   alt="Diagnóstico de presupuesto publicitario y dirección comercial"
+                  width={640}
+                  height={320}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -193,8 +197,10 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-5">
               <div className="surface-card-luxe rounded-2xl p-2.5 border border-[#C8A45C]/30 overflow-hidden">
                 <img
-                  src="/assets/mockups/whatsapp-conversation-mockup.png"
+                  src="/assets/yuham-v1/mockups/whatsapp-mockup.webp"
                   alt="Conversación calificada en WhatsApp proveniente de campaña"
+                  width={640}
+                  height={352}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -271,9 +277,11 @@ export const AnunciosPage: React.FC<AnunciosPageProps> = ({ onNavigate }) => {
         <RevealBlock>
           <div className="relative overflow-hidden bg-[#161616] border border-[#C8A45C]/45 rounded-[24px] p-6 sm:p-10 shadow-[0_0_50px_rgba(200,164,92,0.08)]">
             <img
-              src="/assets/backgrounds/bg-pricing-gold.jpg"
+              src="/assets/yuham-v1/bg/bg-pricing-gold.webp"
               alt=""
               aria-hidden="true"
+              width={960}
+              height={540}
               loading="lazy"
               decoding="async"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.08]"

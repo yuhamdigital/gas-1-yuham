@@ -7,7 +7,12 @@ import {
   ExternalLink,
   ShieldAlert,
 } from 'lucide-react';
-import { buildWhatsAppUrl, OFFER_PRICING, R2_MEDIA_URLS } from '../constants/brand';
+import {
+  buildWhatsAppUrl,
+  OFFER_PRICING,
+  PRIMARY_SERVICE_NAME,
+  R2_MEDIA_URLS,
+} from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
 
@@ -50,7 +55,7 @@ const COMMISSION_ROWS = [
     commission: '20–30% (~$39.8–$59.7 / venta)',
   },
   {
-    product: 'Sistema Completo de Captación',
+    product: PRIMARY_SERVICE_NAME,
     price: `$${OFFER_PRICING.sistema397Launch} USD`,
     commission: '20–30% (~$79–$119 / venta)',
   },
@@ -61,8 +66,8 @@ const SHARE_ASSETS = [
     id: 'pub_01',
     title: 'Páginas que cierran',
     file: R2_MEDIA_URLS.campaignPaginas,
-    fallback: '/assets/campaigns/pub_01_paginas_que_cierran.png',
-    downloadName: 'pub_01_paginas_que_cierran.png',
+    fallback: '/assets/yuham-v1/campaigns/pub_01.webp',
+    downloadName: 'pub_01_paginas_que_cierran.webp',
     format: '4:5 Feed / Historia',
     caption: 'Ideal para dueños de negocio que tienen web bonita pero sin mensajes reales.',
   },
@@ -70,8 +75,8 @@ const SHARE_ASSETS = [
     id: 'pub_02',
     title: 'Sistemas que atienden 24/7',
     file: R2_MEDIA_URLS.campaignSistemas,
-    fallback: '/assets/campaigns/pub_02_sistemas_que_atienden.png',
-    downloadName: 'pub_02_sistemas_que_atienden.png',
+    fallback: '/assets/yuham-v1/campaigns/pub_02.webp',
+    downloadName: 'pub_02_sistemas_que_atienden.webp',
     format: '4:5 Feed / Historia',
     caption: 'Gancho para negocios que pierden clientes escribiendo fuera de horario.',
   },
@@ -79,8 +84,8 @@ const SHARE_ASSETS = [
     id: 'pub_03',
     title: 'Diagnóstico $47',
     file: R2_MEDIA_URLS.campaignDiagnostico,
-    fallback: '/assets/campaigns/pub_03_diagnostico_47.png',
-    downloadName: 'pub_03_diagnostico_47.png',
+    fallback: '/assets/yuham-v1/campaigns/pub_03.webp',
+    downloadName: 'pub_03_diagnostico_47.webp',
     format: '4:5 Feed / Historia',
     caption: 'Puerta de entrada de bajo riesgo para quien no sabe por dónde empezar.',
   },
@@ -410,7 +415,7 @@ export const ReferidosPage: React.FC<ReferidosPageProps> = ({ onNavigate }) => {
               }}
               className="text-xs font-display font-bold text-[#DFBD75] hover:underline cursor-pointer"
             >
-              Ver oferta principal: Sistema Completo $397 →
+              Ver oferta principal: {PRIMARY_SERVICE_NAME} →
             </button>
             <a
               href={buildWhatsAppUrl('Hola, quiero unirme al programa de referidos de YUHAM.DIGITAL y resolver una duda.')}

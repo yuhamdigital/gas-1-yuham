@@ -17,7 +17,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Sneaker Culture + Editorial',
     differentiator: 'Galería 4 ángulos, selector de tallas interactivo y compra por WhatsApp',
     featuredInLanding: true,
-    previewImage: '/assets/capturas/demo-01.png',
+    previewImage: '/assets/yuham-v1/demos/demo-01.webp',
     accentHex: '#C8A45C',
   },
   {
@@ -32,7 +32,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Coffee Third Wave',
     differentiator: 'Vapor animado CSS, reloj 18h en loop y textura artesanal',
     featuredInLanding: true,
-    previewImage: '/assets/capturas/demo-02.png',
+    previewImage: '/assets/yuham-v1/demos/demo-02.webp',
     accentHex: '#D49A6A',
   },
   {
@@ -47,7 +47,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Food Truck Urban + Bold',
     differentiator: 'Horario semanal inteligente por día y pestañas pedido o evento privado',
     featuredInLanding: true,
-    previewImage: '/assets/capturas/demo-03.png',
+    previewImage: '/assets/yuham-v1/demos/demo-03.webp',
     accentHex: '#E85D3A',
   },
   {
@@ -62,7 +62,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Pizza Craftsmanship',
     differentiator: 'Temporizador 90s animado, sello artesanal y cálculo dinámico de pedido',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-04.png',
+    previewImage: '/assets/yuham-v1/demos/demo-04.webp',
     accentHex: '#E06D3B',
   },
   {
@@ -77,7 +77,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Eco Natural Organic',
     differentiator: 'Gota animada, selección de ingredientes y resumen instantáneo a WhatsApp',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-05.png',
+    previewImage: '/assets/yuham-v1/demos/demo-05.webp',
     accentHex: '#52B788',
   },
   {
@@ -92,7 +92,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Profesional Legal Dark',
     differentiator: 'Bloques Antes / Sesión / Después y garantía de resultado como hook',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-06.png',
+    previewImage: '/assets/yuham-v1/demos/demo-06.webp',
     accentHex: '#C8A45C',
   },
   {
@@ -107,7 +107,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Bakery Artisan',
     differentiator: 'Comparativa de 3 combos destacando el pack estrella con cierre directo',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-07.png',
+    previewImage: '/assets/yuham-v1/demos/demo-07.webp',
     accentHex: '#E8B84B',
   },
   {
@@ -122,7 +122,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Dark Mode Premium B2B',
     differentiator: 'Posicionamiento premium, contadores animados y garantía directa',
     featuredInLanding: true,
-    previewImage: '/assets/capturas/demo-08.png',
+    previewImage: '/assets/yuham-v1/demos/demo-08.webp',
     accentHex: '#C8A45C',
   },
   {
@@ -137,7 +137,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Dark Industrial',
     differentiator: 'Regla técnica visual, caja fija de conversión y pilares de garantía',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-09.png',
+    previewImage: '/assets/yuham-v1/demos/demo-09.webp',
     accentHex: '#E85D3A',
   },
   {
@@ -152,7 +152,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Mono-Accent Corporate',
     differentiator: 'Sello técnico giratorio SVG, retícula blueprint y ficha de planta',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-10.png',
+    previewImage: '/assets/yuham-v1/demos/demo-10.webp',
     accentHex: '#C8A45C',
   },
   {
@@ -167,7 +167,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Dark Mode Editorial',
     differentiator: 'Grilla asimétrica artística, textura dotwork y reserva directa por chat',
     featuredInLanding: false,
-    previewImage: '/assets/capturas/demo-11.png',
+    previewImage: '/assets/yuham-v1/demos/demo-11.webp',
     accentHex: '#F5F0E8',
   },
   {
@@ -182,7 +182,7 @@ export const PORTFOLIO_DEMOS: PortfolioDemo[] = [
     styleLabel: 'Editorial Wabi-Sabi + Motion',
     differentiator: 'Barra de progreso, timeline interactivo, partículas suaves y selección de cabaña',
     featuredInLanding: true,
-    previewImage: '/assets/capturas/demo-12.png',
+    previewImage: '/assets/yuham-v1/demos/demo-12.webp',
     accentHex: '#FF7A3D',
   },
 ];

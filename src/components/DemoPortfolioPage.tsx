@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  Check,
+  Globe,
+  ImageIcon,
   Layers,
   Monitor,
   Play,
@@ -8,9 +11,14 @@ import {
   Smartphone,
   Sparkles,
   Table2,
+  Video,
   X,
 } from 'lucide-react';
-import { DELIVERED_PROJECTS } from '../constants/brand';
+import {
+  buildWhatsAppUrl,
+  DELIVERED_PROJECTS,
+  YUHAM_V1_IMAGES,
+} from '../constants/brand';
 import {
   CUSTOM_SYSTEM_SHOWCASES,
   PORTFOLIO_DEMOS,
@@ -218,25 +226,25 @@ const PORTFOLIO_CATEGORY_CARDS: {
     id: 'landing',
     title: 'Landing de alta conversión',
     subtitle: 'Productos y ofertas directas listas para cerrar en WhatsApp.',
-    countLabel: `${PORTFOLIO_DEMOS.filter((d) => d.category === 'productos').length} ejemplos`,
-    defaultImg: '/src/assets/images/cat_landing_conversion_1796557027637.jpg',
-    hoverImg: '/assets/capturas/demo-12.png',
+    countLabel: `${PORTFOLIO_DEMOS.filter((d) => d.category === 'productos').length} versiones`,
+    defaultImg: '/assets/yuham-v1/cases/cat-landing.webp',
+    hoverImg: '/assets/yuham-v1/demos/demo-12.webp',
   },
   {
     id: 'servicios',
     title: 'Servicios',
     subtitle: 'Clínicas, asesorías, hospitalidad, barberías y consultorios.',
-    countLabel: `${PORTFOLIO_DEMOS.filter((d) => d.category === 'servicios').length} ejemplos`,
-    defaultImg: '/src/assets/images/case_asesoria_admin_1796557026006.jpg',
-    hoverImg: '/assets/capturas/demo-04.png',
+    countLabel: `${PORTFOLIO_DEMOS.filter((d) => d.category === 'servicios').length} versiones`,
+    defaultImg: '/assets/yuham-v1/cases/case-asesoria.webp',
+    hoverImg: '/assets/yuham-v1/demos/demo-04.webp',
   },
   {
     id: 'sistemas',
     title: 'Sistemas',
     subtitle: 'Procura B2B, CRM WhatsApp Cloud API y control operativo en video.',
     countLabel: `${CUSTOM_SYSTEM_SHOWCASES.length} demos en video`,
-    defaultImg: '/src/assets/images/sys_tiendas_retail_1796502194537.jpg',
-    hoverImg: '/src/assets/images/sys_profesionales_b2b_1796502196690.jpg',
+    defaultImg: '/assets/yuham-v1/cases/sys-tiendas.webp',
+    hoverImg: '/assets/yuham-v1/cases/sys-b2b.webp',
   },
 ];
 
@@ -250,6 +258,28 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
   const [reelMode, setReelMode] = useState<'video' | 'table'>('video');
   const [failedVideos, setFailedVideos] = useState<Record<string, boolean>>({});
   const [videoModalSystem, setVideoModalSystem] = useState<CustomSystemCase | null>(null);
+  const [demoName, setDemoName] = useState('');
+  const [demoBusiness, setDemoBusiness] = useState('');
+  const [demoSector, setDemoSector] = useState('');
+  const [demoWhatsapp, setDemoWhatsapp] = useState('');
+  const [demoSubmitted, setDemoSubmitted] = useState(false);
+
+  const handleRequestDemo = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = demoName.trim() || 'Emprendedor';
+    const cleanBiz = demoBusiness.trim() || 'Mi negocio';
+    const cleanSector = demoSector.trim() || 'General';
+    const cleanWa = demoWhatsapp.trim() || 'No indicado';
+    void trackAttributionEvent('cta_click', 'demo_movil_request', 'demo');
+    const msg = `Hola, quiero pedir una Demo Móvil de mi propia página. Nombre: ${cleanName}. Negocio: ${cleanBiz} (${cleanSector}). WhatsApp de contacto: ${cleanWa}.`;
+    setDemoSubmitted(true);
+    const link = buildWhatsAppUrl(msg);
+    const a = document.createElement('a');
+    a.href = link;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.click();
+  };
 
   const spotlightDemo =
     PORTFOLIO_DEMOS.find((d) => d.slug === 'niebla-brasa-cabanas') || PORTFOLIO_DEMOS[0];
@@ -268,34 +298,168 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
   const activeReelFailed = Boolean(failedVideos[activeSystem.id]);
 
   return (
-    <main className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-[#C8A45C]/15">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75] mb-2">
-            Casos de uso · Proyectos entregados &amp; Demos
+    <main className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      {/* MÉTODO DEMO MÓVIL HERO + FORMULARIO PARA PEDIR TU PROPIA DEMO */}
+      <section className="mb-14 grid lg:grid-cols-12 gap-7 lg:gap-10 items-center pb-12 border-b border-[#C8A45C]/15">
+        <div className="lg:col-span-7 space-y-5">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75]">
+            Método Demo Móvil · Sin adivinar
           </p>
-          <h1 className="font-display font-extrabold text-[28px] sm:text-5xl text-[#F5F0E8] mb-3 leading-[1.12]">
-            Casos de uso reales y{' '}
-            <span className="font-serif-accent text-[#DFBD75]">demos</span> por sector
+          <h1 className="font-display font-extrabold text-[28px] sm:text-5xl text-[#F5F0E8] leading-[1.1]">
+            Mira cómo se verá <span className="font-serif-accent text-[#DFBD75]">tu propia página</span> en el celular antes de decidir
           </h1>
-          <p className="text-sm sm:text-base text-[#C4BEB2]">
-            Separamos con total transparencia los <strong className="text-[#F5F0E8]">Proyectos entregados</strong> de nuestras <strong className="text-[#F5F0E8]">Demos / maquetas</strong> interactivas.
+          <p className="text-sm sm:text-base text-[#C4BEB2] leading-relaxed max-w-2xl">
+            En lugar de prometer en el aire, preparamos una vista previa real pensada para pantallas de celular. Aquí también puedes explorar versiones funcionales con datos de ejemplo de distintos rubros.
           </p>
+
+          {/* Valor percibido: 3 imágenes + 1 video + dominio/hosting en lenguaje simple */}
+          <div className="grid sm:grid-cols-3 gap-3 pt-1">
+            <div className="bg-[#161616] border border-[#C8A45C]/25 rounded-2xl p-4 space-y-1.5">
+              <ImageIcon className="w-5 h-5 text-[#DFBD75]" />
+              <p className="font-display font-bold text-sm text-[#F5F0E8]">3 imágenes para anuncio</p>
+              <p className="text-xs text-[#B8B2A6] leading-snug">
+                Diseños listos para publicar en redes y captar atención en segundos.
+              </p>
+            </div>
+            <div className="bg-[#161616] border border-[#C8A45C]/25 rounded-2xl p-4 space-y-1.5">
+              <Video className="w-5 h-5 text-[#DFBD75]" />
+              <p className="font-display font-bold text-sm text-[#F5F0E8]">1 video para anuncio</p>
+              <p className="text-xs text-[#B8B2A6] leading-snug">
+                Pieza vertical enfocada en convertir curiosos en mensajes reales.
+              </p>
+            </div>
+            <div className="bg-[#161616] border border-[#C8A45C]/25 rounded-2xl p-4 space-y-1.5">
+              <Globe className="w-5 h-5 text-[#DFBD75]" />
+              <p className="font-display font-bold text-sm text-[#F5F0E8]">Dominio y hosting</p>
+              <p className="text-xs text-[#B8B2A6] leading-snug">
+                Tu nombre en internet (ejemplo: tunegocio.com) y el espacio rápido donde vive tu página todo el año.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate?.('proyectos');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#1F1F1F] hover:bg-[#2A2418] border border-[#C8A45C]/40 text-xs font-display font-bold text-[#DFBD75] inline-flex items-center gap-1.5 cursor-pointer transition"
+            >
+              Ver proyectos entregados
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setFilter('todos')}
+              className={`min-h-[42px] px-4 py-2 rounded-xl text-xs font-display font-bold cursor-pointer transition shrink-0 ${
+                filter === 'todos'
+                  ? 'bg-[#C8A45C] text-[#0D0D0D]'
+                  : 'bg-[#1F1F1F] border border-[#C8A45C]/30 text-[#DFBD75] hover:bg-[#2A2418]'
+              }`}
+            >
+              Ver todas las demos ({PORTFOLIO_DEMOS.length + CUSTOM_SYSTEM_SHOWCASES.length})
+            </button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setFilter('todos')}
-          className={`self-start md:self-auto min-h-[40px] px-4 py-2 rounded-xl text-xs font-display font-bold cursor-pointer transition shrink-0 ${
-            filter === 'todos'
-              ? 'bg-[#C8A45C] text-[#0D0D0D]'
-              : 'bg-[#1F1F1F] border border-[#C8A45C]/30 text-[#DFBD75] hover:bg-[#2A2418]'
-          }`}
-        >
-          Ver todo ({PORTFOLIO_DEMOS.length + CUSTOM_SYSTEM_SHOWCASES.length})
-        </button>
-      </div>
+        {/* Visual vertical + Formulario para solicitar Demo Móvil */}
+        <div className="lg:col-span-5 space-y-4">
+          <div className="surface-card-luxe border border-[#C8A45C]/40 rounded-[22px] p-5 space-y-4">
+            <div className="flex items-center gap-3.5">
+              <img
+                src={YUHAM_V1_IMAGES.demoMovilHero}
+                alt="Método Demo Móvil en teléfono"
+                width={72}
+                height={128}
+                loading="eager"
+                decoding="async"
+                className="w-16 h-24 rounded-xl object-cover border border-[#C8A45C]/35 shrink-0 bg-[#121212]"
+              />
+              <div>
+                <p className="text-[11px] font-mono-num font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
+                  Pide tu propia demo
+                </p>
+                <h2 className="font-display font-bold text-base sm:text-lg text-[#F5F0E8] leading-snug">
+                  Solicita la vista previa de tu negocio
+                </h2>
+                <p className="text-xs text-[#C4BEB2] mt-0.5">
+                  Nos envías 4 datos y preparamos tu Demo Móvil sin vueltas.
+                </p>
+              </div>
+            </div>
+
+            {demoSubmitted ? (
+              <div className="rounded-xl bg-[#1A241B] border border-emerald-500/40 p-4 text-xs sm:text-sm text-[#F5F0E8] space-y-2">
+                <p className="font-display font-bold text-emerald-300 inline-flex items-center gap-1.5">
+                  <Check className="w-4 h-4" />
+                  Listo, abrimos tu solicitud en WhatsApp
+                </p>
+                <p className="text-[#C4BEB2]">
+                  Si no se abrió automáticamente, escríbenos directo para recibir tu Demo Móvil.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setDemoSubmitted(false)}
+                  className="text-xs font-bold text-[#DFBD75] underline cursor-pointer"
+                >
+                  Editar datos
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleRequestDemo} className="space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    value={demoName}
+                    onChange={(e) => setDemoName(e.target.value)}
+                    placeholder="Tu nombre"
+                    aria-label="Tu nombre"
+                    className="w-full min-h-[42px] px-3.5 rounded-xl bg-[#0D0D0D] border border-white/15 focus:border-[#C8A45C] focus:outline-none text-sm text-[#F5F0E8] placeholder:text-[#8E897E]"
+                  />
+                  <input
+                    type="text"
+                    required
+                    value={demoBusiness}
+                    onChange={(e) => setDemoBusiness(e.target.value)}
+                    placeholder="Nombre de tu negocio"
+                    aria-label="Nombre de tu negocio"
+                    className="w-full min-h-[42px] px-3.5 rounded-xl bg-[#0D0D0D] border border-white/15 focus:border-[#C8A45C] focus:outline-none text-sm text-[#F5F0E8] placeholder:text-[#8E897E]"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    value={demoSector}
+                    onChange={(e) => setDemoSector(e.target.value)}
+                    placeholder="Rubro (ej: estética, repuestos)"
+                    aria-label="Rubro"
+                    className="w-full min-h-[42px] px-3.5 rounded-xl bg-[#0D0D0D] border border-white/15 focus:border-[#C8A45C] focus:outline-none text-sm text-[#F5F0E8] placeholder:text-[#8E897E]"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    value={demoWhatsapp}
+                    onChange={(e) => setDemoWhatsapp(e.target.value)}
+                    placeholder="Tu WhatsApp"
+                    aria-label="Tu WhatsApp"
+                    className="w-full min-h-[42px] px-3.5 rounded-xl bg-[#0D0D0D] border border-white/15 focus:border-[#C8A45C] focus:outline-none text-sm text-[#F5F0E8] placeholder:text-[#8E897E]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="btn-gold-shimmer w-full min-h-[46px] px-5 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Pedir Demo Móvil de mi página</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* 1. PROYECTOS ENTREGADOS (REALES, PRIMERO) */}
       <section aria-label="Proyectos entregados" className="mb-14">
@@ -308,7 +472,17 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
               Proyectos entregados
             </h2>
           </div>
-          <span className="text-xs text-[#B8B2A6]">Formato: rubro · qué se hizo · resultado</span>
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate?.('proyectos');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-xs font-display font-bold text-[#DFBD75] hover:underline inline-flex items-center gap-1 cursor-pointer"
+          >
+            Abrir página de proyectos entregados
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
@@ -322,6 +496,8 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                   <img
                     src={proj.image}
                     alt={`${proj.sector} — ${proj.deliverable}`}
+                    width={640}
+                    height={400}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"
@@ -348,10 +524,10 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
       {/* Heading for section 2: DEMOS */}
       <div className="mb-5 pt-4 border-t border-[#C8A45C]/15">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B8B2A6] mb-1">
-          02 · Etiquetadas como demo / maqueta
+          02 · Versiones funcionales con datos de ejemplo
         </p>
         <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F0E8]">
-          Demos
+          Versiones funcionales con datos de ejemplo
         </h2>
       </div>
 
@@ -380,6 +556,9 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                     <img
                       src={cat.defaultImg}
                       alt={cat.title}
+                      width={640}
+                      height={360}
+                      loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className={`w-full h-full object-cover transition-opacity duration-300 ${
@@ -390,6 +569,9 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                       src={cat.hoverImg}
                       alt=""
                       aria-hidden="true"
+                      width={640}
+                      height={360}
+                      loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
@@ -441,7 +623,9 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                   <img
                     src={spotlightDemo.previewImage}
                     alt={spotlightDemo.business}
-                    fetchPriority="high"
+                    width={640}
+                    height={400}
+                    loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
@@ -605,7 +789,7 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs mb-3">
                       <span className="font-mono-num font-bold text-[#DFBD75] shrink-0">
-                        Demo/maqueta #{String(demo.number).padStart(2, '0')}
+                        Ejemplo funcional #{String(demo.number).padStart(2, '0')}
                       </span>
                       <span className="text-[#B8B2A6] text-right">{demo.styleLabel}</span>
                     </div>
@@ -614,7 +798,9 @@ export const DemoPortfolioPage: React.FC<DemoPortfolioPageProps> = ({
                       <img
                         src={demo.previewImage}
                         alt={demo.business}
-                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        width={640}
+                        height={400}
+                        loading="lazy"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"

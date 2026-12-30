@@ -82,7 +82,7 @@ export const SistemasPage: React.FC = () => {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-20"
-          style={{ backgroundImage: "url('/assets/backgrounds/bg-hero.jpg')" }}
+          style={{ backgroundImage: "url('/assets/yuham-v1/bg/bg-hero-mesh.webp')" }}
         />
         <div
           aria-hidden="true"
@@ -114,8 +114,10 @@ export const SistemasPage: React.FC = () => {
             <div className="surface-card-luxe rounded-[22px] p-3 border border-[#C8A45C]/35 overflow-hidden">
               <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#121212]">
                 <img
-                  src="/assets/mockups/dashboard-mockup.png"
+                  src="/assets/yuham-v1/mockups/dashboard-mockup.webp"
                   alt="Tablero operativo de sistema a medida"
+                  width={640}
+                  height={480}
                   fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -426,8 +428,10 @@ export const SistemasPage: React.FC = () => {
             <div className="md:col-span-5">
               <div className="rounded-2xl overflow-hidden border border-[#C8A45C]/25 bg-[#121212]">
                 <img
-                  src="/src/assets/images/case_repuestos_industriales_1796557025140.jpg"
+                  src="/assets/yuham-v1/cases/case-repuestos.webp"
                   alt="Levantamiento operativo técnico de procesos reales"
+                  width={640}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -552,7 +556,7 @@ export const SistemasPage: React.FC = () => {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-15"
-            style={{ backgroundImage: "url('/assets/backgrounds/bg-tension.jpg')" }}
+            style={{ backgroundImage: "url('/assets/yuham-v1/bg/bg-pricing-gold.webp')" }}
           />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFBD75] mb-2">

@@ -6,6 +6,7 @@ import {
   HOTMART_397_URL,
   HOTMART_47_URL,
   OFFER_PRICING,
+  PRIMARY_SERVICE_NAME,
   SISTEMA_397_VALUE_STACK,
   WHATSAPP_DISPLAY,
 } from '../constants/brand';
@@ -132,8 +133,8 @@ export function getPresentationContent(mode: PresentationMode): PresentationCont
   return {
     mode: 'sistema-397',
     fileName: 'presentacion-sistema-captacion-397-yuham.pdf',
-    eyebrow: 'Presentación · Sistema Completo de Captación',
-    title: 'Sistema Completo de Captación — el negocio que consigue clientes por sí solo',
+    eyebrow: `Presentación · ${PRIMARY_SERVICE_NAME}`,
+    title: `${PRIMARY_SERVICE_NAME} — el negocio que consigue clientes por sí solo`,
     subtitle: 'No es falta de clientes — es falta de sistema.',
     priceLine: `$${OFFER_PRICING.sistema397Launch} USD (valor por separado $${OFFER_PRICING.sistema397Regular} USD) · quedan 3 cupos`,
     qrUrl: qrTarget,

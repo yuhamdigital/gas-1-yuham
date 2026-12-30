@@ -16,7 +16,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Promociones directas a quien ya te compró antes',
       'Cuentas claras al cierre del día sin cuaderno',
     ],
-    mockupImage: '/assets/mockups/mockup-restaurante.png',
+    mockupImage: '/assets/yuham-v1/mockups/mockup-restaurante.webp',
   },
   {
     id: 'tiendas',
@@ -29,7 +29,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Pedidos de mercancía a tiempo',
       'Promociones enfocadas en los productos que sí dejan margen',
     ],
-    mockupImage: '/src/assets/images/sys_tiendas_retail_1796502194537.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-tiendas.webp',
   },
   {
     id: 'barberias',
@@ -42,7 +42,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Cupos llenos sin contestar mensajes todo el día',
       'Cero «se me olvidó la cita»',
     ],
-    mockupImage: '/assets/mockups/mockup-barberia.png',
+    mockupImage: '/assets/yuham-v1/mockups/mockup-barberia.webp',
   },
   {
     id: 'clinicas',
@@ -55,7 +55,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Historial completo accesible en un clic',
       'Recepción tranquila sin filas ni carpetas extraviadas',
     ],
-    mockupImage: '/assets/mockups/mockup-clinica.png',
+    mockupImage: '/assets/yuham-v1/mockups/mockup-clinica.webp',
   },
   {
     id: 'gimnasios',
@@ -68,7 +68,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Alumnos con seguimiento claro y menos abandono',
       'Control real de ingresos recurrentes',
     ],
-    mockupImage: '/src/assets/images/sys_gimnasios_fit_1796502193973.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-gimnasios.webp',
   },
   {
     id: 'inmobiliarias',
@@ -81,7 +81,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Ningún interesado queda sin seguimiento',
       'Tu cartera se muestra ordenada y profesional',
     ],
-    mockupImage: '/assets/mockups/mockup-inmobiliaria.png',
+    mockupImage: '/assets/yuham-v1/mockups/mockup-inmobiliaria.webp',
   },
   {
     id: 'talleres',
@@ -94,7 +94,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Clientes que vuelven porque confían en su historial',
       'Control exacto de trabajos en curso y terminados',
     ],
-    mockupImage: '/src/assets/images/sys_talleres_auto_1796502195604.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-talleres.webp',
   },
   {
     id: 'colegios',
@@ -107,7 +107,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Avisos importantes que sí leen los representantes',
       'Imagen institucional que respalda el valor de tu academia',
     ],
-    mockupImage: '/src/assets/images/sys_colegios_edu_1796502194220.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-colegios.webp',
   },
   {
     id: 'delivery',
@@ -120,7 +120,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Rutas organizadas que ahorran tiempo y combustible',
       'Cliente informado que vuelve a pedir sin dudar',
     ],
-    mockupImage: '/src/assets/images/sys_delivery_logistica_1796502195556.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-delivery.webp',
   },
   {
     id: 'profesionales',
@@ -133,7 +133,7 @@ export const SYSTEM_VERTICALS: SystemVertical[] = [
       'Imagen de firma sólida desde el primer contacto',
       'Cero documentos extraviados ni fechas vencidas',
     ],
-    mockupImage: '/src/assets/images/sys_profesionales_b2b_1796502196690.jpg',
+    mockupImage: '/assets/yuham-v1/cases/sys-b2b.webp',
   },
 ];
 

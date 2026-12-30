@@ -229,7 +229,8 @@ test('systemsData contains 10 verticals with mockupImage, without prices or AI/I
   for (const vertical of SYSTEM_VERTICALS) {
     assert.ok(
       typeof vertical.mockupImage === 'string' &&
-        (vertical.mockupImage.startsWith('/src/assets/images/') ||
+        (vertical.mockupImage.startsWith('/assets/yuham-v1/') ||
+          vertical.mockupImage.startsWith('/src/assets/images/') ||
           vertical.mockupImage.startsWith('/assets/mockups/')),
       `Vertical ${vertical.id} must have a mockupImage asset`,
     );
@@ -422,8 +423,10 @@ import {
   EXPERIENCE_SECTORS_6,
   HOTMART_47_SALES_URL,
   HOTMART_47_URL,
+  PRIMARY_SERVICE_NAME,
   R2_MEDIA_URLS,
   TEAM_ORIGIN_LINE,
+  YUHAM_V1_IMAGES,
   ZOA_PLANS,
   ZOA_VIDEOS,
 } from '../constants/brand';
@@ -456,11 +459,22 @@ test('Matriz GAS 1 checklist: real Hotmart $47, hidden presentations, clean What
   }
   assert.equal(getPresentationContent('diagnostico').qrUrl, 'https://pay.hotmart.com/S109139788P');
 
-  // Sistema397Page has clean wa.me without visible [utm_source=...] tag
+  // Sistema397Page has clean wa.me without visible [utm_source=...] tag and ZERO infinite pulse
   const sistemaSrc = fs.readFileSync('src/components/Sistema397Page.tsx', 'utf8');
   assert.ok(!sistemaSrc.includes('utm_source=vsl'));
   assert.ok(sistemaSrc.includes('quedan 3 cupos'));
-  assert.ok(sistemaSrc.includes('animate-pulse-gold'));
+  assert.ok(!sistemaSrc.includes('animate-pulse-gold'), 'Infinite pulse animation must be removed');
+  assert.ok(sistemaSrc.includes('gold-static-highlight'));
+  assert.equal(PRIMARY_SERVICE_NAME, 'Página + Clientes por WhatsApp');
+
+  // Navbar excludes Base de Operaciones button and links to /contenido & /proyectos
+  assert.ok(!navbarSrc.includes('Base de Operaciones'));
+  assert.ok(sitemapSrc.includes('/contenido'));
+  assert.ok(sitemapSrc.includes('/proyectos'));
+
+  // Zero infinite pulse animation in PresentationPage or index.css
+  const presSrc = fs.readFileSync('src/components/PresentationPage.tsx', 'utf8');
+  assert.ok(!presSrc.includes('animate-pulse-gold'));
 
   // DiagnosticoPage has no Copy-ID button and uses exact copy
   const diagSrc = fs.readFileSync('src/components/DiagnosticoPage.tsx', 'utf8');
@@ -474,8 +488,9 @@ test('Matriz GAS 1 checklist: real Hotmart $47, hidden presentations, clean What
   assert.ok(!referidosSrc.includes('Por definir'));
   assert.ok(referidosSrc.includes('20–30%'));
 
-  // Team, 6 sectors, delivered projects & ZOA AI content
-  assert.equal(TEAM_ORIGIN_LINE, 'Ambos de Venezuela, vivimos en Colombia, y hemos trabajado con empresas de varios países.');
+  // Team copy rewritten in growth marketing style with ZERO country mentions
+  assert.ok(!/venezuela|colombia/i.test(TEAM_ORIGIN_LINE), 'TEAM_ORIGIN_LINE must not mention countries');
+  assert.ok(/crecimiento digital/i.test(TEAM_ORIGIN_LINE));
   assert.equal(EXPERIENCE_SECTORS_6.length, 6);
   assert.equal(DELIVERED_PROJECTS.length, 3);
   assert.equal(ZOA_VIDEOS.length, 6);
@@ -483,6 +498,14 @@ test('Matriz GAS 1 checklist: real Hotmart $47, hidden presentations, clean What
   for (const v of ZOA_VIDEOS) {
     assert.ok(v.url.startsWith('https://pub-8ae8f370bfbc42e4bdfd5528ded0bfcf.r2.dev/'));
     assert.ok(v.url.endsWith('.mp4'));
+  }
+
+  // All 6 new YUHAM-OBSIDIANA-V1 WebP assets + logo exist under 100 KB
+  for (const [key, webPath] of Object.entries(YUHAM_V1_IMAGES)) {
+    const diskPath = `public${webPath}`;
+    assert.ok(fs.existsSync(diskPath), `Missing WebP asset ${key}: ${diskPath}`);
+    const stat = fs.statSync(diskPath);
+    assert.ok(stat.size < 100 * 1024, `WebP asset ${key} exceeds 100 KB (${stat.size} bytes)`);
   }
 });
 

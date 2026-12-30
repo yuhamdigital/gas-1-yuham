@@ -11,7 +11,12 @@ import {
   Sparkles,
   Youtube,
 } from 'lucide-react';
-import { buildWhatsAppUrl, SOCIAL_NETWORKS, type SocialNetworkLink } from '../../constants/brand';
+import {
+  buildWhatsAppUrl,
+  SOCIAL_NETWORKS,
+  YUHAM_V1_IMAGES,
+  type SocialNetworkLink,
+} from '../../constants/brand';
 import {
   INTERACTIVE_CATEGORIES,
   MOTIVATIONAL_QUOTES,
@@ -162,6 +167,9 @@ export const InteractiveCategorySelector: React.FC<InteractiveCategorySelectorPr
                   <img
                     src={cat.defaultImage}
                     alt={cat.title}
+                    width={720}
+                    height={405}
+                    loading="lazy"
                     referrerPolicy="no-referrer"
                     decoding="async"
                     className={`w-full h-full object-cover transition-opacity duration-300 ${
@@ -172,6 +180,9 @@ export const InteractiveCategorySelector: React.FC<InteractiveCategorySelectorPr
                     src={cat.hoverImage}
                     alt=""
                     aria-hidden="true"
+                    width={720}
+                    height={405}
+                    loading="lazy"
                     referrerPolicy="no-referrer"
                     decoding="async"
                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
@@ -271,16 +282,31 @@ export const RealCasesSection: React.FC<RealCasesSectionProps> = ({ onNavigate }
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 border-b border-[#C8A45C]/15">
       <RevealBlock>
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFBD75] mb-2">
-            Casos reales · Proyectos anónimos
-          </p>
-          <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#F5F0E8] mb-3">
-            Resultados concretos por sector, sin nombres ni testimonios inventados
-          </h2>
-          <p className="text-sm sm:text-base text-[#C4BEB2]">
-            Respetamos la confidencialidad de cada cliente. Mostramos únicamente el rubro, lo que se construyó y cómo mejoró su operación comercial.
-          </p>
+        <div className="grid lg:grid-cols-12 gap-6 items-center mb-10">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFBD75] mb-2">
+              Casos reales · Proyectos anónimos
+            </p>
+            <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#F5F0E8] mb-3">
+              Resultados concretos por sector, sin nombres ni testimonios inventados
+            </h2>
+            <p className="text-sm sm:text-base text-[#C4BEB2]">
+              Respetamos la confidencialidad de cada cliente. Mostramos únicamente el rubro, lo que se construyó y cómo mejoró su operación comercial.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-[20px] overflow-hidden border border-[#C8A45C]/30 bg-[#121212]">
+              <img
+                src={YUHAM_V1_IMAGES.casosDeUsoBanner}
+                alt="Cuatro tipos de negocios conectados a un sistema central"
+                width={1200}
+                height={670}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
@@ -303,6 +329,9 @@ export const RealCasesSection: React.FC<RealCasesSectionProps> = ({ onNavigate }
                   <img
                     src={item.image}
                     alt={item.imageAlt}
+                    width={720}
+                    height={540}
+                    loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className={`w-full h-full object-cover ${item.isPending ? 'opacity-70' : ''}`}
@@ -380,9 +409,11 @@ export const MotivationalQuoteBanner: React.FC<MotivationalQuoteBannerProps> = (
       <RevealBlock>
         <div className="relative overflow-hidden rounded-[24px] border border-[#C8A45C]/30 bg-[#141311] p-6 sm:p-10 text-center">
           <img
-            src="/src/assets/images/section_strategy_desk_1796557028206.jpg"
+            src="/assets/yuham-v1/cases/section-strategy.webp"
             alt=""
             aria-hidden="true"
+            width={720}
+            height={480}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"

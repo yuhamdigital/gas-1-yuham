@@ -1,19 +1,9 @@
-import { useEffect, useState } from 'react';
-import { AnunciosPage } from './components/AnunciosPage';
-import { DemoPortfolioPage, DemoPreviewModal } from './components/DemoPortfolioPage';
-import { DiagnosticoPage } from './components/DiagnosticoPage';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HubPage } from './components/HubPage';
-import { LandingSalesPage } from './components/LandingSalesPage';
-import { LegalPage } from './components/LegalPage';
 import { Navbar } from './components/Navbar';
-import { PanelWorkspace } from './components/panel/PanelWorkspace';
-import { PresentationPage } from './components/PresentationPage';
-import { ReferidosPage } from './components/ReferidosPage';
 import { CookieConsentBanner } from './components/shared/CookieConsentBanner';
-import { Sistema397Page } from './components/Sistema397Page';
-import { SistemasPage } from './components/SistemasPage';
 import { PORTFOLIO_DEMOS } from './data/portfolioData';
 import { trackAttributionEvent } from './services/firebase';
 import type { AppRoute, DiagnosisPayload, PortfolioDemo } from './types/yuham';
@@ -23,13 +13,64 @@ import {
   initAllTrackingPixels,
 } from './utils/analyticsTracker';
 
+// Route-level code splitting: keeps the initial mobile bundle ultra-light for low-end devices.
+const AnunciosPage = lazy(() =>
+  import('./components/AnunciosPage').then((m) => ({ default: m.AnunciosPage })),
+);
+const ContenidoPage = lazy(() =>
+  import('./components/ContenidoPage').then((m) => ({ default: m.ContenidoPage })),
+);
+const DemoPortfolioPage = lazy(() =>
+  import('./components/DemoPortfolioPage').then((m) => ({ default: m.DemoPortfolioPage })),
+);
+const DemoPreviewModal = lazy(() =>
+  import('./components/DemoPortfolioPage').then((m) => ({ default: m.DemoPreviewModal })),
+);
+const DiagnosticoPage = lazy(() =>
+  import('./components/DiagnosticoPage').then((m) => ({ default: m.DiagnosticoPage })),
+);
+const LandingSalesPage = lazy(() =>
+  import('./components/LandingSalesPage').then((m) => ({ default: m.LandingSalesPage })),
+);
+const LegalPage = lazy(() =>
+  import('./components/LegalPage').then((m) => ({ default: m.LegalPage })),
+);
+const PanelWorkspace = lazy(() =>
+  import('./components/panel/PanelWorkspace').then((m) => ({ default: m.PanelWorkspace })),
+);
+const PresentationPage = lazy(() =>
+  import('./components/PresentationPage').then((m) => ({ default: m.PresentationPage })),
+);
+const ProyectosEntregadosPage = lazy(() =>
+  import('./components/ProyectosEntregadosPage').then((m) => ({
+    default: m.ProyectosEntregadosPage,
+  })),
+);
+const ReferidosPage = lazy(() =>
+  import('./components/ReferidosPage').then((m) => ({ default: m.ReferidosPage })),
+);
+const Sistema397Page = lazy(() =>
+  import('./components/Sistema397Page').then((m) => ({ default: m.Sistema397Page })),
+);
+const SistemasPage = lazy(() =>
+  import('./components/SistemasPage').then((m) => ({ default: m.SistemasPage })),
+);
+
+const RouteFallback = () => (
+  <div className="min-h-[45vh] flex items-center justify-center bg-[#0D0D0D] text-[#B8B2A6] text-xs font-mono-num">
+    Cargando...
+  </div>
+);
+
 const VALID_ROUTES: AppRoute[] = [
   'hub',
   'diagnostico',
   'landing',
   'sistema-captacion',
+  'contenido',
   'anuncios',
   'sistemas',
+  'proyectos',
   'demo',
   'referidos',
   'panel',
@@ -127,11 +168,13 @@ export default function App() {
             aria-hidden="true"
             className="noise-layer pointer-events-none fixed inset-0 opacity-[0.045] z-0"
           />
-          <PresentationPage
-            mode={mode}
-            onNavigate={handleNavigate}
-            onOpenCookieSettings={() => setCookieSettingsOpen(true)}
-          />
+          <Suspense fallback={<RouteFallback />}>
+            <PresentationPage
+              mode={mode}
+              onNavigate={handleNavigate}
+              onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+            />
+          </Suspense>
           <CookieConsentBanner
             onNavigate={handleNavigate}
             forceOpen={cookieSettingsOpen}
@@ -158,43 +201,49 @@ export default function App() {
           <Navbar currentRoute={route} onNavigate={handleNavigate} />
 
           <div className="flex-1">
-            {route === 'hub' && (
-              <HubPage onNavigate={handleNavigate} onOpenDemoModal={handleOpenDemoModal} />
-            )}
-            {route === 'diagnostico' && (
-              <DiagnosticoPage
-                onOpenPanelWithDiagnosis={handleOpenPanelWithDiagnosis}
-                onNavigate={handleNavigate}
-              />
-            )}
-            {route === 'landing' && (
-              <LandingSalesPage
-                onNavigate={handleNavigate}
-                onOpenDemoModal={handleOpenDemoModal}
-              />
-            )}
-            {route === 'sistema-captacion' && (
-              <Sistema397Page onNavigate={handleNavigate} />
-            )}
-            {route === 'anuncios' && <AnunciosPage onNavigate={handleNavigate} />}
-            {route === 'sistemas' && <SistemasPage />}
-            {route === 'demo' && (
-              <DemoPortfolioPage
-                onNavigate={handleNavigate}
-                onOpenDemoModal={handleOpenDemoModal}
-              />
-            )}
-            {route === 'referidos' && <ReferidosPage onNavigate={handleNavigate} />}
-            {route === 'panel' && <PanelWorkspace initialDiagnosis={panelDiagnosis} />}
-            {route === 'privacidad' && (
-              <LegalPage mode="privacidad" onNavigate={handleNavigate} />
-            )}
-            {route === 'terminos' && (
-              <LegalPage mode="terminos" onNavigate={handleNavigate} />
-            )}
-            {route === 'eliminacion-datos' && (
-              <LegalPage mode="eliminacion-datos" onNavigate={handleNavigate} />
-            )}
+            <Suspense fallback={<RouteFallback />}>
+              {route === 'hub' && (
+                <HubPage onNavigate={handleNavigate} onOpenDemoModal={handleOpenDemoModal} />
+              )}
+              {route === 'diagnostico' && (
+                <DiagnosticoPage
+                  onOpenPanelWithDiagnosis={handleOpenPanelWithDiagnosis}
+                  onNavigate={handleNavigate}
+                />
+              )}
+              {route === 'landing' && (
+                <LandingSalesPage
+                  onNavigate={handleNavigate}
+                  onOpenDemoModal={handleOpenDemoModal}
+                />
+              )}
+              {route === 'sistema-captacion' && (
+                <Sistema397Page onNavigate={handleNavigate} />
+              )}
+              {route === 'contenido' && <ContenidoPage onNavigate={handleNavigate} />}
+              {route === 'anuncios' && <AnunciosPage onNavigate={handleNavigate} />}
+              {route === 'sistemas' && <SistemasPage />}
+              {route === 'proyectos' && (
+                <ProyectosEntregadosPage onNavigate={handleNavigate} />
+              )}
+              {route === 'demo' && (
+                <DemoPortfolioPage
+                  onNavigate={handleNavigate}
+                  onOpenDemoModal={handleOpenDemoModal}
+                />
+              )}
+              {route === 'referidos' && <ReferidosPage onNavigate={handleNavigate} />}
+              {route === 'panel' && <PanelWorkspace initialDiagnosis={panelDiagnosis} />}
+              {route === 'privacidad' && (
+                <LegalPage mode="privacidad" onNavigate={handleNavigate} />
+              )}
+              {route === 'terminos' && (
+                <LegalPage mode="terminos" onNavigate={handleNavigate} />
+              )}
+              {route === 'eliminacion-datos' && (
+                <LegalPage mode="eliminacion-datos" onNavigate={handleNavigate} />
+              )}
+            </Suspense>
           </div>
 
           <Footer
@@ -203,7 +252,11 @@ export default function App() {
           />
         </div>
 
-        <DemoPreviewModal demo={modalDemo} onClose={() => setModalDemo(null)} />
+        {modalDemo && (
+          <Suspense fallback={null}>
+            <DemoPreviewModal demo={modalDemo} onClose={() => setModalDemo(null)} />
+          </Suspense>
+        )}
         <CookieConsentBanner
           onNavigate={handleNavigate}
           forceOpen={cookieSettingsOpen}

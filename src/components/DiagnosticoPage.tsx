@@ -21,7 +21,7 @@ import {
   HOTMART_47_URL,
   OFFER_PRICING,
   PANEL_NAME,
-  R2_MEDIA_URLS,
+  YUHAM_V1_IMAGES,
 } from '../constants/brand';
 import { submitPublicDiagnosis, trackAttributionEvent } from '../services/firebase';
 import type {
@@ -277,26 +277,99 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
               </div>
             </div>
 
-            <div className="surface-card-luxe border border-[#C8A45C]/30 rounded-[22px] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-2 text-center sm:text-left">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DFBD75]">
-                  Los 8 pilares que evaluamos
-                </p>
-                <h2 className="font-display font-bold text-xl text-[#F5F0E8]">
-                  Estrategia, branding, 2 redes, perfiles, contenido 70-20-10, página de ventas, píxel y anuncios a WhatsApp
-                </h2>
-                <p className="text-xs text-[#C4BEB2]">
-                  Todo alineado para que no pagues anuncios antes de tener una página y una ruta clara de cierre.
-                </p>
+            {/* B9: Comparativa clara Diagnóstico Básico (Gratis) vs Plan Completo ($47) */}
+            <section aria-label="Comparativa Diagnóstico Básico vs Plan Completo" className="grid md:grid-cols-2 gap-5 items-stretch">
+              <div className="surface-card-luxe border border-white/15 rounded-[22px] p-6 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <p className="font-mono-num text-xs font-bold uppercase tracking-[0.16em] text-[#B8B2A6]">
+                    Opción 1 · Gratis hoy
+                  </p>
+                  <h2 className="font-display font-extrabold text-xl text-[#F5F0E8]">
+                    Diagnóstico Básico
+                  </h2>
+                  <p className="font-mono-num text-2xl font-extrabold text-[#F5F0E8]">
+                    $0 <span className="text-xs font-normal text-[#B8B2A6]">USD</span>
+                  </p>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#C4BEB2] pt-2 border-t border-white/10">
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>Cuestionario guiado de 8 preguntas en 2 minutos.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>3 hallazgos principales detectados para tu negocio.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>1 ruta sugerida para saber qué priorizar primero.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>Resumen rápido descargable en pantalla o texto.</span>
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onClick={startQuiz}
+                  className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1F1F1F] hover:bg-[#2A2A2A] border border-white/20 text-[#F5F0E8] font-display font-bold text-xs sm:text-sm cursor-pointer transition"
+                >
+                  Empezar gratis ahora
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={startQuiz}
-                className="shrink-0 btn-gold-shimmer min-h-[46px] px-6 py-3 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-sm cursor-pointer"
-              >
-                Hacer mi diagnóstico →
-              </button>
-            </div>
+
+              <div className="surface-card-luxe border border-[#C8A45C]/65 rounded-[22px] p-6 flex flex-col justify-between gap-5 gold-static-highlight">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="font-mono-num text-xs font-bold uppercase tracking-[0.16em] text-[#DFBD75]">
+                        Opción 2 · Pago único
+                      </p>
+                      <h2 className="font-display font-extrabold text-xl text-[#F5F0E8]">
+                        Plan Completo + {PANEL_NAME}
+                      </h2>
+                    </div>
+                    <img
+                      src={YUHAM_V1_IMAGES.producto47Medalla}
+                      alt="Plan Completo Diagnóstico Digital"
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      className="w-14 h-14 rounded-xl object-cover border border-[#C8A45C]/40 shrink-0"
+                    />
+                  </div>
+                  <p className="font-mono-num text-2xl font-extrabold text-[#C8A45C]">
+                    ${OFFER_PRICING.diagnosticoLaunch}{' '}
+                    <span className="text-xs font-normal text-[#B8B2A6]">USD · sin mensualidad</span>
+                  </p>
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#E8E2D6] pt-2 border-t border-[#C8A45C]/25">
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>Todo lo incluido en el Diagnóstico Básico.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span><strong>Plan de Acción en PDF</strong> paso a paso y qué NO gastar todavía.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span><strong>Acceso a {PANEL_NAME}</strong>: constructores, academia y 30 días guiados.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-[#DFBD75] shrink-0 mt-0.5" />
+                      <span>Garantía de claridad 100% si no te da una ruta ejecutable.</span>
+                    </li>
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onClick={startQuiz}
+                  className="btn-gold-shimmer w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#C8A45C] text-[#0D0D0D] font-display font-extrabold text-xs sm:text-sm cursor-pointer"
+                >
+                  Hacer diagnóstico y activar plan →
+                </button>
+              </div>
+            </section>
           </section>
         )}
 
@@ -840,14 +913,12 @@ export const DiagnosticoPage: React.FC<DiagnosticoPageProps> = ({
                       PLAN DE ACCIÓN EN {PANEL_NAME.toUpperCase()}
                     </p>
                     <img
-                      src={R2_MEDIA_URLS.campaignDiagnostico}
-                      alt={`Vista del ${DIAG_NAME}`}
-                      className="w-full h-44 object-cover object-top rounded-xl border border-white/10"
-                      onError={(e) => {
-                        if (!e.currentTarget.src.endsWith('/assets/campaigns/pub_03_diagnostico_47.png')) {
-                          e.currentTarget.src = '/assets/campaigns/pub_03_diagnostico_47.png';
-                        }
-                      }}
+                      src={YUHAM_V1_IMAGES.producto47Medalla}
+                      alt={`Plan Completo ${DIAG_NAME}`}
+                      width={320}
+                      height={320}
+                      loading="lazy"
+                      className="w-full max-w-[240px] mx-auto aspect-square object-cover rounded-xl border border-[#C8A45C]/35"
                     />
                     <button
                       type="button"

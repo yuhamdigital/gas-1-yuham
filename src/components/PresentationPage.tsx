@@ -14,6 +14,7 @@ import {
   R2_MEDIA_URLS,
   SISTEMA_397_VALUE_STACK,
   WHATSAPP_DISPLAY,
+  YUHAM_V1_IMAGES,
 } from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
@@ -108,14 +109,24 @@ export const PresentationPage: React.FC<PresentationPageProps> = ({
 
   const visualFallback =
     mode === 'diagnostico'
-      ? '/assets/campaigns/pub_03_diagnostico_47.png'
+      ? '/assets/yuham-v1/campaigns/pub_03.webp'
       : mode === 'pagina-199'
-        ? '/assets/campaigns/pub_01_paginas_que_cierran.png'
-        : '/assets/videos/vsl-sistema-397-poster.jpg';
+        ? '/assets/yuham-v1/campaigns/pub_01.webp'
+        : YUHAM_V1_IMAGES.heroSistemaWa;
 
   return (
     <main className="relative min-h-screen bg-[#0D0D0D] text-[#F5F0E8] pb-16 overflow-x-clip">
-      {/* Subtle architectural grid & ambient glow */}
+      {/* Subtle architectural obsidian backdrop (static, zero flicker) */}
+      <img
+        src={YUHAM_V1_IMAGES.presentacionPortada}
+        alt=""
+        aria-hidden="true"
+        width={720}
+        height={1290}
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none fixed inset-0 w-full h-full object-cover opacity-[0.12]"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(200,164,92,0.16),transparent_65%)]"
@@ -125,8 +136,10 @@ export const PresentationPage: React.FC<PresentationPageProps> = ({
         {/* Minimal brand header (no menu / no navbar links) */}
         <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#C8A45C]/20">
           <img
-            src="/assets/logos/logo-yuham-t.png"
+            src={YUHAM_V1_IMAGES.logoWebp}
             alt={BRAND_NAME}
+            width={112}
+            height={28}
             className="h-6 w-auto object-contain"
           />
           <button
@@ -417,7 +430,7 @@ export const PresentationPage: React.FC<PresentationPageProps> = ({
               </p>
             </section>
 
-            <section className="rounded-2xl bg-[#161411] border border-[#C8A45C]/55 p-5 flex items-center justify-between gap-4 animate-pulse-gold">
+            <section className="rounded-2xl bg-[#161411] border border-[#C8A45C]/55 p-5 flex items-center justify-between gap-4 gold-static-highlight">
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#FF7D5C]">
                   <Clock className="w-4 h-4" />

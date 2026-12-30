@@ -4,6 +4,7 @@ import {
   buildWhatsAppUrl,
   DELIVERY_TIMEFRAME,
   OFFER_PRICING,
+  PRIMARY_SERVICE_NAME,
 } from '../constants/brand';
 import { PORTFOLIO_DEMOS } from '../data/portfolioData';
 import { trackAttributionEvent } from '../services/firebase';
@@ -50,7 +51,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.12]"
-          style={{ backgroundImage: "url('/assets/backgrounds/bg-hero-mesh.jpg')" }}
+          style={{ backgroundImage: "url('/assets/yuham-v1/bg/bg-hero-mesh.webp')" }}
         />
         <div
           aria-hidden="true"
@@ -81,8 +82,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             <div className="surface-card-luxe rounded-[22px] p-3 border border-[#C8A45C]/35 overflow-hidden">
               <div className="aspect-[4/3] rounded-xl overflow-hidden bg-[#121212]">
                 <img
-                  src="/src/assets/images/cat_landing_conversion_1796557027637.jpg"
+                  src="/assets/yuham-v1/cases/cat-landing.webp"
                   alt="Landing page diseñada para conversión comercial"
+                  width={640}
+                  height={480}
                   fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -119,8 +122,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
 
               <div className="rounded-2xl overflow-hidden border border-[#C8A45C]/25 bg-[#141414]">
                 <img
-                  src="/src/assets/images/ads_leak_audit_1796557027350.jpg"
+                  src="/assets/yuham-v1/cases/ads-leak.webp"
                   alt="Auditoría de fugas comerciales en móvil"
+                  width={640}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -173,8 +178,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             <div className="md:col-span-5">
               <div className="surface-card-luxe border border-[#C8A45C]/30 rounded-[20px] p-3 overflow-hidden">
                 <img
-                  src="/assets/mockups/landing-antes-despues.png"
+                  src="/assets/yuham-v1/mockups/landing-antes-despues.webp"
                   alt="Comparativa entre una web tradicional estática y una landing de conversión"
+                  width={640}
+                  height={480}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -284,8 +291,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
         <RevealBlock>
           <div className="relative overflow-hidden rounded-[22px] border border-[#C8A45C]/25 bg-[#121212] p-5 sm:p-8 mb-8">
             <img
-              src="/src/assets/images/section_strategy_desk_1796557028206.jpg"
+              src="/assets/yuham-v1/cases/section-strategy.webp"
               alt="Mesa de estrategia y diseño editorial"
+              width={960}
+              height={400}
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -345,9 +354,11 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
         <RevealBlock>
           <div className="relative overflow-hidden bg-[#161616] border border-[#C8A45C]/45 rounded-[24px] p-6 sm:p-10 shadow-[0_0_50px_rgba(200,164,92,0.08)]">
             <img
-              src="/assets/backgrounds/bg-pricing-gold.jpg"
+              src="/assets/yuham-v1/bg/bg-pricing-gold.webp"
               alt=""
               aria-hidden="true"
+              width={960}
+              height={540}
               loading="lazy"
               decoding="async"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.08]"
@@ -437,7 +448,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
               ¿Necesitas además estrategia, visuales y anuncios?
             </p>
             <p className="text-sm text-[#F5F0E8] font-display font-bold">
-              Conoce el Sistema Completo de Captación por ${OFFER_PRICING.sistema397Launch} USD (valor por separado ${OFFER_PRICING.sistema397Regular}).
+              Conoce {PRIMARY_SERVICE_NAME} por ${OFFER_PRICING.sistema397Launch} USD (valor por separado ${OFFER_PRICING.sistema397Regular}).
             </p>
           </div>
           <button
@@ -448,7 +459,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             }}
             className="shrink-0 min-h-[42px] px-5 py-2.5 rounded-xl bg-[#1F1F1F] hover:bg-[#2A2418] border border-[#C8A45C]/50 text-xs font-display font-bold text-[#DFBD75] cursor-pointer transition"
           >
-            Ver Sistema $397 →
+            Ver {PRIMARY_SERVICE_NAME} →
           </button>
         </div>
       </section>

@@ -1,6 +1,7 @@
 export const PANEL_NAME = 'Base de Operaciones';
 export const DIAG_NAME = 'Diagnóstico Digital';
 export const BRAND_NAME = 'YUHAM.DIGITAL';
+export const PRIMARY_SERVICE_NAME = 'Página + Clientes por WhatsApp';
 
 // Canal oficial centralizado: al cambiar este número se actualiza en toda la app.
 export const WHATSAPP_NUMBER = '573002810671';
@@ -88,16 +89,27 @@ export const HOTMART_397_URL = readEnvStr('VITE_HOTMART_397_URL', '');
 // API interna de Diagnóstico Digital (Netlify Function /api/diagnostico o variable externa)
 export const DIAGNOSTICO_API_URL = readEnvStr('VITE_DIAGNOSTICO_API_URL', '/api/diagnostico');
 
-// Activos verificados en Cloudflare R2 (con respaldo local cuando aplica)
+// Nuevos visuales de marca YUHAM-OBSIDIANA-V1 comprimidos a WebP (< 30 KB cada uno)
+export const YUHAM_V1_IMAGES = {
+  heroSistemaWa: '/assets/yuham-v1/hero-sistema-wa.webp',
+  cardTextureBg: '/assets/yuham-v1/card-texture-bg.webp',
+  casosDeUsoBanner: '/assets/yuham-v1/casos-de-uso-banner.webp',
+  demoMovilHero: '/assets/yuham-v1/demo-movil-hero.webp',
+  presentacionPortada: '/assets/yuham-v1/presentacion-portada.webp',
+  producto47Medalla: '/assets/yuham-v1/producto-47-medalla.webp',
+  logoWebp: '/assets/yuham-v1/logo-yuham.webp',
+} as const;
+
+// Activos verificados en Cloudflare R2 (con respaldo local WebP ultraligero)
 export const R2_MEDIA_URLS = {
   vslSistema397: 'https://assets.yuham.digital/assets/assets-web/sistema-397/vsl-sistema-captacion-397-16x9.mp4',
   vslSistema397LocalFallback: '/assets/videos/vsl-sistema-captacion-397-16x9.mp4',
-  vslSistema397Poster: '/assets/videos/vsl-sistema-397-poster.jpg',
+  vslSistema397Poster: '/assets/yuham-v1/bg/vsl-sistema-397-poster.webp',
   fotoYuham: 'https://assets.yuham.digital/assets/assets-web/Foto%20Perfil%20Yuham.jpeg',
   fotoJuan: 'https://assets.yuham.digital/assets/assets-web/Foto%20Perfil%20Juan.jpg',
-  campaignPaginas: 'https://assets.yuham.digital/assets/assets-web/pub_01_paginas_que_cierran.png',
-  campaignSistemas: 'https://assets.yuham.digital/assets/assets-web/pub_02_sistemas_que_atienden.png',
-  campaignDiagnostico: 'https://assets.yuham.digital/assets/assets-web/pub_03_diagnostico_47.png',
+  campaignPaginas: '/assets/yuham-v1/campaigns/pub_01.webp',
+  campaignSistemas: '/assets/yuham-v1/campaigns/pub_02.webp',
+  campaignDiagnostico: '/assets/yuham-v1/campaigns/pub_03.webp',
 } as const;
 
 export function buildHotmartCheckoutUrl(
@@ -163,20 +175,20 @@ export const SOCIAL_NETWORKS: SocialNetworkLink[] = [
 ];
 
 export const TEAM_ORIGIN_LINE =
-  'Ambos de Venezuela, vivimos en Colombia, y hemos trabajado con empresas de varios países.';
+  'Especialistas en crecimiento digital, contenido comercial e ingeniería trabajando contigo de forma directa, sin capas de agencia ni intermediarios, con trayectoria real en múltiples sectores.';
 
 export const TEAM_MEMBERS = [
   {
     id: 'yuham',
     name: 'Yuham',
-    role: 'Marketing Digital, Ventas & Contenido con IA',
+    role: 'Growth Marketing, Ventas & Contenido con IA',
     avatar: R2_MEDIA_URLS.fotoYuham,
-    avatarFallback: '/assets/avatars/avatar-presenting.png',
-    bio: 'Estrategia comercial, ventas directas y producción de contenido con IA orientado a generar mensajes y cierres medibles.',
+    avatarFallback: '/assets/yuham-v1/avatars/avatar-presenting.webp',
+    bio: 'Estrategia de adquisición, embudos directos a WhatsApp y producción ágil de contenido comercial enfocado en mensajes y cierres medibles.',
     highlights: [
-      '6+ sectores reales dirigiendo marketing, contenido y conversión',
-      'Campañas en Meta Ads y TikTok Ads enfocadas en conversaciones reales',
-      'Producción ágil de piezas comerciales y guiones de alto impacto con IA',
+      '6+ sectores reales dirigiendo adquisición, contenido y conversión',
+      'Campañas en Meta Ads y TikTok Ads optimizadas a conversaciones reales',
+      'Sistemas creativos y guiones de alto impacto para detener el scroll',
     ],
   },
   {
@@ -184,11 +196,11 @@ export const TEAM_MEMBERS = [
     name: 'Juan',
     role: 'Ingeniero en Sistemas · 12+ años de experiencia',
     avatar: R2_MEDIA_URLS.fotoJuan,
-    avatarFallback: '/assets/avatars/avatar-ed-blindaje.png',
-    bio: 'Desde páginas sencillas hasta sistemas completos a medida. Actualmente construye una plataforma de red social empresarial propia.',
+    avatarFallback: '/assets/yuham-v1/avatars/avatar-ed-blindaje.webp',
+    bio: 'Arquitectura técnica orientada a velocidad móvil, desde páginas de captación hasta plataformas y sistemas completos a medida.',
     highlights: [
       '12+ años construyendo software, integraciones y sistemas para empresas',
-      'Despliegues desde landings rápidas hasta CRMs y plataformas completas',
+      'Despliegues rápidos desde landings de conversión hasta CRMs propios',
       'Construcción activa de una plataforma de red social empresarial propia',
     ],
   },
@@ -209,7 +221,7 @@ export const DELIVERED_PROJECTS = [
     sector: 'Repuestos Industriales',
     deliverable: 'Landing enfocada en catálogo técnico y cotización directa',
     result: 'Ordenó solicitudes por pieza, aplicación y cantidad directo hacia WhatsApp.',
-    image: '/src/assets/images/case_repuestos_industriales_1796557025140.jpg',
+    image: '/assets/yuham-v1/cases/case-repuestos.webp',
     tag: 'Proyecto entregado',
   },
   {
@@ -217,7 +229,7 @@ export const DELIVERED_PROJECTS = [
     sector: 'Inventarios y Ventas SaaS',
     deliverable: 'Sistema de inventarios, caja y control de ventas en la nube',
     result: 'Centralizó stock diario, cierres y trazabilidad comercial en un solo tablero.',
-    image: '/src/assets/images/sys_tiendas_retail_1796502194537.jpg',
+    image: '/assets/yuham-v1/cases/sys-tiendas.webp',
     tag: 'Proyecto entregado',
   },
   {
@@ -225,7 +237,7 @@ export const DELIVERED_PROJECTS = [
     sector: 'Inmobiliaria, Repuestos e Inventarios',
     deliverable: 'CRMs a medida adaptados al embudo de cada industria',
     result: 'Unificó seguimiento de prospectos, cotizaciones y estado operativo por equipo.',
-    image: '/src/assets/images/sys_profesionales_b2b_1796502196690.jpg',
+    image: '/assets/yuham-v1/cases/sys-b2b.webp',
     tag: 'Proyecto entregado',
   },
 ] as const;

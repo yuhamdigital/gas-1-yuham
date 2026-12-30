@@ -1,6 +1,13 @@
 import React from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { BRAND_NAME, buildMailtoUrl, buildWhatsAppUrl, CONTACT_EMAIL } from '../constants/brand';
+import {
+  BRAND_NAME,
+  buildMailtoUrl,
+  buildWhatsAppUrl,
+  CONTACT_EMAIL,
+  PRIMARY_SERVICE_NAME,
+  YUHAM_V1_IMAGES,
+} from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
 import { SocialFollowStrip } from './shared/SectionEnhancements';
@@ -31,11 +38,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenCookieSettings
           <div>
             <div className="mb-2.5">
               <img
-                src="/assets/logos/logo-yuham-t.png"
+                src={YUHAM_V1_IMAGES.logoWebp}
                 alt={BRAND_NAME}
+                width={120}
+                height={24}
+                loading="lazy"
                 className="h-6 w-auto object-contain"
                 onError={(e) => {
-                  e.currentTarget.style.display = 'none';
+                  if (!e.currentTarget.src.endsWith('/assets/logos/logo-yuham-t.png')) {
+                    e.currentTarget.src = '/assets/logos/logo-yuham-t.png';
+                  }
                 }}
               />
             </div>
@@ -50,7 +62,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenCookieSettings
               onClick={(e) => handleLinkClick(e, 'sistema-captacion')}
               className="text-[#DFBD75] font-semibold hover:underline whitespace-nowrap"
             >
-              Sistema $397
+              {PRIMARY_SERVICE_NAME}
+            </a>
+            <a
+              href="/contenido"
+              onClick={(e) => handleLinkClick(e, 'contenido')}
+              className="hover:text-[#F5F0E8] transition whitespace-nowrap"
+            >
+              Creación de contenido
+            </a>
+            <a
+              href="/proyectos"
+              onClick={(e) => handleLinkClick(e, 'proyectos')}
+              className="hover:text-[#F5F0E8] transition whitespace-nowrap"
+            >
+              Proyectos entregados
             </a>
             <a
               href="/referidos"

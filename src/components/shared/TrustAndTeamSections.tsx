@@ -41,6 +41,8 @@ export const TeamSection: React.FC = () => {
                     <img
                       src={member.avatar}
                       alt={`${member.name} — ${member.role}`}
+                      width={80}
+                      height={80}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover object-top"
@@ -113,7 +115,13 @@ export const ExperienceSectorsBlock: React.FC = () => {
   );
 };
 
-export const AiContentZoaSection: React.FC = () => {
+interface AiContentZoaSectionProps {
+  hidePrices?: boolean;
+}
+
+export const AiContentZoaSection: React.FC<AiContentZoaSectionProps> = ({
+  hidePrices = false,
+}) => {
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
   return (
@@ -126,7 +134,7 @@ export const AiContentZoaSection: React.FC = () => {
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#DFBD75] mb-2">
               <Film className="w-3.5 h-3.5" />
-              Nuevo servicio · Contenido con IA (ZOA)
+              Creación de contenido · Videos, imágenes y rutinas
             </p>
             <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-[#F5F0E8] mb-2">
               Videos comerciales de alto impacto listos en 24–48h
@@ -180,7 +188,7 @@ export const AiContentZoaSection: React.FC = () => {
                         src={vid.url}
                         muted
                         playsInline
-                        preload="metadata"
+                        preload="none"
                         aria-hidden="true"
                         className="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:opacity-75 transition-opacity pointer-events-none"
                       />
@@ -221,9 +229,11 @@ export const AiContentZoaSection: React.FC = () => {
                 <p className="font-mono-num text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBD75]">
                   {plan.name}
                 </p>
-                <p className="font-mono-num font-extrabold text-xl sm:text-2xl text-[#F5F0E8] mt-1">
-                  {plan.price}
-                </p>
+                {!hidePrices && (
+                  <p className="font-mono-num font-extrabold text-xl sm:text-2xl text-[#F5F0E8] mt-1">
+                    {plan.price}
+                  </p>
+                )}
                 <p className="text-xs text-[#C4BEB2] mt-1.5 leading-snug">{plan.detail}</p>
               </div>
               <p className="text-[11px] font-semibold text-[#DFBD75] pt-2 border-t border-white/10">

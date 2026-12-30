@@ -2,21 +2,22 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Briefcase,
+  Clapperboard,
+  Cog,
   Compass,
-  FolderKanban,
   Handshake,
   LayoutTemplate,
   Mail,
   Megaphone,
+  MessageCircle,
   MessageSquare,
-  Wrench,
+  MonitorSmartphone,
   X,
 } from 'lucide-react';
 import {
   buildMailtoUrl,
   buildWhatsAppUrl,
-  DELIVERY_TIMEFRAME,
-  OFFER_PRICING,
+  PRIMARY_SERVICE_NAME,
   WHATSAPP_AGENT_MESSAGE,
 } from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
@@ -26,7 +27,6 @@ import {
   InteractiveCategorySelector,
   MotivationalQuoteBanner,
   RealCasesSection,
-  RevealBlock,
 } from './shared/SectionEnhancements';
 import {
   AiContentZoaSection,
@@ -39,6 +39,100 @@ interface HubPageProps {
   onOpenDemoModal: (slug: string) => void;
 }
 
+interface HubServiceCard {
+  id: string;
+  route: AppRoute;
+  targetName: string;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
+  title: string;
+  description: string;
+  highlight?: boolean;
+  accent?: 'gold' | 'terracota';
+}
+
+const HUB_SERVICE_CARDS: HubServiceCard[] = [
+  {
+    id: 'diagnostico',
+    route: 'diagnostico',
+    targetName: 'hub_diagnostico',
+    icon: Compass,
+    badge: 'Gratis · 2 min',
+    title: 'No sé por qué no vendo',
+    description:
+      'Responde 8 preguntas rápidas y descubre qué frena tus ventas hoy con 3 hallazgos concretos y tu ruta prioritaria.',
+    highlight: true,
+    accent: 'gold',
+  },
+  {
+    id: 'sistema-wa',
+    route: 'sistema-captacion',
+    targetName: 'hub_sistema_wa',
+    icon: MessageCircle,
+    badge: 'Todo en uno',
+    title: PRIMARY_SERVICE_NAME,
+    description:
+      'Estrategia, página rápida enfocada en conversión, dominio y hosting, pack visual y campaña inicial lista para recibir mensajes.',
+    highlight: true,
+    accent: 'gold',
+  },
+  {
+    id: 'paginas',
+    route: 'landing',
+    targetName: 'hub_paginas',
+    icon: LayoutTemplate,
+    title: 'Necesito una página que venda',
+    description:
+      'Convierte visitas en mensajes listos para comprar en WhatsApp, incluso si hoy vendes únicamente por redes.',
+  },
+  {
+    id: 'contenido',
+    route: 'contenido',
+    targetName: 'hub_contenido',
+    icon: Clapperboard,
+    title: 'Creación de contenido',
+    description:
+      'Videos comerciales cortos, imágenes con identidad de marca y rutinas semanales de publicación listas para atraer clientes.',
+  },
+  {
+    id: 'anuncios',
+    route: 'anuncios',
+    targetName: 'hub_anuncios',
+    icon: Megaphone,
+    title: 'Quiero anuncios que sí traigan clientes',
+    description:
+      'Estructura profesional en Meta y TikTok, creativos enfocados en mensajes y seguimiento semanal sin quemar presupuesto.',
+    accent: 'terracota',
+  },
+  {
+    id: 'sistemas',
+    route: 'sistemas',
+    targetName: 'hub_sistemas',
+    icon: Cog,
+    title: 'Quiero mi propio sistema a medida',
+    description:
+      'Ordena citas, pedidos, inventarios o clientes con una herramienta exacta para tu operación diaria.',
+  },
+  {
+    id: 'proyectos',
+    route: 'proyectos',
+    targetName: 'hub_proyectos',
+    icon: Briefcase,
+    title: 'Proyectos entregados',
+    description:
+      'Revisa trabajos reales entregados por rubro, qué se construyó y cómo mejoró cada operación.',
+  },
+  {
+    id: 'demo',
+    route: 'demo',
+    targetName: 'hub_portafolio',
+    icon: MonitorSmartphone,
+    title: 'Pide una demo de tu propia página',
+    description:
+      'Explora versiones funcionales por sector y solicita ver cómo luciría la página de tu propio negocio en el celular.',
+  },
+];
+
 export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal }) => {
   const [collabOpen, setCollabOpen] = useState(false);
 
@@ -50,36 +144,32 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
 
   return (
     <main className="relative overflow-hidden pb-28 md:pb-14">
-      {/* Subtle Atmospheric Mesh + Architectural Texture Glow */}
+      {/* Subtle static atmospheric backdrop (WebP < 8 KB, zero infinite animation) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-cover bg-center opacity-[0.12]"
-        style={{ backgroundImage: "url('/assets/backgrounds/bg-hero-mesh.jpg')" }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-cover bg-center opacity-[0.11]"
+        style={{ backgroundImage: "url('/assets/yuham-v1/bg/bg-hero-mesh.webp')" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-gradient-to-b from-[#0D0D0D]/40 via-[#0D0D0D]/80 to-[#0D0D0D]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #C8A45C 1px, transparent 1px), linear-gradient(to bottom, #C8A45C 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-gradient-to-b from-[#0D0D0D]/40 via-[#0D0D0D]/80 to-[#0D0D0D]"
       />
 
-      <div className="relative max-w-2xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14">
+      <div className="relative max-w-2xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
         {/* 1. Header */}
-        <div className="flex flex-col items-center text-center mb-8 transition-opacity duration-300">
-          <div className="w-20 h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#C8A45C] via-[#F5F0E8]/60 to-[#C8A45C] mb-4 shadow-[0_0_28px_rgba(200,164,92,0.28)]">
+        <div className="flex flex-col items-center text-center mb-8">
+          <div className="w-20 h-20 rounded-full p-0.5 bg-gradient-to-tr from-[#C8A45C] via-[#F5F0E8]/60 to-[#C8A45C] mb-4 shadow-[0_0_24px_rgba(200,164,92,0.22)]">
             <img
-              src="/assets/avatars/perfil-growth.jpg"
+              src="/assets/yuham-v1/avatars/perfil-growth.webp"
               alt="Estrategia y Crecimiento Digital"
+              width={80}
+              height={80}
+              decoding="async"
               className="w-full h-full rounded-full object-cover bg-[#161616]"
               onError={(e) => {
-                e.currentTarget.src = '/assets/avatars/avatar-3d.jpg';
+                if (!e.currentTarget.src.endsWith('/assets/yuham-v1/avatars/avatar-3d.webp')) {
+                  e.currentTarget.src = '/assets/yuham-v1/avatars/avatar-3d.webp';
+                }
               }}
             />
           </div>
@@ -91,158 +181,51 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
             <span className="font-serif-accent text-[#DFBD75]">tu</span> negocio?
           </h1>
           <p className="text-sm sm:text-base text-[#C4BEB2]">
-            Elige tu ruta ideal o explora nuestro trabajo real antes de escribirnos.
+            Elige lo que necesitas hoy en un solo toque o explora los casos de uso por tipo de negocio.
           </p>
         </div>
 
-        {/* 2. Rutas principales (Link in Bio) */}
+        {/* 2. Servicios principales (sin precios en el Hub, 1 ícono único y grande por servicio) */}
         <div className="space-y-3.5">
-          {/* Card 1: Diagnóstico */}
-          <button
-            type="button"
-            onClick={() => go('diagnostico', 'hub_diagnostico')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/55 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-2 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Compass className="w-5 h-5 text-[#DFBD75] shrink-0" />
-                  <span className="text-xs font-display font-bold uppercase tracking-[0.12em] text-[#0D0D0D] bg-[#C8A45C] px-2.5 py-0.5 rounded-md">
-                    Gratis · 2 min
-                  </span>
+          {HUB_SERVICE_CARDS.map((card) => {
+            const Icon = card.icon;
+            const iconColor = card.accent === 'terracota' ? 'text-[#E85D3A]' : 'text-[#DFBD75]';
+            const borderClass = card.highlight
+              ? 'border-[#C8A45C]/55'
+              : 'border-[#C8A45C]/25';
+
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => go(card.route, card.targetName)}
+                className={`surface-card-luxe card-glow-hover w-full text-left border ${borderClass} rounded-[20px] p-4 sm:p-5 active:scale-[0.99] cursor-pointer group`}
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#0D0D0D] border border-[#C8A45C]/35 flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon className={`w-6 h-6 ${iconColor}`} />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    {card.badge && (
+                      <span className="inline-block text-[11px] font-display font-bold uppercase tracking-[0.12em] text-[#0D0D0D] bg-[#C8A45C] px-2.5 py-0.5 rounded-md mb-1">
+                        {card.badge}
+                      </span>
+                    )}
+                    <h2 className="font-display font-bold text-base sm:text-lg text-[#F5F0E8] leading-snug">
+                      {card.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#C4BEB2] leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 mt-3 group-hover:translate-x-1 transition-transform" />
                 </div>
-                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
-                  No sé por qué no vendo
-                </h2>
-                <p className="text-sm text-[#C4BEB2]">
-                  Descúbrelo en 8 preguntas rápidas y recibe 3 hallazgos concretos, ruta prioritaria e informe PDF.
-                </p>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
+              </button>
+            );
+          })}
 
-          {/* Card 1B: Sistema Completo de Captación $397 */}
-          <button
-            type="button"
-            onClick={() => go('sistema-captacion', 'hub_sistema_397')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/45 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                  <span className="text-xs font-mono-num font-bold text-[#DFBD75]">
-                    ${OFFER_PRICING.sistema397Launch} USD · Valor por separado ${OFFER_PRICING.sistema397Regular}
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF7D5C]">
-                    quedan 3 cupos
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
-                  Sistema Completo de Captación (todo listo)
-                </h2>
-                <p className="text-sm text-[#C4BEB2]">
-                  Estrategia + página de ventas + dominio y hosting + pack visual + campaña de anuncios de 7 días.
-                </p>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Card 2: Páginas de ventas */}
-          <button
-            type="button"
-            onClick={() => go('landing', 'hub_paginas')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/25 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                  <LayoutTemplate className="w-5 h-5 text-[#DFBD75] shrink-0" />
-                  <span className="text-xs font-mono-num font-bold text-[#DFBD75]">
-                    Desde ${OFFER_PRICING.landingLaunch} · Lista en {DELIVERY_TIMEFRAME.landingTotalDays} días
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
-                  Necesito una página que venda
-                </h2>
-                <p className="text-sm text-[#C4BEB2]">
-                  Convierte visitas en mensajes listos para comprar en WhatsApp, incluso si hoy vendes sin web.
-                </p>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#B8B2A6] group-hover:text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Card 3: Gestión de Anuncios Meta / TikTok $299 */}
-          <button
-            type="button"
-            onClick={() => go('anuncios', 'hub_anuncios')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/25 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                  <Megaphone className="w-5 h-5 text-[#E85D3A] shrink-0" />
-                  <span className="text-xs font-mono-num font-bold text-[#FF7D5C]">
-                    Meta Ads & TikTok · ${OFFER_PRICING.adsMonthlyLaunch}/mes
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
-                  Quiero anuncios que sí traigan clientes
-                </h2>
-                <p className="text-sm text-[#C4BEB2]">
-                  Deja de quemar presupuesto promocionando posts: estructura, creativos y métricas semanales.
-                </p>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#B8B2A6] group-hover:text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Card 4: Sistemas a medida */}
-          <button
-            type="button"
-            onClick={() => go('sistemas', 'hub_sistemas')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/25 rounded-[20px] p-5 sm:p-6 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1.5 min-w-0">
-                <Wrench className="w-5 h-5 text-[#DFBD75] mb-1" />
-                <h2 className="font-display font-bold text-lg sm:text-xl text-[#F5F0E8]">
-                  Quiero mi propio sistema a medida
-                </h2>
-                <p className="text-sm text-[#C4BEB2]">
-                  La herramienta exacta que ordena tus citas, pedidos, inventarios o clientes sin software genérico.
-                </p>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#B8B2A6] group-hover:text-[#DFBD75] shrink-0 mt-1 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Card 5: Portafolio directo */}
-          <button
-            type="button"
-            onClick={() => go('demo', 'hub_portafolio')}
-            className="surface-card-luxe card-glow-hover w-full text-left border border-white/15 rounded-[20px] p-5 active:scale-[0.99] cursor-pointer group"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3.5 min-w-0">
-                <FolderKanban className="w-5 h-5 text-[#DFBD75] shrink-0" />
-                <div className="min-w-0">
-                  <h2 className="font-display font-bold text-base sm:text-lg text-[#F5F0E8]">
-                    Ver Casos de uso (entregados, demos y sistemas)
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#C4BEB2]">
-                    Previsualiza proyectos reales, demos por sector y software a medida en móvil y escritorio.
-                  </p>
-                </div>
-              </div>
-              <ArrowRight className="w-5 h-5 text-[#DFBD75] shrink-0 group-hover:translate-x-1.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Card 6: Agente de WhatsApp (mensaje precargado exacto solicitado) + Card 7: Colaboraciones */}
-          <div className="grid sm:grid-cols-2 gap-3.5">
+          {/* Canal directo + Colaboraciones */}
+          <div className="grid sm:grid-cols-2 gap-3.5 pt-1">
             <a
               href={buildWhatsAppUrl(WHATSAPP_AGENT_MESSAGE)}
               target="_blank"
@@ -250,18 +233,17 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
               onClick={() => void trackAttributionEvent('cta_click', 'hub_agente_whatsapp', 'hub')}
               className="surface-card-luxe card-glow-hover block w-full text-left border border-[#C8A45C]/45 rounded-[20px] p-5 group"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono-num font-bold text-[#DFBD75]">
-                  <MessageSquare className="w-4 h-4 shrink-0" />
-                  Canal directo
-                </span>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="w-10 h-10 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/40 flex items-center justify-center">
+                  <MessageSquare className="w-5 h-5 text-[#DFBD75]" />
+                </div>
                 <ArrowRight className="w-4 h-4 text-[#DFBD75] group-hover:translate-x-1 transition-transform" />
               </div>
               <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-1">
                 Agente de WhatsApp
               </h2>
               <p className="text-xs text-[#C4BEB2]">
-                Atención y orientación inmediata para tu negocio con mensaje precargado listo.
+                Orientación directa para tu negocio en un clic con mensaje precargado.
               </p>
             </a>
 
@@ -273,8 +255,10 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
               }}
               className="surface-card-luxe card-glow-hover w-full text-left border border-[#C8A45C]/25 rounded-[20px] p-5 cursor-pointer group"
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <Handshake className="w-5 h-5 text-[#DFBD75]" />
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="w-10 h-10 rounded-xl bg-[#0D0D0D] border border-[#C8A45C]/30 flex items-center justify-center">
+                  <Handshake className="w-5 h-5 text-[#DFBD75]" />
+                </div>
                 <ArrowRight className="w-4 h-4 text-[#B8B2A6] group-hover:text-[#DFBD75] group-hover:translate-x-1 transition-transform" />
               </div>
               <h2 className="font-display font-bold text-base text-[#F5F0E8] mb-1">
@@ -287,31 +271,8 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
           </div>
         </div>
 
-        {/* 3. Métricas breves */}
-        <RevealBlock>
-          <section className="mt-10 pt-8 border-t border-[#C8A45C]/15 text-center">
-            <p className="text-xs uppercase tracking-[0.16em] text-[#B8B2A6] mb-5">
-              Método claro, ejecutado en orden
-            </p>
-            <div className="grid grid-cols-3 gap-3 sm:gap-6">
-              <div>
-                <p className="font-mono-num text-2xl sm:text-3xl font-bold text-[#DFBD75]">+10</p>
-                <p className="text-xs text-[#B8B2A6] mt-1">países y sectores</p>
-              </div>
-              <div>
-                <p className="font-mono-num text-2xl sm:text-3xl font-bold text-[#F5F0E8]">30 días</p>
-                <p className="text-xs text-[#B8B2A6] mt-1">tu plan de ruta</p>
-              </div>
-              <div>
-                <p className="font-mono-num text-2xl sm:text-3xl font-bold text-[#F5F0E8]">2 min</p>
-                <p className="text-xs text-[#B8B2A6] mt-1">tu diagnóstico</p>
-              </div>
-            </div>
-          </section>
-        </RevealBlock>
-
         {/* Desktop Direct WhatsApp CTA */}
-        <div className="hidden md:block mt-8">
+        <div className="hidden md:block mt-7">
           <a
             href={buildWhatsAppUrl(WHATSAPP_AGENT_MESSAGE)}
             target="_blank"
@@ -325,21 +286,21 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
         </div>
       </div>
 
-      {/* Selector interactivo de 3 categorías */}
-      <InteractiveCategorySelector
-        onNavigate={onNavigate}
-        onOpenDemoModal={onOpenDemoModal}
-        eyebrow="Explora por necesidad"
-        heading="Selecciona una categoría para ver exactamente qué hacemos"
-      />
+      {/* B3: Casos de uso MOVIDOS MÁS ARRIBA (categorías seleccionables + casos concretos) */}
+      <div className="mt-8">
+        <InteractiveCategorySelector
+          onNavigate={onNavigate}
+          onOpenDemoModal={onOpenDemoModal}
+          eyebrow="Casos de uso · Elige tu tipo de negocio"
+          heading="Selecciona tu categoría y mira exactamente qué hacemos para ti"
+        />
+        <RealCasesSection onNavigate={onNavigate} />
+      </div>
 
-      {/* Casos reales anonimizados */}
-      <RealCasesSection onNavigate={onNavigate} />
-
-      {/* Equipo + 6+ sectores + Nuevo servicio: Contenido con IA (ZOA) */}
+      {/* Equipo (copy growth marketing sin países) + 6+ sectores + Creación de contenido */}
       <TeamSection />
       <ExperienceSectorsBlock />
-      <AiContentZoaSection />
+      <AiContentZoaSection hidePrices />
 
       {/* Frase motivacional */}
       <MotivationalQuoteBanner pageKey="hub" />
@@ -412,7 +373,7 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate, onOpenDemoModal })
         </div>
       )}
 
-      {/* Sticky Mobile Footer CTA (compact <15% viewport height with top bar) */}
+      {/* Sticky Mobile Footer CTA */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-30 px-4 py-2.5 bg-[#0D0D0D]/95 backdrop-blur-md border-t border-[#C8A45C]/25">
         <a
           href={buildWhatsAppUrl(WHATSAPP_AGENT_MESSAGE)}

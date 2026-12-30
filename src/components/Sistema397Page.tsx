@@ -17,9 +17,11 @@ import {
   buildWhatsAppUrl,
   HOTMART_397_URL,
   OFFER_PRICING,
+  PRIMARY_SERVICE_NAME,
   R2_MEDIA_URLS,
   SISTEMA_397_VALUE_STACK,
   WHATSAPP_DISPLAY,
+  YUHAM_V1_IMAGES,
 } from '../constants/brand';
 import { trackAttributionEvent } from '../services/firebase';
 import type { AppRoute } from '../types/yuham';
@@ -69,7 +71,7 @@ const FAQS_397 = [
 
 const VSL_VIDEO_PRIMARY = R2_MEDIA_URLS.vslSistema397;
 const VSL_VIDEO_FALLBACK = R2_MEDIA_URLS.vslSistema397LocalFallback;
-const VSL_POSTER_SRC = R2_MEDIA_URLS.vslSistema397Poster;
+const VSL_POSTER_SRC = YUHAM_V1_IMAGES.heroSistemaWa;
 
 export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -137,13 +139,22 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
     <main className="relative pb-24">
       {/* 1. HERO + VSL 16:9 */}
       <section className="relative overflow-hidden border-b border-[#C8A45C]/15 pt-10 sm:pt-16 pb-14 sm:pb-20">
+        <img
+          src={YUHAM_V1_IMAGES.heroSistemaWa}
+          alt=""
+          aria-hidden="true"
+          width={1200}
+          height={670}
+          decoding="async"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.14]"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(200,164,92,0.16),transparent_65%)]"
         />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#DFBD75] mb-3">
-            Sistema Completo de Captación · Cupos limitados
+            {PRIMARY_SERVICE_NAME} · Cupos limitados
           </p>
           <h1 className="font-display font-extrabold text-[28px] sm:text-5xl text-[#F5F0E8] leading-[1.1] mb-4">
             Tu negocio con un sistema que capta clientes por sí solo
@@ -188,7 +199,9 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
               ) : (
                 <img
                   src={VSL_POSTER_SRC}
-                  alt="Sistema Completo de Captación"
+                  alt={PRIMARY_SERVICE_NAME}
+                  width={1200}
+                  height={670}
                   className="w-full h-full object-cover"
                 />
               )}
@@ -400,7 +413,7 @@ export const Sistema397Page: React.FC<Sistema397PageProps> = ({ onNavigate }) =>
               No inventamos testimonios ni nombres falsos: puedes revisar nuestros casos de uso reales antes de decidir.
             </p>
           </div>
-          <div className="shrink-0 rounded-2xl bg-[#0D0D0D] border border-[#C8A45C]/60 px-7 py-5 text-center animate-pulse-gold">
+          <div className="shrink-0 rounded-2xl bg-[#0D0D0D] border border-[#C8A45C]/70 px-7 py-5 text-center gold-static-highlight">
             <p className="font-mono-num font-extrabold text-5xl text-[#C8A45C] leading-none">
               3
             </p>
